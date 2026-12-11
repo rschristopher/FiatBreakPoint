@@ -42,14 +42,21 @@ Reproduce the audit: `.venv/bin/python pipeline/audit.py` (regenerates
    *Planned fix:* NY Fed data (datalibrary) or FRBNY repo publications for
    legacy repo rates; not yet implemented.
 
-2. **No bank-level data.** Vector 1 uses system aggregates only. The SVB
-   episode (Mar 2023) is invisible to aggregates — bank-level AOCI unrealized
-   losses from FDIC call reports are required to score idiosyncratic stress.
-   *Status: the single largest known scoring gap.*
+2. **Bank-level data: PARTIALLY CLOSED (2026-12-11).** Vector 1 now includes
+   system AOCI/equity from FDIC RIS call-report bulk files (CT1AOCI, all
+   reporting banks per quarter, 2016Q1-2026Q4; 43 quarters in
+   `data/processed/fdic_aoci_quarterly.csv`). The SVB episode now registers:
+   banking vector rises from ~21 to ~38 at 2022Q4-2023Q1. Still open: the
+   per-bank worst-case distribution and HTM-security losses (SVB's HTM+AFS
+   combined exceeded equity; CT1AOCI captures AFS only). Source: FDIC FOIA
+   bulk downloads (ris1603-ris2312, ris2403-ris2609 zips, ~900MB; cached in
+   `data/fdic_raw/`, gitignored — re-fetchable via `pipeline/fdic.py fetch`).
 
 3. **No CRE-specific price/delinquency series** in public data (office price
    index, CMBS delinquency are proprietary RCA/Trepp/Moody's). Vector 1's CRE
    component is construction-loan concentration + C&I delinquency proxies.
+   FDIC RIS CT1AOCI ingestion (2026-12-11) partially closes the bank-level
+   gap — see FDIC RIS ingestion notes below.
 
 4. **SAHMREALTIME real-time vs revised**: the scoring uses the real-time vintage.
    A critic may point out revised Sahm values differ; the answer is that we
@@ -67,6 +74,20 @@ The audit distinguishes *missing* (FRED '.' markers, all on holidays for daily
 series) from *absent* (series simply not published before its start date — the
 SOFR 2018 / IORB 2021 coverage gaps above). Absent data is never filled.
 
+## FDIC RIS ingestion notes (added 2026-12-11)
+
+- Source: official FDIC FOIA RIS bulk CSVs (`fdic.gov/foia/ris-data-bulk-download`),
+  FTS{Q}.CSV files, field CT1AOCI (AFS unrealized losses, $000s) and EQ (equity).
+- Cert IDs in RIS files are 5-digit padded strings (SVB = '24735', not FDIC
+  cert 2473) — joins must account for this.
+- Aggregation: sum(CT1AOCI)/sum(EQ) across all reporting banks with positive
+  equity per quarter; also tracks worst single-bank ratio per quarter.
+- System AOCI/equity: -0.1% to -4.2% (2016-2021) → **-15.9% (2022Q4, SVB peak)**
+  → -5.9% (2026Q3). These are the calibration anchors for the vector-1 AOCI
+  component.
+- Zips are large (~900MB total) and gitignored; the *processed* aggregate
+  (43 rows) is committed. Provenance: zip SHA256 recorded below.
+
 ## Data hygiene rules
 
 - Raw CSVs are committed unmodified (byte-for-byte from FRED's fredgraph.csv
@@ -83,4 +104,5 @@ SOFR 2018 / IORB 2021 coverage gaps above). Absent data is never filled.
   to scoring logic; the `as_of` upper bound only affects trailing days).
 - Series revisions by FRED are accepted as part of the record; git history
   preserves both vintages, so any score can be reproduced from the data as of
-  the date it was published.
+  the date it was published.3f1f213e1a68fe66ae8df5097754c8745525a5f7c296d7785b530b8f0a9e4f09  data/fdic_raw/ris1603-ris2312-csv.zip
+0ef1b560098b59fdc2b0d438617199f272eae95f49f68044fcb64d130dbb256f  data/fdic_raw/ris2403-ris2609-csv.zip

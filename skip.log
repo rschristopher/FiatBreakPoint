@@ -1,0 +1,5 @@
+SKIP ris8403-ris8912-csv.zip (not downloaded; run: fdic.py fetch)
+SKIP ris9003-ris9712-csv.zip (not downloaded; run: fdic.py fetch)
+SKIP ris9803-ris0512-csv.zip (not downloaded; run: fdic.py fetch)
+SKIP ris1603-ris2312-csv.zip (not downloaded; run: fdic.py fetch)
+SKIP ris2403-ris2609-csv.zip (not downloaded; run: fdic.py fetch)

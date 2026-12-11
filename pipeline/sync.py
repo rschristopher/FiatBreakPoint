@@ -37,6 +37,10 @@ def main() -> int:
     if rc != 0:
         print("BREAKER FAILED", file=sys.stderr)
         return 2
+    rc = run("fdic.py", "build")  # rebuild FDIC AOCI aggregate from cached zips
+    if rc != 0:
+        print("FDIC BUILD FAILED", file=sys.stderr)
+        return 2
     rc = run("history.py")
     if rc != 0:
         return 2

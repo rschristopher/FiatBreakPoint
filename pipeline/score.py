@@ -167,6 +167,23 @@ def vector3_employment(as_of: pd.Timestamp | None = None) -> dict:
 # ---------------------------------------------------------------------------
 
 
+def _load_fdic_aoci() -> pd.Series:
+    """System AOCI as % of equity, quarterly (FDIC RIS call reports).
+    Indexed by quarter-END date (e.g. 2022Q4 -> 2022-12-31). Built by
+    pipeline/fdic.py."""
+    import pathlib
+
+    p = pathlib.Path(__file__).resolve().parent.parent / "data" / "processed" / "fdic_aoci_quarterly.csv"
+    df = pd.read_csv(p)
+    # 'quarter' like '2022Q4' -> quarter-end date
+    def qend(q: str) -> pd.Timestamp:
+        year, qq = q.split("Q")
+        return pd.Timestamp(year=int(year), month=3 * int(qq), day=1) + pd.offsets.QuarterEnd(0)
+
+    df["quarter_end"] = df["quarter"].map(qend)
+    return df.set_index("quarter_end")["aoci_pct_eq"].sort_index()
+
+
 def vector1_banking(as_of: pd.Timestamp | None = None) -> dict:
     delinq = _load("DALLCIACBEP")  # $M, quarterly
     biz_dr = _load("DRBLACBS")  # % rate, quarterly
@@ -193,7 +210,35 @@ def vector1_banking(as_of: pd.Timestamp | None = None) -> dict:
     c_low = float(c_cut.tail(8).min())
     conc_score = _piecewise(cur_c - c_low, [(0.0, 0), (0.5, 30), (1.0, 70), (2.0, 100)])
 
-    score = 0.4 * delinq_score + 0.3 * rate_score + 0.3 * conc_score
+    # d) AOCI as % of equity (FDIC call reports): the SVB-episode signal.
+    # Calibration (FDIC RIS system aggregates, pipeline/fdic.py):
+    #   2016-2021: -0.1% to -4.2% (benign regime)
+    #   2022Q4:    -15.9% (SVB-episode peak; individual banks far worse -
+    #              SVB's own AFS AOCI was -12% of equity, and HTM+AFS
+    #              combined exceeded equity per FDIC findings)
+    #   2026Q3:    -5.9% (current)
+    # Bands: 0% = benign; -5% = watch; -10% = elevated; -16%+ = breakpoint
+    # conditions (calibrated so the 2022Q4 system peak scores ~100).
+    aoci_score = None
+    cur_aoci = None
+    try:
+        aoci = _load_fdic_aoci()
+        a_cut = aoci[aoci.index <= as_of].dropna()
+        if len(a_cut):
+            cur_aoci = float(a_cut.iloc[-1])
+            # curve ascending in x: more negative AOCI -> higher score
+            aoci_score = _piecewise(-cur_aoci, [(0, 0), (5, 30), (10, 65), (16, 100)])
+    except FileNotFoundError:
+        pass  # fdic aggregate not built; score without it (lower bound)
+
+    if aoci_score is None:
+        # renormalize remaining components
+        score = (0.4 * delinq_score + 0.3 * rate_score + 0.3 * conc_score) / 1.0 * (1 / 0.7)
+        score = min(100.0, score)
+        weights_note = "aoci unavailable; components renormalized"
+    else:
+        score = 0.3 * delinq_score + 0.25 * rate_score + 0.2 * conc_score + 0.25 * aoci_score
+        weights_note = "full"
 
     return {
         "as_of": str(pd.Timestamp(as_of).date()),
@@ -201,6 +246,8 @@ def vector1_banking(as_of: pd.Timestamp | None = None) -> dict:
         "ci_delinq_ratio_2y_low": round(d_ratio, 2),
         "business_delinq_rate_pct": round(cur_r, 2),
         "cre_construction_pct_capital": round(cur_c, 2),
+        "aoci_pct_eq": None if cur_aoci is None else round(cur_aoci, 1),
+        "weights": weights_note,
         "score": round(score, 1),
     }
 
