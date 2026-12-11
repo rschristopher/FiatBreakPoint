@@ -1,6 +1,12 @@
 # FiatBreakPoint
 Tracking the Cantillon Effect and the structural limits of the fiat monetary system
 
+**[Read the project plan →](docs/PLAN.md)**
+
+The core idea: a **Fiat Breakpoint Index** — three stack-ranked vectors measured from
+public data showing the conditions under which the Fed will be *forced* to intervene.
+Sober, defensible, no ideology, no remedies. Just the measurement.
+
 
 ## Brainstorming
 
