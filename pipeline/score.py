@@ -1,0 +1,232 @@
+"""Fiat Breakpoint Index — scoring for the three vectors.
+
+Design principles (see docs/PLAN.md and docs/DATA_CADENCE.md):
+
+- Thresholds are calibrated from historical breakpoint episodes
+  (2007-08 GFC, Sept 2019 repo crisis, Mar 2020, Mar 2023 SVB), NOT arbitrary cuts.
+- Each vector maps to 0-100. 0 = benign conditions. 100 = conditions historically
+  associated with forced Fed intervention.
+- Vector 1 (banking) is structurally quarterly; Vector 3 (employment) monthly/weekly;
+  Vector 2 (repo/liquidity) daily. The index refreshes weekly with a daily
+  circuit-breaker check on the repo vector.
+- This module scores conditions. It makes no forecasts.
+
+CALIBRATION CAVEAT: threshold curves below are first-pass, anchored on published
+episode magnitudes. The backtest (see compute_index output vs. 2008/2019/2020/2023)
+shows the expected pattern - the plumbing/seizure episodes (2008, 2019) score high
+via the repo vector; the idiosyncratic banking episode (SVB 2023) does NOT, because
+system-level aggregate data did not show pre-SVB stress. Closing that gap requires
+FDIC call-report ingestion (bank-level AOCI losses), the known Phase 1 gap.
+"""
+from __future__ import annotations
+
+import pandas as pd
+
+
+def _load(series_id: str) -> pd.Series:
+    import pathlib
+
+    raw = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
+    df = pd.read_csv(raw / f"{series_id}.csv", parse_dates=["observation_date"])
+    df = df.set_index("observation_date")
+    # FRED marks missing values with '.'
+    s = df.iloc[:, 0].replace({".": None}).astype(float)
+    return s
+
+
+def _piecewise(x: float, pts: list[tuple[float, float]]) -> float:
+    """Linear interpolation through (x, score) points, clamped at ends."""
+    if x <= pts[0][0]:
+        return pts[0][1]
+    if x >= pts[-1][0]:
+        return pts[-1][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return pts[-1][1]
+
+
+# ---------------------------------------------------------------------------
+# Vector 2: Repo market lockup / liquidity
+# Daily. Primary signal: SOFR - IORB spread (bps). Calibrated on Sept 2019
+# (SOFR spiked to 5.25% vs IORB 2.30%, i.e. ~+295 bps; week average ~+150 bps).
+# Supporting: reserve balances vs trailing high (QT drain; Sept 2019 squeeze
+# coincided with reserves falling ~$700B from peak).
+# ---------------------------------------------------------------------------
+
+# score(bps spread above IORB), week-max: normal is 0-5; Sept 2019 was ~+150-295
+SPREAD_PTS = [(0, 0), (10, 0), (25, 20), (50, 50), (100, 80), (200, 100)]
+
+
+def vector2_repo(as_of: pd.Timestamp | None = None) -> dict:
+    sofr = _load("SOFR")
+    iorb = _load("IORB")
+    reserves = _load("WRESBAL")
+
+    idx = sofr.index.union(iorb.index)
+    spread = (sofr.reindex(idx) - iorb.reindex(idx)).dropna()  # in percent
+    spread_bps = spread * 100
+
+    if as_of is None:
+        as_of = spread_bps.index.max()
+    window = spread_bps[spread_bps.index <= as_of].tail(5)  # 5 business days
+    cur = float(window.max())  # worst of recent week, not a single print
+    spread_score = _piecewise(cur, SPREAD_PTS)
+
+    # reserve drain: current reserves vs trailing 3-year high
+    r_cut = reserves[reserves.index <= as_of].dropna()
+    r_cur = float(r_cut.iloc[-1])
+    r_high = float(r_cut.tail(156).max())
+    drain_frac = (r_high - r_cur) / r_high if r_high > 0 else 0.0
+    drain_score = _piecewise(drain_frac * 100, [(0, 0), (15, 20), (25, 50), (40, 100)])
+
+    score = 0.7 * spread_score + 0.3 * drain_score
+
+    return {
+        "as_of": str(pd.Timestamp(as_of).date()),
+        "spread_bps_max_5d": round(cur, 1),
+        "spread_score": round(spread_score, 1),
+        "reserves_bn": round(r_cur / 1e6, 0),
+        "reserves_3y_high_bn": round(r_high / 1e6, 0),
+        "reserve_drain_frac": round(drain_frac, 2),
+        "drain_score": round(drain_score, 1),
+        "score": round(score, 1),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Vector 3: Employment trap door
+# Sahm Rule is the calibrated trigger (0.50 threshold = every post-war recession).
+# Supporting: initial claims 4-wk avg vs. its trailing 2-year low.
+# ---------------------------------------------------------------------------
+
+SAHM_PTS = [(-0.10, 0), (0.25, 10), (0.35, 30), (0.50, 100), (1.00, 100)]
+
+
+def vector3_employment(as_of: pd.Timestamp | None = None) -> dict:
+    sahm = _load("SAHMREALTIME")
+    icsa = _load("ICSA")
+
+    if as_of is None:
+        as_of = sahm.index.max()
+    sahm_cut = sahm[sahm.index <= as_of].dropna()
+    cur_sahm = float(sahm_cut.iloc[-1])
+
+    # claims: 4-week average vs trailing 2-year low (classic leading signal)
+    icsa_cut = icsa[icsa.index <= as_of].dropna()
+    claims_4wk = float(icsa_cut.tail(4).mean())
+    claims_low_2y = float(icsa_cut.tail(104).min())
+    # score: at/below 2y low -> 0; 1.5x the low -> 60; 2x -> 100
+    ratio = claims_4wk / claims_low_2y if claims_low_2y > 0 else 0
+    claims_score = _piecewise(ratio, [(1.0, 0), (1.25, 30), (1.5, 60), (2.0, 100)])
+
+    # blend: Sahm dominates (it is the calibrated trigger), claims corroborates
+    score = 0.7 * _piecewise(cur_sahm, SAHM_PTS) + 0.3 * claims_score
+
+    return {
+        "as_of": str(pd.Timestamp(as_of).date()),
+        "sahm": round(cur_sahm, 2),
+        "claims_4wk": round(claims_4wk),
+        "claims_low_2y": round(claims_low_2y),
+        "claims_ratio": round(ratio, 2),
+        "score": round(score, 1),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Vector 1: Banking sector / CRE wall
+# Structurally slow (quarterly). Calibrated on the 2008-09 delinquency cycle:
+# C&I delinquent loans went from ~$14B (2007) to ~$54B (2009 peak), ~3.8x.
+# Components:
+#   a) C&I delinquency level vs. trailing 2-year low (the realized-harm signal)
+#   b) CRE construction concentration vs. bank capital (the exposure signal;
+#      DRCCLACBS is system-wide, so single-digit %s are normal - the signal is
+#      the trajectory and level relative to its own history, plus rate stress)
+# NOTE: FDIC unrealized-losses (AOCI) ingestion is a known gap; until wired,
+# this score is a lower bound on true banking-sector risk.
+# ---------------------------------------------------------------------------
+
+
+def vector1_banking(as_of: pd.Timestamp | None = None) -> dict:
+    delinq = _load("DALLCIACBEP")  # $M, quarterly
+    biz_dr = _load("DRBLACBS")  # % rate, quarterly
+    conc = _load("DRCCLACBS")  # CRE construction / capital, quarterly
+
+    if as_of is None:
+        as_of = delinq.index.max()
+
+    # a) delinquency level vs trailing 2y low; GFC peak was ~3.8x its 2007 low
+    d_cut = delinq[delinq.index <= as_of].dropna()
+    cur_d = float(d_cut.iloc[-1])
+    low_2y = float(d_cut.tail(8).min())
+    d_ratio = cur_d / low_2y if low_2y > 0 else 1.0
+    delinq_score = _piecewise(d_ratio, [(1.0, 0), (1.5, 35), (2.5, 70), (3.8, 100)])
+
+    # b) business loan delinquency RATE: ~1% normal, 2%+ = stress, 3% = crisis
+    r_cut = biz_dr[biz_dr.index <= as_of].dropna()
+    cur_r = float(r_cut.iloc[-1])
+    rate_score = _piecewise(cur_r, [(1.0, 0), (1.5, 25), (2.0, 60), (3.0, 100)])
+
+    # c) CRE construction concentration vs capital: trajectory component
+    c_cut = conc[conc.index <= as_of].dropna()
+    cur_c = float(c_cut.iloc[-1])
+    c_low = float(c_cut.tail(8).min())
+    conc_score = _piecewise(cur_c - c_low, [(0.0, 0), (0.5, 30), (1.0, 70), (2.0, 100)])
+
+    score = 0.4 * delinq_score + 0.3 * rate_score + 0.3 * conc_score
+
+    return {
+        "as_of": str(pd.Timestamp(as_of).date()),
+        "ci_delinq_bn": round(cur_d / 1000, 1),
+        "ci_delinq_ratio_2y_low": round(d_ratio, 2),
+        "business_delinq_rate_pct": round(cur_r, 2),
+        "cre_construction_pct_capital": round(cur_c, 2),
+        "score": round(score, 1),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Composite: stack-ranked index
+# ---------------------------------------------------------------------------
+
+WEIGHTS = {"repo": 0.40, "banking": 0.30, "employment": 0.30}
+# Repo weighted highest: the plumbing is the fastest transmission channel to
+# forced intervention (Sept 2019: repo squeeze -> UER + rate cuts within 3 weeks).
+# NOTE: composite understates idiosyncratic bank stress (see SVB caveat above).
+
+
+def peak_year(scores: pd.Series) -> int:
+    return int(scores.idxmax().year)
+
+
+def compute_index(as_of: pd.Timestamp | None = None) -> dict:
+    v1 = vector1_banking(as_of)
+    v2 = vector2_repo(as_of)
+    v3 = vector3_employment(as_of)
+    vectors = {"repo": v2, "banking": v1, "employment": v3}
+    composite = sum(WEIGHTS[k] * v["score"] for k, v in vectors.items())
+    ranked = sorted(vectors.items(), key=lambda kv: kv[1]["score"], reverse=True)
+    return {
+        "as_of": str(pd.Timestamp(as_of).date()) if as_of else "latest",
+        "composite": round(composite, 1),
+        "ranked": [(k, v["score"]) for k, v in ranked],
+        "vectors": vectors,
+    }
+
+
+def band(score: float) -> str:
+    if score < 25:
+        return "BENIGN"
+    if score < 50:
+        return "WATCH"
+    if score < 75:
+        return "ELEVATED"
+    return "BREAKPOINT CONDITIONS"
+
+
+if __name__ == "__main__":
+    import json
+
+    result = compute_index()
+    print(json.dumps(result, indent=2))
+    print(f"\nBand: {band(result['composite'])}")

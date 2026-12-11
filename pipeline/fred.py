@@ -17,8 +17,10 @@ FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 # Series tracked by the three vectors. Grouped by vector for provenance.
 SERIES: dict[str, dict[str, str]] = {
     # Vector 1: Banking sector insolvency / CRE wall
-    "DRTSCILM": "Commercial real estate loans as % of bank assets (all banks)",
-    "DRCCLACBS": "CRE construction loans as % of bank capital, quarterly",
+    "DRCCLACBS": "CRE construction loans as % of bank capital, all commercial banks, quarterly",
+    "TLAACBW027SBOG": "Total assets, all commercial banks (weekly, for exposure share)",
+    "DALLCIACBEP": "Delinquencies on all loans and leases, C&I, all commercial banks ($M, quarterly)",
+    "DRBLACBS": "Delinquency rate on business loans, all commercial banks (%, quarterly)",
     # Vector 2: Repo market / liquidity
     "SOFR": "Secured overnight financing rate (daily)",
     "IORB": "Interest rate on reserve balances (daily)",
