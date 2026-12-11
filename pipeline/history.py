@@ -1,0 +1,57 @@
+"""Compute the full historical score history and write to data/processed/.
+
+Output: scores_history.csv with columns
+    as_of, composite, band, v1_banking, v2_repo, v3_employment, top_vector
+
+Cadence note (docs/DATA_CADENCE.md): daily repo score uses daily data; banking and
+employment scores step with their publication cadence but are computed at daily
+grain here so the stacked chart is continuous. Weekly publish = rows on Mondays.
+"""
+from __future__ import annotations
+
+import pathlib
+
+import pandas as pd
+
+from pipeline.score import band, compute_index
+
+OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "processed"
+
+# Compute daily from 2007-01-01 (covers GFC onward). Weekly steps between data
+# updates are cheap: ~7300 daily evaluations.
+START = pd.Timestamp("2007-01-01")
+
+
+def build_history() -> pd.DataFrame:
+    # daily grid over the union of available data
+    end = pd.Timestamp.today().normalize()
+    days = pd.bdate_range(START, end)
+
+    rows = []
+    for i, d in enumerate(days):
+        r = compute_index(d)
+        vs = r["vectors"]
+        rows.append(
+            {
+                "as_of": d.date(),
+                "composite": r["composite"],
+                "band": band(r["composite"]),
+                "v1_banking": vs["banking"]["score"],
+                "v2_repo": vs["repo"]["score"],
+                "v3_employment": vs["employment"]["score"],
+                "top_vector": r["ranked"][0][0],
+            }
+        )
+        if i % 500 == 0:
+            print(f"  ...{d.date()} ({i}/{len(days)})")
+
+    df = pd.DataFrame(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / "scores_history.csv"
+    df.to_csv(out, index=False)
+    print(f"wrote {out} ({len(df)} rows)")
+    return df
+
+
+if __name__ == "__main__":
+    build_history()

@@ -59,19 +59,36 @@ SPREAD_PTS = [(0, 0), (10, 0), (25, 20), (50, 50), (100, 80), (200, 100)]
 
 
 def vector2_repo(as_of: pd.Timestamp | None = None) -> dict:
+    """Repo/liquidity score.
+
+    IMPORTANT data-coverage note: FRED's SOFR/IORB pair only starts 2021-07-29
+    (IORB began with the 2021 rate regime). The Sept 2019 episode therefore
+    cannot be scored on the spread; it is scored on the reserve-drain signal,
+    which does fire correctly at 2019-09 (drain ~41% vs 3y high). For dates
+    before SOFR coverage, the spread component is dropped and the drain
+    component carries the score. Going forward (SOFR+IORB both live) the spread
+    dominates at 0.7 weight; the drain is a slow context signal.
+    """
     sofr = _load("SOFR")
     iorb = _load("IORB")
     reserves = _load("WRESBAL")
 
+    if as_of is None:
+        as_of = sofr.index.max()
+
+    # spread component (only where both series exist)
     idx = sofr.index.union(iorb.index)
     spread = (sofr.reindex(idx) - iorb.reindex(idx)).dropna()  # in percent
     spread_bps = spread * 100
-
-    if as_of is None:
-        as_of = spread_bps.index.max()
-    window = spread_bps[spread_bps.index <= as_of].tail(5)  # 5 business days
-    cur = float(window.max())  # worst of recent week, not a single print
-    spread_score = _piecewise(cur, SPREAD_PTS)
+    spread_cut = spread_bps[spread_bps.index <= as_of]
+    have_spread = len(spread_cut) > 0
+    if have_spread:
+        window = spread_cut.tail(5)  # 5 business days
+        cur = float(window.max())  # worst of recent week, not a single print
+        spread_score = _piecewise(cur, SPREAD_PTS)
+    else:
+        cur = float("nan")
+        spread_score = None
 
     # reserve drain: current reserves vs trailing 3-year high
     r_cut = reserves[reserves.index <= as_of].dropna()
@@ -80,12 +97,15 @@ def vector2_repo(as_of: pd.Timestamp | None = None) -> dict:
     drain_frac = (r_high - r_cur) / r_high if r_high > 0 else 0.0
     drain_score = _piecewise(drain_frac * 100, [(0, 0), (15, 20), (25, 50), (40, 100)])
 
-    score = 0.7 * spread_score + 0.3 * drain_score
+    if have_spread:
+        score = 0.7 * spread_score + 0.3 * drain_score
+    else:
+        score = drain_score
 
     return {
         "as_of": str(pd.Timestamp(as_of).date()),
-        "spread_bps_max_5d": round(cur, 1),
-        "spread_score": round(spread_score, 1),
+        "spread_bps_max_5d": None if not have_spread else round(cur, 1),
+        "spread_score": None if spread_score is None else round(spread_score, 1),
         "reserves_bn": round(r_cur / 1e6, 0),
         "reserves_3y_high_bn": round(r_high / 1e6, 0),
         "reserve_drain_frac": round(drain_frac, 2),
