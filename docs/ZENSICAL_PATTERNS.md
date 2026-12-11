@@ -72,9 +72,13 @@ hand-rolled config:
 
 ## Structure
 
+Layout follows the lingua/ora convention: the Zensical project lives in a
+subdirectory (`site/`), content in `site/docs/`, built output in
+`site/site/` (gitignored). The repo root keeps the data pipeline.
+
 ```
 FiatBreakPoint/
-  site-src/
+  site/
     zensical.toml          # nav: Index, 5 Pillars, Essays, Data, Tooling
     docs/
       index.md             # landing: score card + chart (generated embeds)
@@ -88,20 +92,36 @@ FiatBreakPoint/
         *.mjs              # tooling modules
     overrides/             # theme partials (only when needed)
     site/                  # built output (gitignored)
-  .github/workflows/docs.yml   # Pages deploy on push to main
+  .github/workflows/publish.yml   # Pages deploy on push to main
   pipeline/                # data pipeline + site generation
 ```
 
 ## Build & deploy
 
-- Local: `cd site-src && uvx zensical serve` (dev) / `zensical build`
-- CI: push to main → GitHub Actions builds and deploys to Pages
+- Local: `cd site && uvx zensical serve` (dev) / `zensical build`
+- CI: push to main → GitHub Actions builds and deploys to GitHub Pages
+  (same mechanism as the rschristopher sister sites)
 - The weekly publish job (`pipeline/publish.py`) regenerates data pages +
   chart + JSON, commits, pushes; CI deploys.
+
+## Hosting & domain (decided 2026-12-11)
+
+- **GitHub Pages**, same as the rschristopher sister sites. Repo:
+  `rschristopher/FiatBreakPoint`, Pages built from `main`.
+- **Custom domain: fiatbreakpoint.com** (to register). Rationale: the sister
+  sites are on custom domains (ischristtrue.com etc.) and the brand only
+  works as a standalone name; a `rschristopher.github.io/fiatbreakpoint`
+  path would undercut it and complicate cross-site linking.
+- GitHub Pages supports custom domains via a `CNAME` file in the published
+  output (the sister sites already do this: ischristtrue.com has
+  `docs/CNAME`). DNS: A records / ALIAS to GitHub Pages, per GitHub's docs.
+- Until the domain is live, the Pages default URL works for development.
 
 ## Open questions
 
 - Zensical version pinning: CI uses `pip install zensical` (latest). For
   determinism we may pin a version in the workflow. Decide at scaffold time.
-- Whether the old hand-built `site/index.html` stays as a redirect stub or
-  is removed once the Zensical landing page exists.
+- Whether the old hand-built `site/index.html` (repo root) stays as a
+  redirect stub or is removed once the Zensical landing page exists.
+- Domain registration: fiatbreakpoint.com vs alternatives (.org, .io) --
+  check availability when ready to register.

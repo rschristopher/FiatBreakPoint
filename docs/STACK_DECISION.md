@@ -23,7 +23,7 @@ Why Zensical over plain MkDocs Material for this site:
 
 ```
 FiatBreakPoint/
-  site-src/                  # zensical project (like ora/)
+  site/                      # zensical project (like ora/)
     zensical.toml            # nav, theme, site_url
     docs/                    # content (markdown + assets)
       index.md               # landing: the index score card + chart
@@ -45,17 +45,17 @@ FiatBreakPoint/
 pipeline/*.py → data/processed/*.csv, output/*.png
       ↓
 pipeline/site.py (rewritten for zensical)
-      → site-src/docs/data/*.md   (generated tables, score card, chart refs)
-      → site-src/docs/assets/*.png, *.json
+      → site/docs/data/*.md   (generated tables, score card, chart refs)
+      → site/docs/assets/*.png, *.json
       ↓
-uvx zensical build → site-src/site/
+uvx zensical build → site/site/
 ```
 
 - Generated data pages are committed (reproducible build from repo alone)
 - Interactive tooling: vanilla-JS `.mjs` modules reading committed JSON
   (no framework, no node build step) -- the lingua pattern
-- The existing hand-built `site/index.html` (current publication page) gets
-  replaced by the zensical landing page once the scaffold exists
+- The existing hand-built root `site/index.html` (current publication page)
+  gets replaced by the zensical landing page once the scaffold exists
 
 ## When to reconsider
 
