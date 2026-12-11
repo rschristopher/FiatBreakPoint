@@ -16,7 +16,14 @@ Note on certs: RIS uses 5-digit cert strings (e.g. '24735' = SVB), NOT the
 4-digit FDIC cert (2473). Join on CERT within the same quarter file set.
 
 Outputs: data/processed/fdic_aoci_quarterly.csv
-  columns: quarter, n_banks, aoci_bn, eq_bn, aoci_pct_eq, worst_bank_aoci_pct_eq
+  columns: quarter, n_banks, aoci_bn, htm_bn, eq_bn, aoci_pct_eq, htm_pct_eq,
+           unrealized_pct_eq (combined), worst_bank_unrealized_pct_eq
+
+Field notes (call report schedule CT/VS):
+  CT1AOCI  = accumulated other comprehensive income (AFS unrealized), $000s
+  CT1HTMSU = HTM securities unrealized surplus(+)/deficit(-), $000s
+  The SVB-episode signal is AOCI+HTM combined vs equity: SVB's HTM hole was
+  the story, and CT1AOCI alone misses it.
 
 Usage:
   python pipeline/fdic.py fetch   # download zips to data/fdic_raw/ (large!)
@@ -95,25 +102,34 @@ def build() -> None:
                     if "CT1AOCI" not in idx or "CERT" not in idx:
                         continue
                     i_aoci, i_cert = idx["CT1AOCI"], idx["CERT"]
+                    i_htm = idx.get("CT1HTMSU")
                     i_eq = idx.get("EQ")
-                    i_asset = idx.get("ASSET")
+
+                    def num(row, i):
+                        if i is None:
+                            return 0.0
+                        v = row[i]
+                        return float(v.replace(",", "")) if v else 0.0
 
                     n = 0
                     aoci = 0.0
+                    htm = 0.0
                     eq = 0.0
-                    worst = None  # (ratio, cert)
+                    worst = None  # (combined ratio, cert)
                     for row in r:
                         try:
-                            a = float(row[i_aoci].replace(",", "")) if row[i_aoci] else 0.0
-                            e = float(row[i_eq].replace(",", "")) if i_eq is not None and row[i_eq] else 0.0
+                            a = num(row, i_aoci)
+                            h = num(row, i_htm)
+                            e = num(row, i_eq)
                         except ValueError:
                             continue
                         if e <= 0:
                             continue
                         n += 1
                         aoci += a
+                        htm += h
                         eq += e
-                        ratio = a / e
+                        ratio = (a + h) / e
                         if worst is None or ratio < worst[0]:
                             worst = (ratio, row[i_cert])
 
@@ -128,17 +144,25 @@ def build() -> None:
                         "qsort": f"{q[:2]}{q[2:]}",
                         "n_banks": n,
                         "aoci_bn": round(aoci / 1e6, 1),  # $000s -> $bn
+                        "htm_bn": round(htm / 1e6, 1),
                         "eq_bn": round(eq / 1e6, 1),
                         "aoci_pct_eq": round(100 * aoci / eq, 1),
-                        "worst_bank_aoci_pct_eq": round(100 * worst[0], 1),
+                        "htm_pct_eq": round(100 * htm / eq, 1),
+                        "unrealized_pct_eq": round(100 * (aoci + htm) / eq, 1),
+                        "worst_bank_unrealized_pct_eq": round(100 * worst[0], 1),
                         "worst_bank_cert": worst[1],
                     }
                 )
-                print(f"  {rows[-1]['quarter']}: {n} banks, AOCI/EQ {rows[-1]['aoci_pct_eq']}%")
+                print(f"  {rows[-1]['quarter']}: {n} banks, AOCI/EQ {rows[-1]['aoci_pct_eq']}%, "
+                      f"combined {rows[-1]['unrealized_pct_eq']}%")
 
     rows.sort(key=lambda r: r["qsort"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    fields = ["quarter", "n_banks", "aoci_bn", "eq_bn", "aoci_pct_eq", "worst_bank_aoci_pct_eq", "worst_bank_cert"]
+    fields = [
+        "quarter", "n_banks", "aoci_bn", "htm_bn", "eq_bn",
+        "aoci_pct_eq", "htm_pct_eq", "unrealized_pct_eq",
+        "worst_bank_unrealized_pct_eq", "worst_bank_cert",
+    ]
     with OUT.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         w.writeheader()

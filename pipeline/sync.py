@@ -47,6 +47,9 @@ def main() -> int:
     rc = run("chart.py")
     if rc != 0:
         return 2
+    rc = run("site.py")  # static site generation (published by publish.py)
+    if rc != 0:
+        return 2
     print("sync complete")
     return 0
 

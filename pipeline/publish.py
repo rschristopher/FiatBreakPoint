@@ -64,7 +64,7 @@ def main() -> int:
         print("no material change since last publish; committing snapshot only")
 
     # commit + push
-    subprocess.run(["git", "add", "data/processed", "output"], cwd=ROOT, check=True)
+    subprocess.run(["git", "add", "data/processed", "output", "site"], cwd=ROOT, check=True)
     diff = subprocess.run(
         ["git", "diff", "--cached", "--quiet"], cwd=ROOT
     ).returncode
