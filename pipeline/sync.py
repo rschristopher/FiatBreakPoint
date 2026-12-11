@@ -29,6 +29,10 @@ def main() -> int:
     if rc != 0:
         print("FETCH FAILED", file=sys.stderr)
         return 1
+    rc = run("audit.py")  # data hygiene gate; fails sync on real problems
+    if rc != 0:
+        print("AUDIT FAILED", file=sys.stderr)
+        return 2
     rc = run("breaker.py")
     if rc != 0:
         print("BREAKER FAILED", file=sys.stderr)

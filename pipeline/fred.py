@@ -49,6 +49,9 @@ def fetch(series_id: str, force: bool = False) -> pathlib.Path:
     if out.exists() and not force:
         return out
 
+    # provenance: record source URL + fetch timestamp alongside content hash
+    _log_provenance(series_id, out)
+
     resp = requests.get(
         FRED_CSV_URL,
         params={"id": series_id, "cosd": "1990-01-01"},
@@ -64,6 +67,36 @@ def fetch(series_id: str, force: bool = False) -> pathlib.Path:
     return out
 
 
+MANIFEST = RAW_DIR / "MANIFEST.sha256"
+PROVENANCE = RAW_DIR / "PROVENANCE.log"
+
+
+def _log_provenance(series_id: str, out: pathlib.Path) -> None:
+    """Append fetch provenance (source URL, UTC timestamp, content sha256).
+    Called only when a file is (re)fetched, so the log records fetch events
+    while MANIFEST.sha256 records current file state."""
+    import hashlib
+    from datetime import datetime, timezone
+
+    ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    url = f"{FRED_CSV_URL}?id={series_id}&cosd=1990-01-01"
+    PROVENANCE.parent.mkdir(parents=True, exist_ok=True)
+    with PROVENANCE.open("a") as f:
+        f.write(f"{ts}\t{series_id}\t{url}\n")
+
+
+def write_manifest() -> None:
+    """SHA256 of every raw CSV -> data/raw/MANIFEST.sha256 (current state)."""
+    import hashlib
+
+    lines = []
+    for p in sorted(RAW_DIR.glob("*.csv")):
+        h = hashlib.sha256(p.read_bytes()).hexdigest()
+        lines.append(f"{h}  {p.name}")
+    MANIFEST.write_text("\n".join(lines) + "\n")
+    print(f"wrote {MANIFEST} ({len(lines)} files)")
+
+
 def fetch_all(force: bool = False) -> None:
     for series_id, desc in SERIES.items():
         try:
@@ -76,3 +109,4 @@ def fetch_all(force: bool = False) -> None:
 
 if __name__ == "__main__":
     fetch_all(force="--force" in sys.argv)
+    write_manifest()

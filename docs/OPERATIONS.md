@@ -4,10 +4,17 @@
 
 ### 1. Daily sync — `pipeline/sync.py`
 
-Deterministic chain: `fred.py` (fetch raw CSVs) → `history.py` (recompute all
-scores) → `chart.py` (regenerate signature chart). Recomputes the full history
-daily rather than incrementally, which keeps the pipeline stateless and
-idempotent (~80s runtime; correctness over efficiency at this scale).
+Deterministic chain: `fred.py` (fetch raw CSVs) → `audit.py` (data hygiene
+ gate: interior gaps beyond holidays, duplicates, unexpected negatives —
+ fails the sync on real problems) → `breaker.py` (daily repo circuit breaker)
+→ `history.py` (recompute all scores) → `chart.py` (regenerate signature chart).
+Recomputes the full history daily rather than incrementally, which keeps the
+pipeline stateless and idempotent (~90s runtime; correctness over efficiency
+at this scale).
+
+Data quality gate: `audit.py` runs inside every sync and writes
+`data/processed/data_audit.csv`. See `docs/DATA_AUDIT.md` for the current
+audit state and provenance of every series.
 
 - **When:** cron weekdays 10:00 ET (after NY Fed SOFR/RRP morning prints,
   safely after any overnight data release).
