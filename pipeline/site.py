@@ -71,9 +71,11 @@ intervene. Not a forecast. A measurement.
 
 *Three measures of forced-intervention risk, 2007-present (weekly). Each line
 is one measure on its own 0-100 scale, filled to the axis; the dashed line is
-the composite. The yellow band (75-100) is the zone where the Fed has been
-forced to act in past episodes; the red line at 100 marks full breakpoint
-conditions. Dashed vertical lines mark historical episodes.*
+the composite. The yellow line at 75 marks the zone where the Fed has been
+forced to respond in past episodes -- above it, intervention is likely, though
+the Fed's own judgment decides the exact response (in the end, some form of
+money printing is really all they can do). Dashed vertical lines mark
+historical episodes.*
 
 ## How to read this
 

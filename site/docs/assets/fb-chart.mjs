@@ -52,27 +52,29 @@
         ctx.textBaseline = "top";
         ctx.fillText(ev.label, x, chartArea.top + 2);
       });
-      // warning band 75-100: "Fed likely to act in this zone"
+      // warning zone: yellow line at 75, shaded band above it
+      // "Fed likely to act" - not deterministic; the Fed's own judgment decides,
+      // but historically this is where they have been forced to respond.
       const y75 = scales.y.getPixelForValue(75);
       const y100 = scales.y.getPixelForValue(100);
-      ctx.fillStyle = isDark() ? "rgba(234,179,8,0.12)" : "rgba(234,179,8,0.15)";
+      ctx.fillStyle = isDark() ? "rgba(234,179,8,0.10)" : "rgba(234,179,8,0.12)";
       ctx.fillRect(chartArea.left, y100, chartArea.right - chartArea.left, y75 - y100);
-      // band label inside the band, left side, not clipped
-      ctx.fillStyle = isDark() ? "rgba(234,179,8,0.9)" : "rgba(161,98,7,0.95)";
-      ctx.font = "bold 11px sans-serif";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "top";
-      ctx.fillText("warning zone: Fed likely to act", chartArea.left + 6, y100 + 4);
-      // 100 line at very top
-      ctx.strokeStyle = "rgba(197,48,48,0.8)";
+      // yellow line at 75
+      ctx.strokeStyle = isDark() ? "rgba(234,179,8,0.9)" : "rgba(161,98,7,0.9)";
       ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
-      ctx.moveTo(chartArea.left, y100);
-      ctx.lineTo(chartArea.right, y100);
+      ctx.moveTo(chartArea.left, y75);
+      ctx.lineTo(chartArea.right, y75);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.lineWidth = 1;
+      // label on the line, left side
+      ctx.fillStyle = isDark() ? "rgba(234,179,8,0.95)" : "rgba(161,98,7,1)";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("75: Fed likely to act", chartArea.left + 6, y75 - 3);
       ctx.restore();
     },
   };
