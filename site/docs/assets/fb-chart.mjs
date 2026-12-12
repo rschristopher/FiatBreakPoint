@@ -19,12 +19,14 @@
     return (v && v.trim()) || fallback;
   }
   function isDark() {
-    return document.body.getAttribute("data-md-color-scheme") === "slate" ||
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const scheme = document.body.getAttribute("data-md-color-scheme");
+    if (scheme === "slate") return true;
+    if (scheme === "default") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
-  function compositeColor() {
-    return isDark() ? css("--md-default-fg-color", "#e0e0e0") : css("--md-default-fg-color", "#111");
-  }
+  // fixed colors that read on both light and dark backgrounds
+  const COMPOSITE_COLOR = "#e5e5e5"; // light gray: visible on dark, distinct on light
+  const COMPOSITE_COLOR_LIGHT = "#404040"; // dark gray for light mode
 
   const eventLines = {
     id: "eventLines",
@@ -108,7 +110,7 @@
         {
           label: "Composite",
           data: d.composite,
-          borderColor: compositeColor(),
+          borderColor: isDark() ? COMPOSITE_COLOR : COMPOSITE_COLOR_LIGHT,
           backgroundColor: "transparent",
           borderDash: [6, 3],
           pointRadius: 0,
@@ -143,16 +145,20 @@
     plugins: [eventLines],
   });
 
-  // re-render composite color when theme toggles (Material theme classes)
-  const observer = new MutationObserver(() => {
-    chart.data.datasets[3].borderColor = compositeColor();
+  // re-render colors when theme toggles
+  function applyTheme() {
+    chart.data.datasets[3].borderColor = isDark() ? COMPOSITE_COLOR : COMPOSITE_COLOR_LIGHT;
+    chart.options.scales.x.ticks.color = tickColor();
+    chart.options.scales.y.ticks.color = tickColor();
+    chart.options.scales.y.title.color = tickColor();
+    chart.options.scales.x.grid.color = gridColor();
+    chart.options.scales.y.grid.color = gridColor();
+    chart.options.plugins.legend.labels.color = tickColor();
     chart.update("none");
-  });
+  }
+  const observer = new MutationObserver(applyTheme);
   observer.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
   if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-      chart.data.datasets[3].borderColor = compositeColor();
-      chart.update("none");
-    });
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   }
 })();
