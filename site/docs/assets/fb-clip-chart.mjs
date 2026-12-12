@@ -26,25 +26,38 @@
   const tickColor = () => (isDark() ? "#aaa" : "#333");
 
   // Real economy: gold pre-1971 (gold-backed), green post-1971 (fiat).
-  // Paper layers: white/grey family -- one burden pressing on the real economy.
+  // Implemented as a hard-stop horizontal canvas gradient on the GDP
+  // dataset -- deterministic; per-point scriptable colors are resolved
+  // once at dataset level by Chart.js and cannot vary by index.
   const GOLD = "#b8860b";
   const GOLD_FILL = "rgba(184,134,11,0.55)";
   const GREEN = "#16a34a";
   const GREEN_FILL = "rgba(22,163,74,0.45)";
   const PAPER1 = "#94a3b8";        // light slate - M2
-  const PAPER1_FILL = isDark() ? "rgba(148,163,184,0.30)" : "rgba(148,163,184,0.35)";
+  const PAPER1_FILL = "rgba(148,163,184,0.35)";
   const PAPER2 = "#cbd5e1";        // lighter slate - federal debt
-  const PAPER2_FILL = isDark() ? "rgba(203,213,225,0.25)" : "rgba(203,213,225,0.40)";
+  const PAPER2_FILL = "rgba(203,213,225,0.40)";
   const PAPER3 = "#e2e8f0";        // near-white - equity claims
-  const PAPER3_FILL = isDark() ? "rgba(226,232,240,0.22)" : "rgba(226,232,240,0.45)";
+  const PAPER3_FILL = "rgba(226,232,240,0.45)";
   const NOTIONAL = "#6b7280";      // grey - derivatives notional (dashed)
 
   // Find the 1971 index for the zone split
   const idx1971 = d.dates.findIndex((x) => x >= "1971-07-01");
 
-  // Segment the GDP dataset: gold before 1971, green after
-  function segmentColors(base, fill, data) {
-    return data.map((_, i) => (i < idx1971 ? base : fill === base ? base : base));
+  // Build the two-zone gradient for the GDP dataset (border + fill).
+  function zoneGradient(chart, before, after) {
+    const { ctx, chartArea, scales } = chart;
+    if (!chartArea || idx1971 < 0) return before;
+    const x0 = chartArea.left;
+    const x1 = chartArea.right;
+    const xSplit = scales.x.getPixelForValue(idx1971);
+    const stop = Math.min(0.9999, Math.max(0.0001, (xSplit - x0) / (x1 - x0)));
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, before);
+    g.addColorStop(stop, before);
+    g.addColorStop(stop, after);
+    g.addColorStop(1, after);
+    return g;
   }
 
   const eventLines = {
@@ -102,20 +115,12 @@
         {
           label: "Real economy: GDP ($tn/yr)",
           data: d.gdp_tn,
-          borderColor: (ctx) => {
-            const i = ctx.dataIndex;
-            return i < idx1971 ? GOLD : GREEN;
-          },
-          backgroundColor: (ctx) => {
-            const i = ctx.dataIndex;
-            return i < idx1971 ? GOLD_FILL : GREEN_FILL;
-          },
+          // gradient assigned after chart creation (needs chartArea)
+          borderColor: GOLD,
+          backgroundColor: GOLD_FILL,
           fill: true,
           pointRadius: 0,
           borderWidth: 2,
-          segment: {
-            borderColor: (ctx) => (ctx.p0DataIndex < idx1971 ? GOLD : GREEN),
-          },
           yAxisID: "y",
           order: 4,
         },
@@ -195,6 +200,14 @@
     plugins: [eventLines],
   });
 
+  // apply the two-zone gradient once chartArea exists
+  function applyZoneColors() {
+    const gdp = chart.data.datasets[0];
+    gdp.borderColor = zoneGradient(chart, GOLD, GREEN);
+    gdp.backgroundColor = zoneGradient(chart, GOLD_FILL, GREEN_FILL);
+  }
+  applyZoneColors();
+
   function applyTheme() {
     chart.options.scales.x.ticks.color = tickColor();
     chart.options.scales.y.ticks.color = tickColor();
@@ -205,6 +218,7 @@
     chart.options.scales.y.grid.color = gridColor();
     chart.options.plugins.legend.labels.color = tickColor();
     chart.update("none");
+    applyZoneColors();
   }
   const observer = new MutationObserver(applyTheme);
   observer.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
