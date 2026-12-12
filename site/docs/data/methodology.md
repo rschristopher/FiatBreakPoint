@@ -17,8 +17,17 @@ Mar 2020, Mar 2023).
 
 ## Composite
 
-Weighted average: repo 0.40, banking 0.30, employment 0.30. Bands: <25
-benign, 25-50 watch, 50-75 elevated, >=75 breakpoint conditions.
+Noisy-OR trigger probability: `100 x (1 - prod(1 - w_i x s_i / 100))`, with
+trigger weights repo 0.9, banking 0.7, employment 0.6 -- the probability
+that each measure, read at 100, forces the Fed to act. The composite reads
+high when ANY measure is in trigger territory, not just when the average is
+high. Bands: <25 benign, 25-50 watch, 50-75 elevated, >=75 breakpoint
+conditions.
+
+Backtest at episode onset: 2008 GFC 97.7 (breakpoint), Sept 2019 repo 86.7
+(breakpoint), Mar 2020 59.7 (elevated; measures lagged, peaked 95+ by late
+March), Mar 2023 SVB 43.2 (watch; banking maxed at 40 -- a measure-coverage
+gap).
 
 ## Data
 

@@ -29,18 +29,21 @@ historical episodes.*
 <canvas id="fb-clip-chart" data-json="assets/data/clip_series.json" height="320"></canvas>
 <script type="module" src="assets/fb-clip-chart.mjs"></script>
 
-*The real economy (nominal GDP, green) against the paper economy: household
-corporate-equity and mutual-fund claims (red) and global OTC derivatives
-notional (purple, right axis, log scale). For every dollar of annual output,
-multiple dollars of claims are stacked on top -- and the gap widens with every
-round of rate suppression. [Full article: the real economy vs. the paper
-economy](pillars/real-vs-paper.md).*
+*The real economy (nominal GDP, green, bottom layer) with the paper economy
+stacked on top: M2 money (blue), federal debt (amber), household equity and
+fund claims (red). The purple dashed line is global OTC derivatives notional
+on the right axis (log scale) -- orders of magnitude above everything else.
+1959-present. The paper stack grows faster than output with every round of
+rate suppression; the gold window closes in 1971. [Full article: the real
+economy vs. the paper economy](pillars/real-vs-paper.md).*
 
 ## How to read this
 
 Each measure maps public data to a 0-100 risk score. The composite is a
-weighted average (repo 0.40, banking 0.30, employment 0.30). Bands:
-&lt;25 benign, 25-50 watch, 50-75 elevated, >=75 breakpoint conditions.
+noisy-OR trigger probability (repo 0.9, banking 0.7, employment 0.6) -- it
+reads high when ANY measure is in trigger territory, because the Fed has
+been forced to act on single-measure crises (Sept 2019 repo, Mar 2023 SVB).
+Bands: &lt;25 benign, 25-50 watch, 50-75 elevated, >=75 breakpoint conditions.
 
 The chart stacks the three measures ranked by risk at each date; event markers
 show historical episodes and the Fed's actual response. A high score means

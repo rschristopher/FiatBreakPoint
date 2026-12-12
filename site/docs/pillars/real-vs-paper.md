@@ -12,23 +12,30 @@ central bank's hand.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-clip-chart.mjs"></script>
 
-*Green: the real economy -- nominal GDP, the value of everything the
-country actually produces in a year. Red shaded area: paper claims --
-the market value of corporate equity and mutual fund shares held by
-households. Purple dashed: global OTC derivatives notional (BIS,
-semi-annual, right axis). Both axes are logarithmic and in trillions
-of dollars.*
+*Stacked, 1959-present, trillions of dollars. Bottom layer (green): the
+real economy -- nominal GDP, everything the country actually produces in
+a year. Stacked on top: the paper economy -- M2 money (blue), federal
+public debt (amber), household corporate-equity and mutual-fund claims
+(red). Purple dashed line, right axis (log scale): global OTC derivatives
+notional. Vertical markers: the gold window closing in 1971, Lehman,
+emergency QE.*
 
 As of the latest print:
 
 - The real economy produces roughly **$33 trillion** a year.
-- Paper claims on that production -- just household equity and fund
-  holdings, not debt, not derivatives -- stand near **$64 trillion**,
-  about **1.9x** annual output.
+- The paper stack on top of it -- M2 ($23tn) + federal debt ($39tn) +
+  household equity and fund claims ($64tn) -- totals about **$127
+  trillion**, roughly **3.8x** annual output.
 - Global OTC derivatives notional -- contracts whose entire purpose is
   to bet on or transfer the risk of future payments -- stand above
-  **$950 trillion**, roughly **29x** annual US output alone, and
-  roughly 15x total world output.
+  **$950 trillion**, roughly **29x** annual US output alone.
+
+The chart starts in 1959. Watch the stack: GDP grows slowly and
+steadily. The paper layers grow faster with every decade. The steps up
+in 2008-09 and 2020 are the balance sheet expanding to absorb the
+unwind. The derivative line on the right axis is the part nobody can
+see: a claim structure two orders of magnitude above the entire paper
+stack.
 
 Three numbers, all public, all re-computable. The chart starts in 2006.
 Note what happens to the gap in 2008-09, in 2020, and after 2022. Each
@@ -147,11 +154,11 @@ Honesty requires the negatives:
   payment streams, not net risk. Gross market values are far smaller.
   The figure measures the size of the claim structure, not the size of
   the hole if it all unwinds at once.
-- **Equity holdings are not the whole paper economy.** Household
-  equity and fund holdings exclude corporate debt, sovereign debt,
-  mortgage claims, and the entire interbank layer. Total financial
+- **The stack is not the whole paper economy.** M2, federal debt, and
+  household equity exclude corporate debt, mortgage claims, the
+  interbank layer, and foreign holdings of US assets. Total financial
   assets of US households exceed $160tn (Fed Z.1). The chart shows the
-  most liquid, most-marked slice.
+  largest marked slices, not the total.
 - **GDP is not welfare.** Nominal output includes financial services,
   which are partly claim-processing. Real output -- goods, services,
   infrastructure -- is smaller still. The real economy is smaller than
@@ -166,6 +173,8 @@ Honesty requires the negatives:
 All figures re-computable from public data:
 
 - Nominal GDP: FRED series `GDP` (BEA, quarterly, $bn).
+- M2 money stock: FRED series `M2SL` (Fed, monthly, $bn).
+- Federal public debt: FRED series `GFDEBTN` (Treasury, monthly, $mm).
 - Household corporate equity and mutual fund shares, market value: Fed
   Z.1 Financial Accounts, table L.193, line 105 (FRED series
   `BOGZ1LM193064105Q`, quarterly, $mm).

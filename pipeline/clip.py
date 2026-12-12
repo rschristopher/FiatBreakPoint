@@ -1,25 +1,28 @@
-"""Two-economies data: real output (nominal GDP) vs. paper claims.
+"""Two-economies chart data: real output vs. paper claims, 1959-present.
 
-Builds data/processed/clip_series.json for the home-page chart and the
-real-vs-paper pillar. Two independent measures of the "paper economy"
-(claims stacked on top of production), both public and re-computable:
+Builds site/docs/assets/data/clip_series.json for the home-page chart and
+the real-vs-paper pillar.
 
-  real    GDP, nominal, $bn (FRED: GDP, quarterly)
-  claims  Household holdings of corporate equities and mutual fund
-          shares, market value, $bn (FRED: BOGZ1LM193064105Q, Fed Z.1
-          financial accounts, quarterly)
-  notional BIS OTC derivatives outstanding notional amounts, global,
-          $tn (BIS semi-annual survey, data.bis.org bulk dataset
-          WS_OTC_DERIV2; reported by dealers worldwide, not US-only)
+Stacked layers (bottom to top, $tn):
+  1. Real economy: nominal GDP (FRED: GDP, quarterly, from 1947)
+  2. Paper money: M2 money stock (FRED: M2SL, monthly, from 1959)
+  3. Government debt: federal public debt (FRED: GFDEBTN, monthly, from 1966)
+  4. Private claims: household corporate equity + mutual fund shares,
+     market value (FRED: BOGZ1LM193064105Q, quarterly, from 1987)
 
-The chart plots the claims-to-real-output ratio: for every dollar of
-annual real output, how many dollars of paper claims sit on top.
+Right axis (log, $tn):
+  5. Global OTC derivatives notional (BIS WS_OTC_DERIV2, semi-annual, from 1998)
+
+The chart starts 1959 (when M2 data begins). A vertical marker at 1971
+notes the Nixon gold-window closure. The visual story: GDP grows slowly
+and steadily; the paper layers grow faster; the derivative notional
+(right axis) is orders of magnitude above everything.
 """
 from __future__ import annotations
 
-import io
 import json
 import pathlib
+import zipfile
 
 import pandas as pd
 import requests
@@ -28,19 +31,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "site" / "docs" / "assets" / "data"
 
-GDP_SID = "GDP"
-CLAIMS_SID = "BOGZ1LM193064105Q"
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 BIS_URL = "https://data.bis.org/static/bulk/WS_OTC_DERIV2_csv_col.zip"
 
+START = "1959-01-01"  # M2 data begins here
 
-def fetch_fred(sid: str) -> pd.Series:
+
+def fetch_fred(sid: str, cosd: str = "1945-01-01") -> pd.Series:
     """Fetch a FRED series via fredgraph.csv, cache under data/raw/."""
     path = RAW / f"{sid}.csv"
     if not path.exists():
         resp = requests.get(
             FRED_CSV,
-            params={"id": sid, "cosd": "2006-01-01"},
+            params={"id": sid, "cosd": cosd},
             headers={"User-Agent": "FiatBreakPoint research pipeline"},
             timeout=60,
         )
@@ -53,17 +56,13 @@ def fetch_fred(sid: str) -> pd.Series:
 
 
 def fetch_bis_notional() -> pd.Series:
-    """BIS OTC derivatives, outstanding notional, all reporting dealers.
+    """BIS OTC derivatives, outstanding notional, all dealers, $tn.
 
-    Semi-annual, global ($ millions in the bulk file). Downloads the
-    BIS bulk zip (gitignored under data/fdic_raw-style rules? no --
-    cached under data/raw/bis/, excluded from the manifest since it is
-    a third-party archive, but the extracted values are committed).
+    Semi-annual, global. Downloads the BIS bulk zip, caches the extracted
+    CSV under data/raw/.
     """
     cache = RAW / "bis_otc_deriv.csv"
     if not cache.exists():
-        import zipfile
-
         RAW.mkdir(parents=True, exist_ok=True)
         zip_path = RAW / "WS_OTC_DERIV2_csv_col.zip"
         if not zip_path.exists():
@@ -73,7 +72,7 @@ def fetch_bis_notional() -> pd.Series:
         with zipfile.ZipFile(zip_path) as z:
             with z.open("WS_OTC_DERIV2_csv_col.csv") as f:
                 cache.write_bytes(f.read())
-        zip_path.unlink()  # don't keep the ~1.3MB archive; the CSV is kept
+        zip_path.unlink()
 
     df = pd.read_csv(cache, low_memory=False)
     df = df[
@@ -90,7 +89,6 @@ def fetch_bis_notional() -> pd.Series:
         v = row[c]
         if pd.notna(v) and v != "":
             year, half = c.split("-")
-            # map 1998-S1 -> 1998-01-01, 1998-S2 -> 1998-07-01
             month = "01" if half == "S1" else "07"
             vals[f"{year}-{month}-01"] = float(v) / 1e6  # $mm -> $tn
     s = pd.Series(vals, dtype=float)
@@ -101,41 +99,62 @@ def fetch_bis_notional() -> pd.Series:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
-    gdp = fetch_fred(GDP_SID)          # quarterly, $bn
-    claims = fetch_fred(CLAIMS_SID)    # quarterly, $mm
-    bis = fetch_bis_notional()         # semi-annual, $tn
+    gdp = fetch_fred("GDP")                    # $bn, quarterly, 1947-
+    m2 = fetch_fred("M2SL")                    # $bn, monthly, 1959-
+    fed_debt = fetch_fred("GFDEBTN")           # $mm, monthly, 1966-
+    equity = fetch_fred("BOGZ1LM193064105Q")   # $mm, quarterly, 1987-
+    bis = fetch_bis_notional()                 # $tn, semi-annual, 1998-
 
-    idx = pd.date_range("2006-01-01", gdp.index.max(), freq="QS")
+    idx = pd.date_range(START, gdp.index.max(), freq="QS")
 
-    def align(s: pd.Series, ffill: bool = True) -> pd.Series:
+    def align(s: pd.Series) -> pd.Series:
         r = s.reindex(s.index.union(idx)).sort_index()
         r = r[~r.index.duplicated()].reindex(idx)
-        return r.ffill() if ffill else r
+        return r.ffill()
 
-    gdp_q = align(gdp)
-    claims_q = align(claims) / 1000.0  # $mm -> $bn
-    bis_q = align(bis)                 # $tn, semi-annual -> ffilled
+    gdp_q = align(gdp) / 1000          # $bn -> $tn
+    m2_q = align(m2) / 1000            # $bn -> $tn
+    debt_q = align(fed_debt) / 1e6     # $mm -> $tn
+    eq_q = align(equity) / 1e6         # $mm -> $tn
+    bis_q = align(bis)                 # already $tn
 
-    ratio = claims_q / gdp_q
+    # For stacking: equity is NaN before 1987. Fill with 0 so the stack
+    # doesn't break; the chart will show the layer appearing in 1987.
+    eq_q = eq_q.fillna(0)
+
+    # Claims-to-GDP ratio (household equity only, for the article text)
+    ratio = (eq_q / gdp_q).replace([float("inf")], None)
 
     payload = {
         "dates": [d.strftime("%Y-%m-%d") for d in idx],
-        "gdp_tn": [round(float(x) / 1000, 3) for x in gdp_q],
-        "claims_tn": [round(float(x) / 1000, 2) for x in claims_q],
+        "gdp_tn": [round(float(x), 3) for x in gdp_q],
+        "m2_tn": [round(float(x), 3) for x in m2_q],
+        "fed_debt_tn": [round(float(x), 3) for x in debt_q],
+        "equity_tn": [round(float(x), 2) for x in eq_q],
         "bis_notional_tn": [None if pd.isna(x) else round(float(x), 1) for x in bis_q],
-        "ratio": [round(float(x), 3) for x in ratio],
+        "ratio": [None if pd.isna(x) else round(float(x), 3) for x in ratio],
+        "events": [
+            {"date": "1971-08-15", "label": "Gold window closes"},
+            {"date": "2008-09-15", "label": "Lehman"},
+            {"date": "2020-03-16", "label": "Emergency QE"},
+        ],
         "sources": {
-            "real": "Nominal GDP, quarterly ($bn). FRED: GDP.",
-            "claims": "Household holdings of corporate equities and mutual fund shares, market value, quarterly ($bn). Fed Z.1 Financial Accounts L.193 (FRED: BOGZ1LM193064105Q).",
-            "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS Triennial/semi-annual survey, bulk dataset WS_OTC_DERIV2 (data.bis.org). Dealer-reported worldwide; forward-filled between semi-annual prints.",
+            "gdp": "Nominal GDP, quarterly ($bn). FRED: GDP (BEA).",
+            "m2": "M2 money stock, monthly ($bn). FRED: M2SL (Fed).",
+            "fed_debt": "Federal public debt, monthly ($mm). FRED: GFDEBTN (Treasury).",
+            "equity": "Household holdings of corporate equities and mutual fund shares, market value, quarterly ($mm). Fed Z.1 Financial Accounts L.193 (FRED: BOGZ1LM193064105Q).",
+            "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS semi-annual OTC derivatives statistics, bulk dataset WS_OTC_DERIV2 (data.bis.org). Forward-filled between semi-annual prints.",
         },
     }
     (OUT / "clip_series.json").write_text(json.dumps(payload))
-    print(f"wrote {OUT / 'clip_series.json'} ({len(idx)} quarters)")
+    print(f"wrote {OUT / 'clip_series.json'} ({len(idx)} quarters, {idx[0].date()}..{idx[-1].date()})")
+
+    # Summary
     last = len(idx) - 1
     print(
-        f"latest: GDP ${payload['gdp_tn'][last]}tn, claims ${payload['claims_tn'][last]}tn, "
-        f"BIS notional {payload['bis_notional_tn'][last]}tn, ratio {payload['ratio'][last]}"
+        f"latest: GDP ${payload['gdp_tn'][last]}tn, M2 ${payload['m2_tn'][last]}tn, "
+        f"debt ${payload['fed_debt_tn'][last]}tn, equity ${payload['equity_tn'][last]}tn, "
+        f"BIS ${payload['bis_notional_tn'][last]}tn"
     )
 
 

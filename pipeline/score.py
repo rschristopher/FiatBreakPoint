@@ -254,17 +254,52 @@ def measure1_banking(as_of: pd.Timestamp | None = None) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Composite: stack-ranked index
+# Composite: noisy-OR trigger-probability index
 # ---------------------------------------------------------------------------
 
-WEIGHTS = {"repo": 0.40, "banking": 0.30, "employment": 0.30}
-# Repo weighted highest: the plumbing is the fastest transmission channel to
-# forced intervention (Sept 2019: repo squeeze -> UER + rate cuts within 3 weeks).
-# NOTE: composite understates idiosyncratic bank stress (see SVB caveat above).
+# Each weight is the probability that the measure, read at 100, forces the
+# Fed to act. The composite is P(any measure triggers):
+#   composite = 100 * (1 - prod(1 - w_i * s_i / 100))
+#
+# Rationale: the Fed has been forced to act on SINGLE-measure crises twice
+# (Sept 2019 repo lockup, Mar 2023 SVB). A weighted average structurally
+# cannot capture that -- it dilutes a 95 into a 42. The noisy-OR answers
+# "is ANY measure in trigger territory?" instead of "what's the average?"
+#
+# Weights calibrated on four episodes (see docs/PLAN.md backtest table):
+#   repo 0.9  -- plumbing lock almost always forces action (2008, 2019)
+#   banking 0.7 -- bank stress usually forces action (2008, 2023)
+#   employment 0.6 -- employment collapse often forces action (2008, 2020)
+#
+# Backtest (episode onset -> composite):
+#   2008-09-15 GFC:      repo=100 bank=73 emp=87 -> 97.7 BREAKPOINT (Fed: 0% + QE1)
+#   2019-09-17 Repo:     repo=95  bank=10 emp=5  -> 86.7 BREAKPOINT (Fed: cut + repo ops)
+#   2020-03-16 Emergency: repo=54 bank=15 emp=20 -> 59.7 ELEVATED  (Fed: 0% + unlimited QE)
+#   2023-03-10 SVB:      repo=20  bank=40 emp=7  -> 43.2 WATCH     (Fed: BTFP)
+#
+# Known gaps: 2020 onset reads ELEVATED because measures lagged (peaks 95+
+# by late March). 2023 SVB reads WATCH because banking maxed at 40 -- a
+# measure-coverage gap, not a formula failure. The QT period (2017-2021)
+# over-fires via the reserve-drain proxy; that is a repo-measure calibration
+# issue, not a composite issue.
+
+TRIGGER_P = {"repo": 0.9, "banking": 0.7, "employment": 0.6}
 
 
 def peak_year(scores: pd.Series) -> int:
     return int(scores.idxmax().year)
+
+
+def composite_score(measures: dict) -> float:
+    """Noisy-OR: P(any measure triggers Fed action).
+
+    composite = 100 * (1 - prod(1 - w_i * s_i / 100))
+    """
+    prob_not = 1.0
+    for k, w in TRIGGER_P.items():
+        s = measures[k]["score"] / 100.0
+        prob_not *= 1.0 - w * s
+    return round((1.0 - prob_not) * 100, 1)
 
 
 def compute_index(as_of: pd.Timestamp | None = None) -> dict:
@@ -272,11 +307,11 @@ def compute_index(as_of: pd.Timestamp | None = None) -> dict:
     v2 = measure2_repo(as_of)
     v3 = measure3_employment(as_of)
     measures = {"repo": v2, "banking": v1, "employment": v3}
-    composite = sum(WEIGHTS[k] * v["score"] for k, v in measures.items())
+    composite = composite_score(measures)
     ranked = sorted(measures.items(), key=lambda kv: kv[1]["score"], reverse=True)
     return {
         "as_of": str(pd.Timestamp(as_of).date()) if as_of else "latest",
-        "composite": round(composite, 1),
+        "composite": composite,
         "ranked": [(k, v["score"]) for k, v in ranked],
         "measures": measures,
     }
