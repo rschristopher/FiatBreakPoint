@@ -112,11 +112,15 @@ def main() -> None:
         r = r[~r.index.duplicated()].reindex(idx)
         return r.ffill()
 
-    gdp_q = align(gdp) / 1000          # $bn -> $tn
-    m2_q = align(m2) / 1000            # $bn -> $tn
-    debt_q = align(fed_debt) / 1e6     # $mm -> $tn
-    eq_q = align(equity) / 1e6         # $mm -> $tn
-    bis_q = align(bis)                 # already $tn
+    # NOTE: never ffill BACKWARD. A series that starts after the chart start
+    # (fed debt 1966, equity 1987, BIS 1998) must be 0/absent before its first
+    # print, not backfilled from future values. ffill only extends the last
+    # known value FORWARD between prints (BIS semi-annual).
+    gdp_q = align(gdp).bfill() / 1000      # $bn -> $tn (GDP starts 1947)
+    m2_q = align(m2).bfill() / 1000        # $bn -> $tn (M2 starts 1959)
+    debt_q = align(fed_debt).fillna(0) / 1e6   # $mm -> $tn
+    eq_q = align(equity).fillna(0) / 1e6       # $mm -> $tn
+    bis_q = align(bis)                           # already $tn, NaN before 1998
 
     # For stacking: equity is NaN before 1987. Fill with 0 so the stack
     # doesn't break; the chart will show the layer appearing in 1987.
