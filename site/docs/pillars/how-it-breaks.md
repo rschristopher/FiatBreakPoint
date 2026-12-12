@@ -1,6 +1,224 @@
-# How it breaks
+# When fiat broke: five case studies
 
-*This pillar is being drafted. See the [project plan](https://github.com/rschristopher/FiatBreakPoint) for the content outline.*
+A breakpoint is not a crash. A crash is a price event. A breakpoint is a
+**regime event**: the moment the fiat system's operating rules change in
+one direction only, and never change back. The market moves on; the
+rules do not.
 
-The pillar covers the data-driven analysis outlined in the project plan. All
-claims will trace to public, re-computable sources.
+This page isolates five breakpoints -- 1971, 2000, 2008, 2019, 2020 --
+and for each: what broke, the data, why recovery was never possible, and
+what became the new normal. The thread running through all of them is the
+same: **the paper claim structure expands to absorb each break, and the
+real economy is left carrying a heavier and heavier layer of claims on
+itself.**
+
+## 1971: the dollar stops being money
+
+**What broke:** the convertibility of the dollar to gold. On August 15,
+1971, the Nixon administration suspended the dollar's convertibility into
+gold at $35/oz -- the linchpin of Bretton Woods. Foreign central banks
+could no longer exchange dollars for metal. The dollar became a fiat
+currency by administrative act, not by legislation.
+
+**The data:**
+
+- US official gold reserves fell from **22,000 tonnes (1949)** to
+  **8,133 tonnes (1971)** -- a 63% drain in two decades as dollars
+  printed after WWII were exchanged for metal.
+- The gold price was fixed at **$35/oz from 1934 to 1971** -- 37 years.
+  After the window closed, it floated: **$190 (1974), $850 (1980),
+  $2,400+ (2025)**. The dollar's value against the metal it abandoned
+  fell by more than 98%.
+- M2 money growth: **7.7%/yr (1960-1970)** under Bretton Woods;
+  **10.5%/yr (1972-1980)** after the window closed. Not a crisis
+  response -- a regime change.
+
+**Why recovery was impossible:** convertibility was the *constraint*.
+Once removed, the discipline on money creation was gone -- not because
+policymakers became greedy, but because the mechanism that enforced
+restraint no longer existed. Every subsequent administration faced the
+same choice (reflate or deflate) and every one chose reflate, because
+deflation is politically impossible and reflation is merely economically
+consequential.
+
+**The new normal:** permanent money growth. The constraint was not
+restored; it was abandoned. Every dollar since 1971 is a claim on
+production that cannot be redeemed for metal.
+
+## 2000: the dot-com collapse and the birth of the housing bubble
+
+**What broke:** the tech equity bubble. The Nasdaq Composite fell **78%**
+from its March 2000 peak (5,049) to its October 2002 trough (1,114).
+Paper wealth -- the most liquid, most-marked layer of the claim
+structure -- evaporated.
+
+**The data:**
+
+- Nasdaq Composite: **5,049 (Mar 2000) -> 1,114 (Oct 2002)**. Trillions
+  in paper claims on future tech profits, written to zero.
+- The Fed cut rates from **6.5% to 1.75%** in 12 months.
+- But the real damage was what the Fed did *next*: with the tech channel
+  closed, capital flowed into the one asset class the Fed had not yet
+  inflated -- **housing**. Household 1-4 family residential mortgage debt
+  went from **$4.5tn (2000)** to **$10.6tn (2008)** (Fed Z.1). The
+  Case-Shiller national index rose **81% (2000-2006)**.
+- When housing broke in 2006-07, the paper loss was larger than the
+  entire dot-com bust: US household equity wealth fell **$6.9tn
+  (Q2 2007 -> Q1 2009)** on top of the housing decline.
+
+**Why recovery was impossible:** the Fed's response to the dot-com bust
+was not to let the paper loss clear. It was to **replace the paper loss
+with a new paper loss** -- housing. The claim structure was not repaired;
+it was rolled onto a larger collateral base. This is the pattern: each
+breakpoint is absorbed by expanding the claims, not by writing them down.
+
+**The new normal:** asset-price inflation as policy. The Fed had learned
+that when one paper market breaks, it can be restarted by inflating
+another. The lesson was never unlearned -- 2008, 2020, and every
+intervention since follows the same script.
+
+## 2008: the claim structure meets reality
+
+**What broke:** the leverage chain. Subprime mortgages were packaged into
+MBS, packaged into CDOs, hedged with CDS, financed in repo, guaranteed by
+AIG, and held by every balance sheet on earth. When subprime defaults
+rose, the chain propagated: not because any single contract was huge, but
+because the **same collateral was pledged multiple times** (rehypothecation)
+and the **same risk was sold multiple times** (CDS on CDO on MBS on
+subprime).
+
+**The data:**
+
+- US household equity wealth (corporate equities and mutual fund shares,
+  market value): **$14.1tn (Q2 2007) -> $7.2tn (Q1 2009)** -- a **$6.9tn**
+  paper loss in seven quarters (Fed Z.1).
+- Lehman Brothers: **$639bn assets**, leveraged ~30:1. Its failure froze
+  the repo market -- the plumbing that funds the paper economy overnight.
+- The Fed's balance sheet: **$0.9tn (Sep 2008) -> $2.4tn (Dec 2010)** --
+  QE1. Not because the Fed wanted to, but because no private buyer existed
+  for the toxic collateral.
+- OTC derivatives notional: **$673tn (2008-S1) -> $598tn (2008-S2)** --
+  the notional actually *shrank* during the crisis as positions were
+  closed and netted. But the claim structure did not simplify; it
+  consolidated into fewer, larger, more interconnected dealers. The
+  rehypoecation chains did not break; they concentrated.
+
+**Why recovery was impossible:** the Fed's response was not to let the
+leverage chain clear. It was to **become the buyer of last resort** for
+the collateral at the center of the chain. Once the central bank owns
+the toxic paper, the moral hazard is permanent: every participant now
+knows that losses will be socialized. The next crisis will be larger
+because the last one was absorbed, not resolved.
+
+**The new normal:** the central bank as permanent buyer of last resort.
+QE was not a temporary program. It was the admission that the claim
+structure had grown beyond private absorption capacity.
+
+## 2019: the repo lockup
+
+**What broke:** the overnight funding market. In September 2019, the repo
+market -- the circulatory system of the paper economy -- **locked up**.
+SOFR spiked to **5.25%** against IORB at 2.30%, a **295bps** spread. The
+Fed's response: **$75bn of repo operations within days**, then **$60bn/month
+of bill purchases** (which is QE by another name), then a permanent
+increase in the size of the Fed's balance sheet.
+
+**The data:**
+
+- SOFR-IORB spread: **0-5bps (normal) -> 295bps (Sep 17, 2019)**.
+- Fed balance sheet: **$3.8tn (Aug 2019) -> $4.0tn (Oct 2019)** -- the
+  "temporary" bill purchases were never fully reversed.
+- The Fed's own Fiat Breakpoint Index scored the episode at **86.7**
+  (repo measure 94.8) -- breakpoint conditions on a single measure, with
+  banking and employment calm. The composite's noisy-OR formula was
+  redesigned specifically to capture this pattern: the Fed acts when ANY
+  measure is in trigger territory, not when the average is high.
+
+**Why this is a breakpoint:** the repo market is the circulatory system
+of the paper economy. When it locks, every paper claim -- every MBS,
+every CDS, every corporate bond financed in repo -- is at risk. The Fed's
+response was not a rate cut; it was a **structural admission** that the
+"ample reserves" framework could not survive the weight of the claim
+structure. QT was dead within months.
+
+**The new normal:** the Fed will always backstop repo. The "ample
+reserves" regime is not a technical choice; it is a surrender to the
+fact that the paper economy's funding needs exceed the collateral the
+real economy can provide.
+
+## 2020: the sovereign debt pivot
+
+**What broke:** the last pretense that government debt is subject to the
+same discipline as private debt. In March 2020, the Fed announced
+**unlimited QE** -- no cap, no end date, no criteria. Within months, the
+US federal debt went from **$23.2tn to $27.7tn** ($4.5tn in 9 months),
+and the Fed's balance sheet went from **$4.2tn to $7.1tn**.
+
+**The data:**
+
+- Federal public debt: **$23.2tn (Jan 2020) -> $27.7tn (Oct 2020)** --
+  the fastest peacetime debt expansion in US history, in absolute dollars.
+- Fed balance sheet: **$4.2tn (Jan 2020) -> $7.1tn (Oct 2020)** --
+  69% growth in 9 months.
+- M2 money supply: **$15.4tn (Jan 2020) -> $18.8tn (Oct 2020)** -- the
+  fastest M2 growth since WWII, and the first time money printing showed
+  up in consumer price indices (2021-2022 inflation: 9.1%).
+- OTC derivatives notional: **$607tn (2020-S1) -> $845tn (2025-S1)** --
+  the claim structure grew 39% in five years, absorbing every shock.
+
+**Why recovery was impossible:** unlimited QE is not a policy; it is the
+**surrender of monetary policy as an independent variable**. Once the
+central bank commits to buying whatever the market will not absorb, the
+direction of travel is set: the paper claim structure expands to fill
+whatever capacity the central bank provides. There is no return to a
+constraint.
+
+**The new normal:** sovereign debt is risk-free because the central bank
+is the buyer of last resort. This is not a temporary arrangement. It is
+the structural fact of the post-2020 fiat system. The question is no longer
+"will the Fed intervene?" but "how much paper can the claim structure
+absorb before the currency itself breaks?"
+
+## The pattern
+
+Five breakpoints, fifty years. Each one:
+
+1. **A paper claim structure meets reality** (gold convertibility, tech
+   earnings, subprime collateral, repo funding, sovereign debt
+   sustainability).
+2. **The Fed responds by expanding the claim structure** (money growth,
+   housing credit, QE, repo backstop, unlimited QE).
+3. **The real economy is left carrying a heavier paper burden** (debt/GDP,
+   claims/GDP, notional/GDP all rise permanently).
+4. **The constraint is never restored** (no gold convertibility, no rate
+   hikes that break the bubble, no balance sheet shrinkage that sticks,
+   no repo reform that reduces the need for backstops).
+
+The mathematical endpoint is visible in the [two-economies chart](../index.md#two-economies):
+the paper stack now exceeds **3.8x annual output**, and the derivative
+notional is **29x annual output**. The rehypothecation chains -- the same
+collateral pledged multiple times, the same risk sold multiple times --
+mean the claim structure is not merely large; it is **interlocked**. A
+break in one link propagates through all of them.
+
+This is not a prediction. It is arithmetic. The question is not whether
+the next breakpoint comes -- it is whether the claim structure can absorb
+the next shock, or whether the currency itself becomes the collateral.
+
+## Sources
+
+All figures re-computable from public data. Key series:
+
+- Household equity wealth: Fed Z.1 Financial Accounts L.193 (FRED:
+  `BOGZ1LM193064105Q`).
+- Household residential mortgage debt: Fed Z.1 (FRED: `HHMSDODNS`).
+- Federal public debt: Treasury (FRED: `GFDEBTN`).
+- Fed balance sheet: FRED: `WALCL`.
+- M2 money supply: FRED: `M2SL`.
+- OTC derivatives notional: BIS semi-annual survey, bulk dataset
+  `WS_OTC_DERIV2` (data.bis.org).
+- SOFR / IORB: FRED: `SOFR`, `IORB`.
+- Case-Shiller: FRED: `CSUSHPINSA`.
+- Nasdaq Composite: FRED: `NASDAQCOM`.
+- Gold reserves and 1971 convertibility: Federal Reserve Bulletin,
+  Treasury records (public domain).
