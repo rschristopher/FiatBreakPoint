@@ -14,5 +14,8 @@ analysis.
    the debt-growth imperative; historical precedent.
 5. [Confidence in fiat](confidence-in-fiat.md) -- velocity, gold/USD, reserve
    shares, term premium. (Expansion pillar.)
+6. [Translating central-bank speak](central-bank-speak.md) -- the
+   vocabulary of debasement, bailouts, and transfers; a translation
+   dictionary with the interpretive claims labeled.
 
 See the [index](../index.md) for the live Fiat Breakpoint Index score.
