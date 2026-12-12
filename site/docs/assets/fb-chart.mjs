@@ -45,12 +45,12 @@
         ctx.lineTo(x, chartArea.bottom);
         ctx.stroke();
         ctx.setLineDash([]);
-        // label at top, horizontal
+        // label above the chart area, horizontal
         ctx.fillStyle = isDark() ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.75)";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillText(ev.label, x, chartArea.top + 2);
+        ctx.textBaseline = "bottom";
+        ctx.fillText(ev.label, x, chartArea.top - 4);
       });
       // warning zone: yellow line at 75, shaded band above it
       // "Fed likely to act" - not deterministic; the Fed's own judgment decides,
@@ -69,12 +69,12 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.lineWidth = 1;
-      // label on the line, left side
+      // label just above the 75 line, left side
       ctx.fillStyle = isDark() ? "rgba(234,179,8,0.95)" : "rgba(161,98,7,1)";
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "bottom";
-      ctx.fillText("75: Fed likely to act", chartArea.left + 6, y75 - 3);
+      ctx.fillText("75: Fed likely to act", chartArea.left + 6, y75 - 4);
       ctx.restore();
     },
   };
@@ -127,6 +127,9 @@
     },
     options: {
       responsive: true,
+      layout: {
+        padding: { top: 18 }, // room for event labels above the chart area
+      },
       interaction: { mode: "index", intersect: false },
       plugins: {
         legend: {
