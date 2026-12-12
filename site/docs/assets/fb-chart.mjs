@@ -43,23 +43,29 @@
         ctx.lineTo(x, chartArea.bottom);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = isDark() ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.6)";
-        ctx.font = "11px sans-serif";
-        ctx.save();
-        ctx.translate(x + 10, chartArea.top + 40);
-        ctx.rotate(Math.PI / 2);
-        ctx.fillText(ev.label, 0, 0);
-        ctx.restore();
+        // label at top, horizontal
+        ctx.fillStyle = isDark() ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.75)";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(ev.label, x, chartArea.top + 2);
       });
-      // breakpoint threshold at 75
-      ctx.strokeStyle = "rgba(197,48,48,0.6)";
+      // breakpoint threshold at 100: "fiat breaks when a vector hits 100"
+      ctx.strokeStyle = "rgba(197,48,48,0.8)";
+      ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
-      const y75 = scales.y.getPixelForValue(75);
-      ctx.moveTo(chartArea.left, y75);
-      ctx.lineTo(chartArea.right, y75);
+      const y100 = scales.y.getPixelForValue(100);
+      ctx.moveTo(chartArea.left, y100);
+      ctx.lineTo(chartArea.right, y100);
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.lineWidth = 1;
+      ctx.fillStyle = "rgba(197,48,48,0.9)";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("100 = fiat breaks (Fed forced to intervene)", chartArea.right - 4, y100 - 3);
       ctx.restore();
     },
   };
@@ -76,7 +82,8 @@
           label: "Repo / liquidity lockup",
           data: d.repo,
           borderColor: "#3b82c4",
-          backgroundColor: "transparent",
+          backgroundColor: "rgba(59,130,196,0.25)",
+          fill: true,
           pointRadius: 0,
           borderWidth: 1.5,
         },
@@ -84,7 +91,8 @@
           label: "Banking / CRE wall",
           data: d.banking,
           borderColor: "#d97706",
-          backgroundColor: "transparent",
+          backgroundColor: "rgba(217,119,6,0.25)",
+          fill: true,
           pointRadius: 0,
           borderWidth: 1.5,
         },
@@ -92,7 +100,8 @@
           label: "Employment trap door",
           data: d.employment,
           borderColor: "#8b5cf6",
-          backgroundColor: "transparent",
+          backgroundColor: "rgba(139,92,246,0.25)",
+          fill: true,
           pointRadius: 0,
           borderWidth: 1.5,
         },
