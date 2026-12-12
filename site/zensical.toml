@@ -1,6 +1,10 @@
 [project]
 site_dir = "public"
 site_name = "Fiat Breakpoint"
+copyright = "Uncopyright &copy; 2026 ~ RS Christopher"
+
+[project.extra]
+generator = false
 site_description = "Measured conditions under which the Federal Reserve has been forced to intervene. Data-driven analysis of fiat: how it works, how it breaks."
 site_author = "R. St. Christopher"
 site_url = "https://fiatbreakpoint.com/"
