@@ -1,22 +1,31 @@
-"""Two-economies chart data: real output vs. paper claims, 1959-present.
+"""Two-economies chart data: real output vs. paper claims, in gold ounces.
 
 Builds site/docs/assets/data/clip_series.json for the home-page chart and
 the real-vs-paper pillar.
 
-Stacked layers (bottom to top, $tn):
+Everything is priced in FINE OUNCES OF GOLD so the viewer sees what the
+paper economy is really worth against the metal it claims to stand behind.
+
+Stacked layers (bottom to top, gold oz, billions):
   1. Real economy: nominal GDP (FRED: GDP, quarterly, from 1947)
   2. Paper money: M2 money stock (FRED: M2SL, monthly, from 1959)
   3. Government debt: federal public debt (FRED: GFDEBTN, monthly, from 1966)
   4. Private claims: household corporate equity + mutual fund shares,
      market value (FRED: BOGZ1LM193064105Q, quarterly, from 1987)
 
-Right axis (log, $tn):
-  5. Global OTC derivatives notional (BIS WS_OTC_DERIV2, semi-annual, from 1998)
+Right axis (log, gold oz):
+  5. Global OTC derivatives notional (BIS WS_OTC_DERIV2, semi-annual, 1998)
 
-The chart starts 1959 (when M2 data begins). A vertical marker at 1971
-notes the Nixon gold-window closure. The visual story: GDP grows slowly
-and steadily; the paper layers grow faster; the derivative notional
-(right axis) is orders of magnitude above everything.
+Gold price series (USD/oz):
+  - 1959-1971: $35/oz, the Bretton Woods legal price (SmithsonianAgreement
+    era; fixed by the US Treasury, a matter of public record).
+  - 1970-present: World Gold Council published price (fsapi.gold.org),
+    annual-to-daily depending on era.
+
+The chart starts 1959 (M2 data begins). A vertical marker at 1971 notes
+the Nixon gold-window closure. The visual story: the real economy (gold)
+is a thin layer; the paper stack on top of it is enormous; the derivative
+notional (right axis) is orders of magnitude above everything.
 """
 from __future__ import annotations
 
@@ -33,8 +42,10 @@ OUT = ROOT / "site" / "docs" / "assets" / "data"
 
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 BIS_URL = "https://data.bis.org/static/bulk/WS_OTC_DERIV2_csv_col.zip"
+WGC_URL = "https://fsapi.gold.org/api/goldprice/v13/chart/price"
 
 START = "1959-01-01"  # M2 data begins here
+BRETTON_WOODS_OZ = 35.0  # $35/oz legal price, 1959-1971
 
 
 def fetch_fred(sid: str, cosd: str = "1945-01-01") -> pd.Series:
@@ -55,12 +66,44 @@ def fetch_fred(sid: str, cosd: str = "1945-01-01") -> pd.Series:
     return df.set_index("observation_date")[sid].astype(float).dropna()
 
 
-def fetch_bis_notional() -> pd.Series:
-    """BIS OTC derivatives, outstanding notional, all dealers, $tn.
+def fetch_gold() -> pd.Series:
+    """Gold price USD/oz: $35 Bretton Woods until 1971, then WGC published.
 
-    Semi-annual, global. Downloads the BIS bulk zip, caches the extracted
-    CSV under data/raw/.
+    Cached under data/raw/gold_usd_oz.csv. The WGC endpoint returns
+    [timestamp_ms, price] pairs; timestamps are milliseconds since epoch.
     """
+    cache = RAW / "gold_usd_oz.csv"
+    if not cache.exists():
+        resp = requests.get(WGC_URL, headers={"User-Agent": "FiatBreakPoint research pipeline"}, timeout=60)
+        resp.raise_for_status()
+        data = resp.json()
+        usd = data["chartData"]["USD"]
+        rows = []
+        for ts_ms, price in usd:
+            dt = pd.Timestamp.fromtimestamp(ts_ms / 1000, tz="UTC")
+            rows.append((dt.strftime("%Y-%m-%d"), float(price)))
+        rows.sort()
+        df = pd.DataFrame(rows, columns=["date", "price"])
+        df.to_csv(cache, index=False)
+
+    df = pd.read_csv(cache, parse_dates=["date"])
+    wgc = df.set_index("date")["price"]
+
+    # Splice: $35/oz before the first WGC print (1970), WGC after.
+    full_idx = pd.date_range(START, wgc.index.max(), freq="QS")
+    spliced = pd.Series(BRETTON_WOODS_OZ, index=full_idx, dtype=float)
+    # overlay WGC (resampled to quarterly, forward-filled)
+    wgc_q = wgc.reindex(wgc.index.union(full_idx)).sort_index()
+    wgc_q = wgc_q[~wgc_q.index.duplicated()].reindex(full_idx).ffill()
+    spliced = spliced.where(wgc_q.isna() | (spliced.index < wgc_q.first_valid_index()), wgc_q)
+    # cleaner: use WGC wherever it exists, else $35
+    spliced = wgc_q.copy()
+    spliced[spliced.isna()] = BRETTON_WOODS_OZ
+    return spliced
+
+
+def fetch_bis_notional() -> pd.Series:
+    """BIS OTC derivatives, outstanding notional, all dealers, $tn."""
     cache = RAW / "bis_otc_deriv.csv"
     if not cache.exists():
         RAW.mkdir(parents=True, exist_ok=True)
@@ -104,38 +147,50 @@ def main() -> None:
     fed_debt = fetch_fred("GFDEBTN")           # $mm, monthly, 1966-
     equity = fetch_fred("BOGZ1LM193064105Q")   # $mm, quarterly, 1987-
     bis = fetch_bis_notional()                 # $tn, semi-annual, 1998-
+    gold = fetch_gold()                        # $/oz, quarterly, 1959-
 
     idx = pd.date_range(START, gdp.index.max(), freq="QS")
 
-    def align(s: pd.Series) -> pd.Series:
+    def align(s: pd.Series, fill_zero: bool = False) -> pd.Series:
+        """Align to quarterly index. Forward-fill between prints; never
+        backward-fill (a series starting later must be absent/0 before its
+        first print, not backfilled from future values)."""
         r = s.reindex(s.index.union(idx)).sort_index()
         r = r[~r.index.duplicated()].reindex(idx)
-        return r.ffill()
+        r = r.ffill()
+        if fill_zero:
+            r = r.fillna(0)
+        return r
 
-    # NOTE: never ffill BACKWARD. A series that starts after the chart start
-    # (fed debt 1966, equity 1987, BIS 1998) must be 0/absent before its first
-    # print, not backfilled from future values. ffill only extends the last
-    # known value FORWARD between prints (BIS semi-annual).
-    gdp_q = align(gdp).bfill() / 1000      # $bn -> $tn (GDP starts 1947)
-    m2_q = align(m2).bfill() / 1000        # $bn -> $tn (M2 starts 1959)
-    debt_q = align(fed_debt).fillna(0) / 1e6   # $mm -> $tn
-    eq_q = align(equity).fillna(0) / 1e6       # $mm -> $tn
-    bis_q = align(bis)                           # already $tn, NaN before 1998
+    gdp_q = align(gdp)                 # $bn
+    m2_q = align(m2)                   # $bn
+    debt_q = align(fed_debt, True)     # $mm, 0 before 1966
+    eq_q = align(equity, True)         # $mm, 0 before 1987
+    bis_q = align(bis)                 # $tn, NaN before 1998
+    gold_q = align(gold)               # $/oz
 
-    # For stacking: equity is NaN before 1987. Fill with 0 so the stack
-    # doesn't break; the chart will show the layer appearing in 1987.
-    eq_q = eq_q.fillna(0)
+    # Convert everything to gold ounces (billions of oz).
+    # value[$] / price[$/oz] = oz. $bn * 1e9 / ($/oz) = oz; /1e9 = bn oz.
+    def to_gold_bn(usd_bn: pd.Series) -> pd.Series:
+        return usd_bn / gold_q  # $bn / ($/oz) = bn oz
 
-    # Claims-to-GDP ratio (household equity only, for the article text)
-    ratio = (eq_q / gdp_q).replace([float("inf")], None)
+    gdp_oz = to_gold_bn(gdp_q)
+    m2_oz = to_gold_bn(m2_q)
+    debt_oz = to_gold_bn(debt_q / 1000)   # $mm -> $bn -> oz
+    eq_oz = to_gold_bn(eq_q / 1000)       # $mm -> $bn -> oz
+    bis_oz = to_gold_bn(bis_q * 1000)     # $tn -> $bn -> oz
+
+    # Claims-to-GDP ratio in gold (same as in dollars -- gold cancels).
+    ratio = (eq_oz / gdp_oz).replace([float("inf")], None)
 
     payload = {
         "dates": [d.strftime("%Y-%m-%d") for d in idx],
-        "gdp_tn": [round(float(x), 3) for x in gdp_q],
-        "m2_tn": [round(float(x), 3) for x in m2_q],
-        "fed_debt_tn": [round(float(x), 3) for x in debt_q],
-        "equity_tn": [round(float(x), 2) for x in eq_q],
-        "bis_notional_tn": [None if pd.isna(x) else round(float(x), 1) for x in bis_q],
+        "gdp_oz": [round(float(x), 1) for x in gdp_oz],
+        "m2_oz": [round(float(x), 1) for x in m2_oz],
+        "fed_debt_oz": [round(float(x), 1) for x in debt_oz],
+        "equity_oz": [round(float(x), 1) for x in eq_oz],
+        "bis_notional_oz": [None if pd.isna(x) else round(float(x), 0) for x in bis_oz],
+        "gold_usd_oz": [round(float(x), 1) for x in gold_q],
         "ratio": [None if pd.isna(x) else round(float(x), 3) for x in ratio],
         "events": [
             {"date": "1971-08-15", "label": "Gold window closes"},
@@ -148,17 +203,18 @@ def main() -> None:
             "fed_debt": "Federal public debt, monthly ($mm). FRED: GFDEBTN (Treasury).",
             "equity": "Household holdings of corporate equities and mutual fund shares, market value, quarterly ($mm). Fed Z.1 Financial Accounts L.193 (FRED: BOGZ1LM193064105Q).",
             "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS semi-annual OTC derivatives statistics, bulk dataset WS_OTC_DERIV2 (data.bis.org). Forward-filled between semi-annual prints.",
+            "gold": "Gold price USD/oz. 1959-1971: $35 Bretton Woods legal price. 1970-present: World Gold Council published price (fsapi.gold.org).",
         },
     }
     (OUT / "clip_series.json").write_text(json.dumps(payload))
     print(f"wrote {OUT / 'clip_series.json'} ({len(idx)} quarters, {idx[0].date()}..{idx[-1].date()})")
 
-    # Summary
     last = len(idx) - 1
     print(
-        f"latest: GDP ${payload['gdp_tn'][last]}tn, M2 ${payload['m2_tn'][last]}tn, "
-        f"debt ${payload['fed_debt_tn'][last]}tn, equity ${payload['equity_tn'][last]}tn, "
-        f"BIS ${payload['bis_notional_tn'][last]}tn"
+        f"latest (gold oz, billions): GDP {payload['gdp_oz'][last]:,.0f} | "
+        f"M2 {payload['m2_oz'][last]:,.0f} | debt {payload['fed_debt_oz'][last]:,.0f} | "
+        f"equity {payload['equity_oz'][last]:,.0f} | BIS notional {payload['bis_notional_oz'][last]:,.0f} | "
+        f"gold ${payload['gold_usd_oz'][last]:,.0f}/oz"
     )
 
 
