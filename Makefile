@@ -1,5 +1,5 @@
 # Makefile for FiatBreakPoint
-# Zensical site lives in site/ (content in site/docs/, built output in site/public/)
+# Zensical site lives in site/ (content in site/docs/, built output in site/site/)
 # Data pipeline lives in pipeline/ with its own venv (.venv/)
 #
 # Default: sync (fetch data, rebuild scores, regenerate site content)
@@ -19,7 +19,7 @@ help:
 	@echo "  make scores     - rebuild score history (pipeline/history.py)"
 	@echo "  make chart      - regenerate signature chart (pipeline/chart.py)"
 	@echo "  make site       - regenerate site content markdown/assets (pipeline/site.py)"
-	@echo "  make build      - build the Zensical site (site/public/)"
+	@echo "  make build      - build the Zensical site (site/site/)"
 	@echo "  make serve      - dev server on localhost:7008"
 	@echo "  make kill       - kill running zensical dev server"
 	@echo "  make restart    - kill then restart dev server"
