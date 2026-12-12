@@ -16,11 +16,11 @@ intervene. Not a forecast. A measurement.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs"></script>
 
-*Three vectors of forced-intervention risk, 2007-present (weekly). Each line
-is one vector on its own 0-100 scale, filled to the axis; the dashed line is
-the composite. When any vector reaches 100 (red line at top), fiat breaks --
-the Fed is forced to intervene. Dashed vertical lines mark the historical
-episodes when that happened.*
+*Three measures of forced-intervention risk, 2007-present (weekly). Each line
+is one measure on its own 0-100 scale, filled to the axis; the dashed line is
+the composite. The yellow band (75-100) is the zone where the Fed has been
+forced to act in past episodes; the red line at 100 marks full breakpoint
+conditions. Dashed vertical lines mark historical episodes.*
 
 ## How to read this
 

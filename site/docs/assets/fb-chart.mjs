@@ -52,22 +52,27 @@
         ctx.textBaseline = "top";
         ctx.fillText(ev.label, x, chartArea.top + 2);
       });
-      // breakpoint threshold at 100: "fiat breaks when a vector hits 100"
+      // warning band 75-100: "Fed likely to act in this zone"
+      const y75 = scales.y.getPixelForValue(75);
+      const y100 = scales.y.getPixelForValue(100);
+      ctx.fillStyle = isDark() ? "rgba(234,179,8,0.12)" : "rgba(234,179,8,0.15)";
+      ctx.fillRect(chartArea.left, y100, chartArea.right - chartArea.left, y75 - y100);
+      // band label inside the band, left side, not clipped
+      ctx.fillStyle = isDark() ? "rgba(234,179,8,0.9)" : "rgba(161,98,7,0.95)";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillText("warning zone: Fed likely to act", chartArea.left + 6, y100 + 4);
+      // 100 line at very top
       ctx.strokeStyle = "rgba(197,48,48,0.8)";
       ctx.lineWidth = 1.5;
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
-      const y100 = scales.y.getPixelForValue(100);
       ctx.moveTo(chartArea.left, y100);
       ctx.lineTo(chartArea.right, y100);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.lineWidth = 1;
-      ctx.fillStyle = "rgba(197,48,48,0.9)";
-      ctx.font = "bold 11px sans-serif";
-      ctx.textAlign = "right";
-      ctx.textBaseline = "bottom";
-      ctx.fillText("100 = fiat breaks (Fed forced to intervene)", chartArea.right - 4, y100 - 3);
       ctx.restore();
     },
   };
