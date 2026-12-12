@@ -12,15 +12,18 @@ central bank's hand.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-clip-chart.mjs"></script>
 
-*Stacked, 1959-present, nominal trillions of dollars. Bottom layer: the
-real economy -- nominal GDP, everything the country actually produces in
-a year. It is shown in two zones: **gold-backed** (gold color, before
-1971) and **fiat** (green, after the gold window closes). Stacked on
-top, in a white/grey family: M2 money, federal public debt, household
-corporate-equity and mutual-fund claims -- one burden, pressing down.
-Grey dashed line, right axis (log scale): global OTC derivatives
-notional. Vertical markers: the gold window closing in 1971, Lehman,
-emergency QE.*
+*Stacked, 1959-present, nominal trillions of dollars, on a single
+shared dollar axis. Bottom layer: the real economy -- nominal GDP,
+everything the country actually produces in a year. It is shown in two
+zones: **gold-backed** (gold color, before 1971) and **fiat** (green,
+after the gold window closes). Stacked on top, in a white/grey family:
+M2 money, federal public debt, household corporate-equity and
+mutual-fund claims -- one burden, pressing down. The grey dashed line
+is global OTC derivatives notional, on the same axis: it is not stacked
+(its $950tn would flatten the stack into nothing), but sharing one
+scale is the point -- the claim structure towers over the real economy
+on the same ruler. Vertical markers: the gold window closing in 1971,
+Lehman, emergency QE.*
 
 As of the latest print:
 
@@ -36,14 +39,8 @@ The chart starts in 1959, when the dollar was still convertible to gold
 at $35/oz. Watch the stack: GDP grows slowly and steadily. The paper
 layers grow faster with every decade. The steps up in 2008-09 and 2020
 are the balance sheet expanding to absorb the unwind. The derivative
-line on the right axis is the part nobody can see: a claim structure
-two orders of magnitude above the entire paper stack.
-
-Three numbers, all public, all re-computable. The chart starts in 2006.
-Note what happens to the gap in 2008-09, in 2020, and after 2022. Each
-time, the real economy dips or stalls; each time, the paper layer does
-the opposite, and the gap widens. That is not a coincidence. It is the
-mechanism.
+line -- same axis, no second scale -- is the part nobody can see: a
+claim structure two orders of magnitude above the entire paper stack.
 
 ## What "paper economy" means, precisely
 

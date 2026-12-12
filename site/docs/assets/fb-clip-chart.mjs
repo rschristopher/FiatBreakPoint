@@ -1,12 +1,17 @@
-/* Two-economies stacked chart: real output vs. paper claims, 1959-present.
+/* Two-economies chart: real output vs. paper claims, 1959-present.
  * Reads assets/data/clip_series.json (quarterly, nominal $tn).
  *
- * Stacked area (left axis, $tn, linear):
+ * Left axis ($tn, linear, shared by everything):
  *   - Real economy: nominal GDP. TWO ZONES: pre-1971 gold-backed dollar
- *     (gold color), post-1971 fiat (green). One dataset, segmented color.
+ *     (gold color), post-1971 fiat (green). Implemented as two datasets
+ *     split at 1971 (nulls outside the zone), flat fills -- no gradients:
+ *     a chart-wide gradient leaks across layers and renders the whole
+ *     stack one color.
  *   - Paper layers stacked on top in a white/grey family (M2, federal
  *     debt, household equity claims) -- one burden, muted colors.
- * Right axis (log, $tn): BIS global OTC derivatives notional (dashed).
+ *   - Derivatives notional (BIS, $950tn+) is NOT stacked: it would
+ *     dwarf the stack and destroy the 1959-2000 view. It shares the
+ *     same single linear axis as a dashed line, no second y-axis.
  * Vertical event markers (gold window, Lehman, emergency QE).
  */
 (async function () {
@@ -25,10 +30,6 @@
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
 
-  // Real economy: gold pre-1971 (gold-backed), green post-1971 (fiat).
-  // Implemented as a hard-stop horizontal canvas gradient on the GDP
-  // dataset -- deterministic; per-point scriptable colors are resolved
-  // once at dataset level by Chart.js and cannot vary by index.
   const GOLD = "#b8860b";
   const GOLD_FILL = "rgba(184,134,11,0.55)";
   const GREEN = "#16a34a";
@@ -41,24 +42,14 @@
   const PAPER3_FILL = "rgba(226,232,240,0.45)";
   const NOTIONAL = "#6b7280";      // grey - derivatives notional (dashed)
 
-  // Find the 1971 index for the zone split
-  const idx1971 = d.dates.findIndex((x) => x >= "1971-07-01");
-
-  // Build the two-zone gradient for the GDP dataset (border + fill).
-  function zoneGradient(chart, before, after) {
-    const { ctx, chartArea, scales } = chart;
-    if (!chartArea || idx1971 < 0) return before;
-    const x0 = chartArea.left;
-    const x1 = chartArea.right;
-    const xSplit = scales.x.getPixelForValue(idx1971);
-    const stop = Math.min(0.9999, Math.max(0.0001, (xSplit - x0) / (x1 - x0)));
-    const g = ctx.createLinearGradient(x0, 0, x1, 0);
-    g.addColorStop(0, before);
-    g.addColorStop(stop, before);
-    g.addColorStop(stop, after);
-    g.addColorStop(1, after);
-    return g;
-  }
+  // Split GDP at 1971 into two datasets so each zone gets its own flat
+  // fill color. Nulls keep each segment inside its zone. The gold
+  // segment starts the stack at zero (fill:"origin"); the fiat segment
+  // stacks on the previous dataset (fill:"-1") so the two GDP zones
+  // never double-count.
+  const split1971 = d.dates.findIndex((x) => x >= "1971-07-01");
+  const gdpGold = d.gdp_tn.map((v, i) => (i < split1971 ? v : null));
+  const gdpFiat = d.gdp_tn.map((v, i) => (i >= split1971 ? v : null));
 
   const eventLines = {
     id: "clipEventLines",
@@ -92,8 +83,8 @@
         ctx.fillText(ev.label, x, chartArea.top - 4);
       });
       // zone labels: "gold-backed" left of 1971, "fiat" right
-      if (idx1971 > 0) {
-        const x1971 = scales.x.getPixelForValue(idx1971);
+      if (split1971 > 0) {
+        const x1971 = scales.x.getPixelForValue(split1971);
         ctx.font = "bold 10px sans-serif";
         ctx.textBaseline = "top";
         ctx.fillStyle = isDark() ? "rgba(184,134,11,0.9)" : "rgba(146,64,14,0.9)";
@@ -107,22 +98,32 @@
     },
   };
 
-  const chart = new Chart(el, {
+  new Chart(el, {
     type: "line",
     data: {
       labels: d.dates,
       datasets: [
         {
-          label: "Real economy: GDP ($tn/yr)",
-          data: d.gdp_tn,
-          // gradient assigned after chart creation (needs chartArea)
+          label: "Real economy: GDP, gold-backed $ ($tn/yr)",
+          data: gdpGold,
           borderColor: GOLD,
           backgroundColor: GOLD_FILL,
-          fill: true,
+          fill: "origin",
           pointRadius: 0,
           borderWidth: 2,
           yAxisID: "y",
-          order: 4,
+          order: 6,
+        },
+        {
+          label: "Real economy: GDP, fiat $ ($tn/yr)",
+          data: gdpFiat,
+          borderColor: GREEN,
+          backgroundColor: GREEN_FILL,
+          fill: "-1",
+          pointRadius: 0,
+          borderWidth: 2,
+          yAxisID: "y",
+          order: 6,
         },
         {
           label: "Paper money: M2 ($tn)",
@@ -133,7 +134,7 @@
           pointRadius: 0,
           borderWidth: 1.5,
           yAxisID: "y",
-          order: 3,
+          order: 5,
         },
         {
           label: "Government debt ($tn)",
@@ -144,7 +145,7 @@
           pointRadius: 0,
           borderWidth: 1.5,
           yAxisID: "y",
-          order: 2,
+          order: 4,
         },
         {
           label: "Private claims: equity & funds ($tn)",
@@ -155,19 +156,19 @@
           pointRadius: 0,
           borderWidth: 1.5,
           yAxisID: "y",
-          order: 1,
+          order: 3,
         },
         {
-          label: "Global OTC derivatives notional ($tn, right axis)",
+          label: "Global OTC derivatives notional ($tn, dashed line)",
           data: d.bis_notional_tn,
           borderColor: NOTIONAL,
           backgroundColor: "transparent",
           borderDash: [6, 3],
           pointRadius: 0,
           borderWidth: 2,
-          yAxisID: "y1",
+          yAxisID: "y",
           spanGaps: true,
-          order: 0,
+          order: 2,
         },
       ],
     },
@@ -177,52 +178,54 @@
       interaction: { mode: "index", intersect: false },
       plugins: {
         legend: { position: "bottom", labels: { color: tickColor } },
-        tooltip: { mode: "index", intersect: false },
+        tooltip: {
+          mode: "index",
+          intersect: false,
+          callbacks: {
+            label: (item) =>
+              item.parsed.y == null
+                ? null
+                : ` ${item.dataset.label}: $${item.parsed.y.toLocaleString()}tn`,
+          },
+        },
       },
       scales: {
         x: { ticks: { maxTicksLimit: 12, autoSkip: true, color: tickColor }, grid: { color: gridColor } },
+        // One linear axis for everything, no second scale. Max is set
+        // just above the derivatives notional (~$950tn) so the dashed
+        // line fits without a log axis. Stacked totals (~$160tn today)
+        // occupy the lower fifth of the plot; that compression is the
+        // point -- the claim structure towers over the real economy.
         y: {
           stacked: true,
-          position: "left",
-          title: { display: true, text: "$ trillions (stacked)", color: tickColor },
+          beginAtZero: true,
+          max: 1000,
+          title: { display: true, text: "$ trillions", color: tickColor },
           ticks: { color: tickColor },
           grid: { color: gridColor },
-        },
-        y1: {
-          type: "logarithmic",
-          position: "right",
-          title: { display: true, text: "Notional $tn (log)", color: tickColor },
-          ticks: { color: tickColor },
-          grid: { drawOnChartArea: false },
         },
       },
     },
     plugins: [eventLines],
   });
 
-  // apply the two-zone gradient once chartArea exists
-  function applyZoneColors() {
-    const gdp = chart.data.datasets[0];
-    gdp.borderColor = zoneGradient(chart, GOLD, GREEN);
-    gdp.backgroundColor = zoneGradient(chart, GOLD_FILL, GREEN_FILL);
-  }
-  applyZoneColors();
-
-  function applyTheme() {
+  const observer = new MutationObserver(() => {
+    // colors are fixed per dataset; only chrome needs a theme pass
+    const chart = Chart.getChart(el);
+    if (!chart) return;
     chart.options.scales.x.ticks.color = tickColor();
     chart.options.scales.y.ticks.color = tickColor();
     chart.options.scales.y.title.color = tickColor();
-    chart.options.scales.y1.ticks.color = tickColor();
-    chart.options.scales.y1.title.color = tickColor();
     chart.options.scales.x.grid.color = gridColor();
     chart.options.scales.y.grid.color = gridColor();
     chart.options.plugins.legend.labels.color = tickColor();
     chart.update("none");
-    applyZoneColors();
-  }
-  const observer = new MutationObserver(applyTheme);
+  });
   observer.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
   if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      const chart = Chart.getChart(el);
+      if (chart) chart.update("none"); // re-render with current theme colors
+    });
   }
 })();
