@@ -1,4 +1,4 @@
-"""Signature chart: stacked three-vector risk history with event markers.
+"""Signature chart: stacked three-measure risk history with event markers.
 
 Reads data/processed/scores_history.csv and writes:
     output/fiat_breakpoint_stacked.png
@@ -40,7 +40,7 @@ def main() -> None:
         gridspec_kw={"height_ratios": [3, 1], "hspace": 0.08},
     )
 
-    # --- top panel: stack-ranked area of the three vectors ---
+    # --- top panel: stack-ranked area of the three measures ---
     # Stack in ranked order per day so the chart shows "stack ranked by risk"
     cols = ["v2_repo", "v1_banking", "v3_employment"]
     stacked = df[cols].values
@@ -53,7 +53,7 @@ def main() -> None:
         labels=[LABELS[c] for c in cols],
     )
 
-    ax.set_ylabel("Vector risk score")
+    ax.set_ylabel("Measure risk score")
     ax.set_ylim(0, 100)
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_yticklabels(["0 benign", "25", "50", "75", "100 breakpoint"])
@@ -61,7 +61,7 @@ def main() -> None:
     ax.text(df.index[1], 76, "breakpoint-conditions line", fontsize=8, color="crimson")
     ax.legend(loc="upper left", fontsize=9, framealpha=0.9)
     ax.set_title(
-        "Fiat Breakpoint: three vectors of forced Fed intervention",
+        "Fiat Breakpoint: three measures of forced Fed intervention",
         fontsize=14,
         fontweight="bold",
         loc="left",
@@ -93,7 +93,7 @@ def main() -> None:
     )
     note = (
         "Scores 0-100, calibrated on historical forced-intervention episodes (2008, 2019, 2020). "
-        "Banking vector is a lower bound until FDIC bank-level data is ingested. "
+        "Banking measure is a lower bound until FDIC bank-level data is ingested. "
         "Measurement of conditions, not a forecast."
     )
     fig.text(0.01, 0.005, note, fontsize=7.5, color="gray")

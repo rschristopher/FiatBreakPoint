@@ -1,8 +1,8 @@
-/* Fiat Breakpoint vector chart — Chart.js, client-side.
+/* Fiat Breakpoint measure chart — Chart.js, client-side.
  * Reads assets/data/chart_data.json (weekly points + event markers).
  *
- * Design: the three vectors as separate lines on a shared 0-100 axis
- * (each vector is independently 0-100; stacking them was misleading).
+ * Design: the three measures as separate lines on a shared 0-100 axis
+ * (each measure is independently 0-100; stacking them was misleading).
  * Composite drawn as a dashed black/white line that adapts to the active
  * theme. Breakpoint threshold at 75. Event markers as vertical lines.
  */
@@ -146,7 +146,7 @@
         y: {
           min: 0,
           max: 100,
-          title: { display: true, text: "Vector risk score (0-100)", color: tickColor },
+          title: { display: true, text: "Measure risk score (0-100)", color: tickColor },
           ticks: { color: tickColor },
           grid: { color: gridColor },
         },

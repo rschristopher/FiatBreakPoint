@@ -11,14 +11,14 @@ Reproduce the audit: `.venv/bin/python pipeline/audit.py` (regenerates
 
 ## Series inventory
 
-| FRED ID | Vector | Official source | Frequency | Coverage in repo | Known issues |
+| FRED ID | Measure | Official source | Frequency | Coverage in repo | Known issues |
 |---|---|---|---|---|---|
 | SOFR | 2 | NY Fed / FRED | Daily, business days | **2018-04-03+** (first FRED publication) | **Gap: no pre-Apr-2018 data.** SOFR itself only began Apr 2018 (replaced-ish LIBOR era). Cannot reconstruct 2008 or 2019 SOFR from FRED. |
 | IORB | 2 | NY Fed / FRED | Daily | **2021-07-29+** | **Gap: no pre-Jul-2021 data.** IORB is a post-2021 instrument (IORB/IORR regime). Sept 2019 repo crisis is therefore NOT scoreable on the spread; reserve drain fallback used (documented in score.py). |
 | WRESBAL | 2 | Fed H.4.1 | Weekly (Thu) | 2003-01+ | Units: millions of $. Missing values on holidays. |
 | WALCL | ctx | Fed H.4.1 | Weekly (Thu) | 1917-01+ | Not used in scoring yet (QT context only). |
 | WTREGEN | ctx | Fed H.4.1 | Weekly (Thu) | 2015-01+ | Not used in scoring yet. |
-| RRPONTSYD | ctx | NY Fed | Daily | 2003-01+ | Removed from vector-2 scoring 2026-12 (ON RRP went to ~$0 in 2022, making drain-fraction meaningless as a live signal). Retained as context. |
+| RRPONTSYD | ctx | NY Fed | Daily | 2003-01+ | Removed from measure-2 scoring 2026-12 (ON RRP went to ~$0 in 2022, making drain-fraction meaningless as a live signal). Retained as context. |
 | T10Y2Y | ctx | Treasury/Fed | Daily | 1976-06+ | Not used in scoring yet (transmission context). |
 | DGS10 | ctx | Treasury | Daily | 1962-01+ | Context. |
 | VIXCLS | ctx | CBOE | Daily | 1990-01+ | Context. |
@@ -38,22 +38,22 @@ Reproduce the audit: `.venv/bin/python pipeline/audit.py` (regenerates
 
 1. **No repo-market data before 2018** (SOFR) and **no spread before 2021** (IORB).
    The Sept 2019 episode is scored via reserve drain only. This is a real
-   limitation: the repo vector's primary signal has ~5 years of history, not 20.
+   limitation: the repo measure's primary signal has ~5 years of history, not 20.
    *Planned fix:* NY Fed data (datalibrary) or FRBNY repo publications for
    legacy repo rates; not yet implemented.
 
-2. **Bank-level data: PARTIALLY CLOSED (2026-12-11).** Vector 1 now includes
+2. **Bank-level data: PARTIALLY CLOSED (2026-12-11).** Measure 1 now includes
    system AOCI/equity from FDIC RIS call-report bulk files (CT1AOCI, all
    reporting banks per quarter, 2016Q1-2026Q4; 43 quarters in
    `data/processed/fdic_aoci_quarterly.csv`). The SVB episode now registers:
-   banking vector rises from ~21 to ~38 at 2022Q4-2023Q1. Still open: the
+   banking measure rises from ~21 to ~38 at 2022Q4-2023Q1. Still open: the
    per-bank worst-case distribution and HTM-security losses (SVB's HTM+AFS
    combined exceeded equity; CT1AOCI captures AFS only). Source: FDIC FOIA
    bulk downloads (ris1603-ris2312, ris2403-ris2609 zips, ~900MB; cached in
    `data/fdic_raw/`, gitignored — re-fetchable via `pipeline/fdic.py fetch`).
 
 3. **No CRE-specific price/delinquency series** in public data (office price
-   index, CMBS delinquency are proprietary RCA/Trepp/Moody's). Vector 1's CRE
+   index, CMBS delinquency are proprietary RCA/Trepp/Moody's). Measure 1's CRE
    component is construction-loan concentration + C&I delinquency proxies.
    FDIC RIS CT1AOCI ingestion (2026-12-11) partially closes the bank-level
    gap — see FDIC RIS ingestion notes below.
@@ -83,7 +83,7 @@ SOFR 2018 / IORB 2021 coverage gaps above). Absent data is never filled.
 - Aggregation: sum(CT1AOCI)/sum(EQ) across all reporting banks with positive
   equity per quarter; also tracks worst single-bank ratio per quarter.
 - System AOCI/equity: -0.1% to -4.2% (2016-2021) → **-15.9% (2022Q4, SVB peak)**
-  → -5.9% (2026Q3). These are the calibration anchors for the vector-1 AOCI
+  → -5.9% (2026Q3). These are the calibration anchors for the measure-1 AOCI
   component.
 - Zips are large (~900MB total) and gitignored; the *processed* aggregate
   (43 rows) is committed. Provenance: zip SHA256 recorded below.

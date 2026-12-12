@@ -3,7 +3,7 @@
 Deterministic steps (docs/OPERATIONS.md):
 1. Read the Monday row (or most recent business day row) from scores_history.csv
 2. Compare against output/latest.json
-3. If composite band or top_vector changed (or first run), write conditions note
+3. If composite band or top_measure changed (or first run), write conditions note
 4. Commit + push data/processed/ and output/ with a deterministic message
 
 Exit codes: 0 success (including "nothing changed"), 1 missing inputs.
@@ -40,7 +40,7 @@ def main() -> int:
         "as_of": str(row.name.date()),
         "composite": float(row["composite"]),
         "band": str(row["band"]),
-        "top_vector": str(row["top_vector"]),
+        "top_measure": str(row["top_measure"]),
         "v1_banking": float(row["v1_banking"]),
         "v2_repo": float(row["v2_repo"]),
         "v3_employment": float(row["v3_employment"]),
@@ -53,7 +53,7 @@ def main() -> int:
     changed = (
         not prev
         or prev.get("band") != snapshot["band"]
-        or prev.get("top_vector") != snapshot["top_vector"]
+        or prev.get("top_measure") != snapshot["top_measure"]
     )
 
     LATEST.parent.mkdir(parents=True, exist_ok=True)
@@ -71,7 +71,7 @@ def main() -> int:
     if diff == 0:
         print("nothing to commit")
         return 0
-    msg = f"weekly: {snapshot['composite']} {snapshot['band']} (top: {snapshot['top_vector']})"
+    msg = f"weekly: {snapshot['composite']} {snapshot['band']} (top: {snapshot['top_measure']})"
     subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, check=True)
     subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
     print("published:", msg)

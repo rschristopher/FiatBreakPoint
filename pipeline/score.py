@@ -1,20 +1,20 @@
-"""Fiat Breakpoint Index — scoring for the three vectors.
+"""Fiat Breakpoint Index — scoring for the three measures.
 
 Design principles (see docs/PLAN.md and docs/DATA_CADENCE.md):
 
 - Thresholds are calibrated from historical breakpoint episodes
   (2007-08 GFC, Sept 2019 repo crisis, Mar 2020, Mar 2023 SVB), NOT arbitrary cuts.
-- Each vector maps to 0-100. 0 = benign conditions. 100 = conditions historically
+- Each measure maps to 0-100. 0 = benign conditions. 100 = conditions historically
   associated with forced Fed intervention.
-- Vector 1 (banking) is structurally quarterly; Vector 3 (employment) monthly/weekly;
-  Vector 2 (repo/liquidity) daily. The index refreshes weekly with a daily
-  circuit-breaker check on the repo vector.
+- Measure 1 (banking) is structurally quarterly; Measure 3 (employment) monthly/weekly;
+  Measure 2 (repo/liquidity) daily. The index refreshes weekly with a daily
+  circuit-breaker check on the repo measure.
 - This module scores conditions. It makes no forecasts.
 
 CALIBRATION CAVEAT: threshold curves below are first-pass, anchored on published
 episode magnitudes. The backtest (see compute_index output vs. 2008/2019/2020/2023)
 shows the expected pattern - the plumbing/seizure episodes (2008, 2019) score high
-via the repo vector; the idiosyncratic banking episode (SVB 2023) does NOT, because
+via the repo measure; the idiosyncratic banking episode (SVB 2023) does NOT, because
 system-level aggregate data did not show pre-SVB stress. Closing that gap requires
 FDIC call-report ingestion (bank-level AOCI losses), the known Phase 1 gap.
 """
@@ -47,7 +47,7 @@ def _piecewise(x: float, pts: list[tuple[float, float]]) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Vector 2: Repo market lockup / liquidity
+# Measure 2: Repo market lockup / liquidity
 # Daily. Primary signal: SOFR - IORB spread (bps). Calibrated on Sept 2019
 # (SOFR spiked to 5.25% vs IORB 2.30%, i.e. ~+295 bps; week average ~+150 bps).
 # Supporting: reserve balances vs trailing high (QT drain; Sept 2019 squeeze
@@ -58,7 +58,7 @@ def _piecewise(x: float, pts: list[tuple[float, float]]) -> float:
 SPREAD_PTS = [(0, 0), (10, 0), (25, 20), (50, 50), (100, 80), (200, 100)]
 
 
-def vector2_repo(as_of: pd.Timestamp | None = None) -> dict:
+def measure2_repo(as_of: pd.Timestamp | None = None) -> dict:
     """Repo/liquidity score.
 
     IMPORTANT data-coverage note: FRED's SOFR/IORB pair only starts 2021-07-29
@@ -115,7 +115,7 @@ def vector2_repo(as_of: pd.Timestamp | None = None) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Vector 3: Employment trap door
+# Measure 3: Employment trap door
 # Sahm Rule is the calibrated trigger (0.50 threshold = every post-war recession).
 # Supporting: initial claims 4-wk avg vs. its trailing 2-year low.
 # ---------------------------------------------------------------------------
@@ -123,7 +123,7 @@ def vector2_repo(as_of: pd.Timestamp | None = None) -> dict:
 SAHM_PTS = [(-0.10, 0), (0.25, 10), (0.35, 30), (0.50, 100), (1.00, 100)]
 
 
-def vector3_employment(as_of: pd.Timestamp | None = None) -> dict:
+def measure3_employment(as_of: pd.Timestamp | None = None) -> dict:
     sahm = _load("SAHMREALTIME")
     icsa = _load("ICSA")
 
@@ -154,7 +154,7 @@ def vector3_employment(as_of: pd.Timestamp | None = None) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Vector 1: Banking sector / CRE wall
+# Measure 1: Banking sector / CRE wall
 # Structurally slow (quarterly). Calibrated on the 2008-09 delinquency cycle:
 # C&I delinquent loans went from ~$14B (2007) to ~$54B (2009 peak), ~3.8x.
 # Components:
@@ -185,7 +185,7 @@ def _load_fdic_aoci() -> pd.Series:
     return df.set_index("quarter_end")["unrealized_pct_eq"].sort_index()
 
 
-def vector1_banking(as_of: pd.Timestamp | None = None) -> dict:
+def measure1_banking(as_of: pd.Timestamp | None = None) -> dict:
     delinq = _load("DALLCIACBEP")  # $M, quarterly
     biz_dr = _load("DRBLACBS")  # % rate, quarterly
     conc = _load("DRCCLACBS")  # CRE construction / capital, quarterly
@@ -268,17 +268,17 @@ def peak_year(scores: pd.Series) -> int:
 
 
 def compute_index(as_of: pd.Timestamp | None = None) -> dict:
-    v1 = vector1_banking(as_of)
-    v2 = vector2_repo(as_of)
-    v3 = vector3_employment(as_of)
-    vectors = {"repo": v2, "banking": v1, "employment": v3}
-    composite = sum(WEIGHTS[k] * v["score"] for k, v in vectors.items())
-    ranked = sorted(vectors.items(), key=lambda kv: kv[1]["score"], reverse=True)
+    v1 = measure1_banking(as_of)
+    v2 = measure2_repo(as_of)
+    v3 = measure3_employment(as_of)
+    measures = {"repo": v2, "banking": v1, "employment": v3}
+    composite = sum(WEIGHTS[k] * v["score"] for k, v in measures.items())
+    ranked = sorted(measures.items(), key=lambda kv: kv[1]["score"], reverse=True)
     return {
         "as_of": str(pd.Timestamp(as_of).date()) if as_of else "latest",
         "composite": round(composite, 1),
         "ranked": [(k, v["score"]) for k, v in ranked],
-        "vectors": vectors,
+        "measures": measures,
     }
 
 

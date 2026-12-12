@@ -59,7 +59,7 @@ def main() -> None:
 Measured conditions under which the Federal Reserve has been forced to
 intervene. Not a forecast. A measurement.
 
-| Vector | Score |
+| Measure | Score |
 |---|---|
 | Repo / liquidity lockup | {latest['v2_repo']} |
 | Banking / CRE wall | {latest['v1_banking']} |
@@ -79,11 +79,11 @@ historical episodes.*
 
 ## How to read this
 
-Each vector maps public data to a 0-100 risk score. The composite is a
+Each measure maps public data to a 0-100 risk score. The composite is a
 weighted average (repo 0.40, banking 0.30, employment 0.30). Bands:
 &lt;25 benign, 25-50 watch, 50-75 elevated, >=75 breakpoint conditions.
 
-The chart stacks the three vectors ranked by risk at each date; event markers
+The chart stacks the three measures ranked by risk at each date; event markers
 show historical episodes and the Fed's actual response. A high score means
 conditions resembling those that forced intervention in the past are present
 -- nothing more, and nothing less.
@@ -102,8 +102,8 @@ conditions resembling those that forced intervention in the past are present
       delinquency.
     - **Employment data is real-time vintage.** The Sahm Rule is scored as
       first published, not as revised.
-    - **Composite can understate single-vector crises.** In 2019 and 2020 the
-      repo vector maxed while the composite read "watch".
+    - **Composite can understate single-measure crises.** In 2019 and 2020 the
+      repo measure maxed while the composite read "watch".
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 

@@ -3,7 +3,7 @@ Tracking the Cantillon Effect and the structural limits of the fiat monetary sys
 
 **[Read the project plan →](docs/PLAN.md)**
 
-The core idea: a **Fiat Breakpoint Index** — three stack-ranked vectors measured from
+The core idea: a **Fiat Breakpoint Index** — three stack-ranked measures measured from
 public data showing the conditions under which the Fed will be *forced* to intervene.
 Sober, defensible, no ideology, no remedies. Just the measurement.
 
@@ -13,7 +13,7 @@ Sober, defensible, no ideology, no remedies. Just the measurement.
 like FedWatch but focused on measurable and publicly available data of when the Fed (and other central banks?) will be forced to intervene.
 Not just a prediction of what the Fed might do, but a measure of what they will be forced to do.
 
-Perhaps track across three vectors (stack ranked by risk at any given time, with historical view as well)
+Perhaps track across three measures (stack ranked by risk at any given time, with historical view as well)
 
 
 1. Banking Sector Insolvency

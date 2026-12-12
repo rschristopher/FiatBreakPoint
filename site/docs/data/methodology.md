@@ -1,10 +1,10 @@
 # Methodology
 
-The Fiat Breakpoint Index scores three vectors of forced-intervention
+The Fiat Breakpoint Index scores three measures of forced-intervention
 conditions, each 0-100, calibrated on historical episodes (2008, Sept 2019,
 Mar 2020, Mar 2023).
 
-## Vectors
+## Measures
 
 1. **Repo / liquidity lockup** -- SOFR-IORB spread (week max) + reserve drain
    vs. 3-year high. Daily frequency; the fastest transmission channel to

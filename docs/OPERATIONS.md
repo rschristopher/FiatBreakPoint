@@ -36,9 +36,9 @@ prior Thursday: H.4.1 reserves/balance sheet + Thursday claims).
 Deterministic checklist:
 1. Confirm Monday sync succeeded (exit 0, log line "sync complete")
 2. Read Monday row from `data/processed/scores_history.csv`
-3. If `top_vector` or band changed vs. prior Monday → write conditions note
+3. If `top_measure` or band changed vs. prior Monday → write conditions note
 4. Commit + push `data/processed/` and `output/` with message
-   `weekly: <composite> <band> (top: <vector>)`
+   `weekly: <composite> <band> (top: <measure>)`
 
 ```cron
 0 12 * * 1  cd /path/to/FiatBreakPoint && .venv/bin/python pipeline/publish.py
@@ -47,9 +47,9 @@ Deterministic checklist:
 `pipeline/publish.py` implements steps 2-4 mechanically (reads history, compares
 to last published note in `output/latest.json`, commits if changed).
 
-### 3. Daily circuit breaker — repo vector
+### 3. Daily circuit breaker — repo measure
 
-The repo/liquidity vector is the only daily-frequency vector and the only one
+The repo/liquidity measure is the only daily-frequency measure and the only one
 allowed to break cadence. Defined thresholds (from `pipeline/score.py`,
 calibrated on Sept 2019):
 
@@ -83,5 +83,5 @@ key = (date, condition, score bucket)).
 - FRED revises some series (e.g., SAHMREALTIME is real-time-vintage; UNRATE
   gets seasonal revision). We accept revisions as part of the record — raw
   CSVs are committed so every score is reproducible from the exact data used.
-- FDIC call-report ingestion (Vector 1 gap): when added, it will be a new
+- FDIC call-report ingestion (Measure 1 gap): when added, it will be a new
   module with its own fetch step in `sync.py`.

@@ -8,7 +8,7 @@ A score is only as fresh as its slowest required input — so we track two clock
 
 ## Cadence by series
 
-| Series | Vector | Frequency | Lag | Notes |
+| Series | Measure | Frequency | Lag | Notes |
 |---|---|---|---|---|
 | SOFR | 2 | **Daily** (business days) | ~8:00 AM ET next day | NY Fed, reliable |
 | IORB | 2 | Daily (rate-change days only) | immediate | Steps when Fed moves |
@@ -30,11 +30,11 @@ A score is only as fresh as its slowest required input — so we track two clock
 
 ## Implied refresh schedule
 
-- **Repo/liquidity vector (2):** fully daily. SOFR–IORB spread and RRP drain update
+- **Repo/liquidity measure (2):** fully daily. SOFR–IORB spread and RRP drain update
   every business day. This is the real-time tripwire.
-- **Employment vector (3):** weekly (claims), monthly (Sahm, unemployment). Weekly
+- **Employment measure (3):** weekly (claims), monthly (Sahm, unemployment). Weekly
   claims are the fast signal; Sahm updates monthly.
-- **Banking vector (1):** quarterly at best. This vector is structurally slow —
+- **Banking measure (1):** quarterly at best. This measure is structurally slow —
   call reports lag 45+ days, Case-Shiller ~3 months. Its score moves in steps,
   not smoothly.
 
@@ -50,9 +50,9 @@ shouldn't pretend to update daily.
 SOFR spikes 50+ bps above IORB within days, not weeks). Daily breaches trigger a
 "conditions changed" note even between weekly refreshes.
 
-This matches the reality of forced intervention: the banking and labor vectors move
+This matches the reality of forced intervention: the banking and labor measures move
 on monthly/quarterly timescales, but the plumbing can seize in 48 hours — so the
-architecture is weekly cadence with a daily circuit breaker on the repo vector.
+architecture is weekly cadence with a daily circuit breaker on the repo measure.
 
 ## Refresh runbook (once automated)
 

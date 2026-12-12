@@ -53,7 +53,7 @@ Each pillar is a set of articles + tooling, all data-driven:
 - The mechanics of each breakpoint: 2008, Sept 2019 repo, Mar 2020, 2023 banking
 - Case studies: what actually happened, quarter by quarter, from the data
 - The pattern: why breaks recur (moral hazard, the Fed put, the same actors)
-- The three vectors of this index, explained as narrative
+- The three measures of this index, explained as narrative
 
 ### 3. The real economy vs. the paper economy (the scale argument)
 - What "real" means: productive assets, goods, services, capital
@@ -83,9 +83,9 @@ Each pillar is a set of articles + tooling, all data-driven:
 - **Money vs. prices** — M2 vs CPI vs asset prices, transmission lags
 - **Derivatives notional vs GDP** — the scale argument, made visual
 - **Rehypothecation chain visualizer** — how one collateral becomes many claims
-- **The vectors, individually** — each as a standalone interactive deep-dive
+- **The measures, individually** — each as a standalone interactive deep-dive
 - **Cantillon visualizer** — who gets new money first (sector-level credit data)
-- **Breakpoint simulator** — "what would it take to hit 100 on each vector"
+- **Breakpoint simulator** — "what would it take to hit 100 on each measure"
   (explicitly framed as conditions, not predictions)
 
 ## Technical shape

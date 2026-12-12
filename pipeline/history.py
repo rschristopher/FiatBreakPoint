@@ -1,7 +1,7 @@
 """Compute the full historical score history and write to data/processed/.
 
 Output: scores_history.csv with columns
-    as_of, composite, band, v1_banking, v2_repo, v3_employment, top_vector
+    as_of, composite, band, v1_banking, v2_repo, v3_employment, top_measure
 
 Cadence note (docs/DATA_CADENCE.md): daily repo score uses daily data; banking and
 employment scores step with their publication cadence but are computed at daily
@@ -30,7 +30,7 @@ def build_history() -> pd.DataFrame:
     rows = []
     for i, d in enumerate(days):
         r = compute_index(d)
-        vs = r["vectors"]
+        vs = r["measures"]
         rows.append(
             {
                 "as_of": d.date(),
@@ -39,7 +39,7 @@ def build_history() -> pd.DataFrame:
                 "v1_banking": vs["banking"]["score"],
                 "v2_repo": vs["repo"]["score"],
                 "v3_employment": vs["employment"]["score"],
-                "top_vector": r["ranked"][0][0],
+                "top_measure": r["ranked"][0][0],
             }
         )
         if i % 500 == 0:

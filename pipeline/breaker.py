@@ -1,4 +1,4 @@
-"""Daily circuit breaker: repo/liquidity vector only.
+"""Daily circuit breaker: repo/liquidity measure only.
 
 Run inside pipeline/sync.py. Appends events to output/breaker_log.jsonl.
 Dedup key: (date, condition, score_bucket) - same-day repeats of the same
