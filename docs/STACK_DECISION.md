@@ -48,7 +48,7 @@ pipeline/site.py (rewritten for zensical)
       → site/docs/data/*.md   (generated tables, score card, chart refs)
       → site/docs/assets/*.png, *.json
       ↓
-uvx zensical build → site/site/
+uvx zensical build → site/public/
 ```
 
 - Generated data pages are committed (reproducible build from repo alone)

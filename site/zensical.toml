@@ -1,9 +1,9 @@
 [project]
+site_dir = "public"
 site_name = "Fiat Breakpoint"
 site_description = "Measured conditions under which the Federal Reserve has been forced to intervene. Data-driven analysis of fiat: how it works, how it breaks."
 site_author = "R. St. Christopher"
-# site_url set when domain is registered (fiatbreakpoint.com)
-# site_url = "https://fiatbreakpoint.com/"
+site_url = "https://fiatbreakpoint.com/"
 
 nav = [
   { "Index" = "index.md" },
