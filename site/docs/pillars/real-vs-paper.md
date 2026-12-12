@@ -12,33 +12,32 @@ central bank's hand.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-clip-chart.mjs"></script>
 
-*Stacked, 1959-present, priced in fine ounces of gold. Bottom layer
-(gold): the real economy -- nominal GDP, everything the country actually
-produces in a year. Stacked on top, in a muted paper-colored family:
-M2 money (slate), federal public debt (amber), household corporate-
-equity and mutual-fund claims (rose). Purple dashed line, right axis
-(log scale): global OTC derivatives notional. Vertical markers: the gold
-window closing in 1971, Lehman, emergency QE.*
+*Stacked, 1959-present, nominal trillions of dollars. Bottom layer: the
+real economy -- nominal GDP, everything the country actually produces in
+a year. It is shown in two zones: **gold-backed** (gold color, before
+1971) and **fiat** (green, after the gold window closes). Stacked on
+top, in a white/grey family: M2 money, federal public debt, household
+corporate-equity and mutual-fund claims -- one burden, pressing down.
+Grey dashed line, right axis (log scale): global OTC derivatives
+notional. Vertical markers: the gold window closing in 1971, Lehman,
+emergency QE.*
 
-As of the latest print, in gold ounces:
+As of the latest print:
 
-- The real economy produces roughly **19 billion ounces** of gold a year
-  (nominal GDP $33tn at $1,782/oz).
-- The paper stack on top of it -- M2 (13bn oz) + federal debt (22bn oz)
-  + household equity and fund claims (36bn oz) -- totals about **71
-  billion ounces**, roughly **3.8x** annual output.
+- The real economy produces roughly **$33 trillion** a year.
+- The paper stack on top of it -- M2 ($23tn) + federal debt ($39tn) +
+  household equity and fund claims ($64tn) -- totals about **$127
+  trillion**, roughly **3.8x** annual output.
 - Global OTC derivatives notional -- contracts whose entire purpose is
   to bet on or transfer the risk of future payments -- stand above
-  **534 billion ounces**, roughly **29x** annual US output alone.
-- For scale: total US official gold reserves are **0.26 billion ounces**.
-  The paper stack is ~270x the metal the dollar abandoned in 1971.
+  **$950 trillion**, roughly **29x** annual US output alone.
 
-The chart starts in 1959, when gold was legally $35/oz. Watch the stack:
-GDP grows slowly and steadily. The paper layers grow faster with every
-decade. The steps up in 2008-09 and 2020 are the balance sheet expanding
-to absorb the unwind. The derivative line on the right axis is the part
-nobody can see: a claim structure two orders of magnitude above the
-entire paper stack.
+The chart starts in 1959, when the dollar was still convertible to gold
+at $35/oz. Watch the stack: GDP grows slowly and steadily. The paper
+layers grow faster with every decade. The steps up in 2008-09 and 2020
+are the balance sheet expanding to absorb the unwind. The derivative
+line on the right axis is the part nobody can see: a claim structure
+two orders of magnitude above the entire paper stack.
 
 Three numbers, all public, all re-computable. The chart starts in 2006.
 Note what happens to the gap in 2008-09, in 2020, and after 2022. Each
@@ -186,8 +185,5 @@ All figures re-computable from public data:
   (data.bis.org), "Total (all instruments), all risk categories, all
   counterparties, all countries," $mm, semi-annual, forward-filled
   between prints.
-- Gold price: 1959-1971 the $35/oz Bretton Woods legal price (US
-  Treasury, public record); 1970-present the World Gold Council
-  published price (fsapi.gold.org).
 
 *No forecasts. No remedies. No ideology. The numbers are the argument.*

@@ -1,31 +1,24 @@
-"""Two-economies chart data: real output vs. paper claims, in gold ounces.
+"""Two-economies chart data: real output vs. paper claims, nominal USD.
 
 Builds site/docs/assets/data/clip_series.json for the home-page chart and
 the real-vs-paper pillar.
 
-Everything is priced in FINE OUNCES OF GOLD so the viewer sees what the
-paper economy is really worth against the metal it claims to stand behind.
-
-Stacked layers (bottom to top, gold oz, billions):
+Stacked layers (bottom to top, $tn):
   1. Real economy: nominal GDP (FRED: GDP, quarterly, from 1947)
   2. Paper money: M2 money stock (FRED: M2SL, monthly, from 1959)
   3. Government debt: federal public debt (FRED: GFDEBTN, monthly, from 1966)
   4. Private claims: household corporate equity + mutual fund shares,
      market value (FRED: BOGZ1LM193064105Q, quarterly, from 1987)
 
-Right axis (log, gold oz):
+Right axis (log, $tn):
   5. Global OTC derivatives notional (BIS WS_OTC_DERIV2, semi-annual, 1998)
 
-Gold price series (USD/oz):
-  - 1959-1971: $35/oz, the Bretton Woods legal price (SmithsonianAgreement
-    era; fixed by the US Treasury, a matter of public record).
-  - 1970-present: World Gold Council published price (fsapi.gold.org),
-    annual-to-daily depending on era.
+The real economy is shown in two zones: pre-1971 (gold-backed dollar,
+rendered gold-colored) and post-1971 (fiat, rendered green). The paper
+layers stack on top of both in a white/grey family.
 
 The chart starts 1959 (M2 data begins). A vertical marker at 1971 notes
-the Nixon gold-window closure. The visual story: the real economy (gold)
-is a thin layer; the paper stack on top of it is enormous; the derivative
-notional (right axis) is orders of magnitude above everything.
+the Nixon gold-window closure.
 """
 from __future__ import annotations
 
@@ -169,28 +162,24 @@ def main() -> None:
     bis_q = align(bis)                 # $tn, NaN before 1998
     gold_q = align(gold)               # $/oz
 
-    # Convert everything to gold ounces (billions of oz).
-    # value[$] / price[$/oz] = oz. $bn * 1e9 / ($/oz) = oz; /1e9 = bn oz.
-    def to_gold_bn(usd_bn: pd.Series) -> pd.Series:
-        return usd_bn / gold_q  # $bn / ($/oz) = bn oz
+    # All in nominal $tn (gold pricing removed: dividing by a falling gold
+    # price inflated the paper layers in the 1980s-90s, distorting the story).
+    gdp_tn = gdp_q / 1000          # $bn -> $tn
+    m2_tn = m2_q / 1000            # $bn -> $tn
+    debt_tn = debt_q / 1e6         # $mm -> $tn
+    eq_tn = eq_q / 1e6             # $mm -> $tn
+    bis_tn = bis_q                 # already $tn
 
-    gdp_oz = to_gold_bn(gdp_q)
-    m2_oz = to_gold_bn(m2_q)
-    debt_oz = to_gold_bn(debt_q / 1000)   # $mm -> $bn -> oz
-    eq_oz = to_gold_bn(eq_q / 1000)       # $mm -> $bn -> oz
-    bis_oz = to_gold_bn(bis_q * 1000)     # $tn -> $bn -> oz
-
-    # Claims-to-GDP ratio in gold (same as in dollars -- gold cancels).
-    ratio = (eq_oz / gdp_oz).replace([float("inf")], None)
+    # Claims-to-GDP ratio.
+    ratio = (eq_tn / gdp_tn).replace([float("inf")], None)
 
     payload = {
         "dates": [d.strftime("%Y-%m-%d") for d in idx],
-        "gdp_oz": [round(float(x), 1) for x in gdp_oz],
-        "m2_oz": [round(float(x), 1) for x in m2_oz],
-        "fed_debt_oz": [round(float(x), 1) for x in debt_oz],
-        "equity_oz": [round(float(x), 1) for x in eq_oz],
-        "bis_notional_oz": [None if pd.isna(x) else round(float(x), 0) for x in bis_oz],
-        "gold_usd_oz": [round(float(x), 1) for x in gold_q],
+        "gdp_tn": [round(float(x), 3) for x in gdp_tn],
+        "m2_tn": [round(float(x), 3) for x in m2_tn],
+        "fed_debt_tn": [round(float(x), 3) for x in debt_tn],
+        "equity_tn": [round(float(x), 2) for x in eq_tn],
+        "bis_notional_tn": [None if pd.isna(x) else round(float(x), 1) for x in bis_tn],
         "ratio": [None if pd.isna(x) else round(float(x), 3) for x in ratio],
         "events": [
             {"date": "1971-08-15", "label": "Gold window closes"},
@@ -203,7 +192,6 @@ def main() -> None:
             "fed_debt": "Federal public debt, monthly ($mm). FRED: GFDEBTN (Treasury).",
             "equity": "Household holdings of corporate equities and mutual fund shares, market value, quarterly ($mm). Fed Z.1 Financial Accounts L.193 (FRED: BOGZ1LM193064105Q).",
             "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS semi-annual OTC derivatives statistics, bulk dataset WS_OTC_DERIV2 (data.bis.org). Forward-filled between semi-annual prints.",
-            "gold": "Gold price USD/oz. 1959-1971: $35 Bretton Woods legal price. 1970-present: World Gold Council published price (fsapi.gold.org).",
         },
     }
     (OUT / "clip_series.json").write_text(json.dumps(payload))
@@ -211,10 +199,9 @@ def main() -> None:
 
     last = len(idx) - 1
     print(
-        f"latest (gold oz, billions): GDP {payload['gdp_oz'][last]:,.0f} | "
-        f"M2 {payload['m2_oz'][last]:,.0f} | debt {payload['fed_debt_oz'][last]:,.0f} | "
-        f"equity {payload['equity_oz'][last]:,.0f} | BIS notional {payload['bis_notional_oz'][last]:,.0f} | "
-        f"gold ${payload['gold_usd_oz'][last]:,.0f}/oz"
+        f"latest ($tn): GDP {payload['gdp_tn'][last]} | "
+        f"M2 {payload['m2_tn'][last]} | debt {payload['fed_debt_tn'][last]} | "
+        f"equity {payload['equity_tn'][last]} | BIS notional {payload['bis_notional_tn'][last]}"
     )
 
 

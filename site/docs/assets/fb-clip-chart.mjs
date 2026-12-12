@@ -1,17 +1,12 @@
-/* Two-economies stacked chart in GOLD, 1959-present.
- * Reads assets/data/clip_series.json (quarterly).
+/* Two-economies stacked chart: real output vs. paper claims, 1959-present.
+ * Reads assets/data/clip_series.json (quarterly, nominal $tn).
  *
- * Everything priced in fine ounces of gold (billions of oz) so the viewer
- * sees what the paper economy is really worth against the metal it claims
- * to stand behind.
- *
- * Stacked area (left axis, bn oz gold, linear):
- *   - Real economy: nominal GDP (GOLD color, distinct)
- *   - Paper money: M2 (blue-grey)
- *   - Government debt: federal public debt (amber-grey)
- *   - Private claims: household equity + mutual funds (red-grey)
- *   The three paper layers share a muted family; the real economy is gold.
- * Right axis (log, bn oz): BIS global OTC derivatives notional (purple dashed).
+ * Stacked area (left axis, $tn, linear):
+ *   - Real economy: nominal GDP. TWO ZONES: pre-1971 gold-backed dollar
+ *     (gold color), post-1971 fiat (green). One dataset, segmented color.
+ *   - Paper layers stacked on top in a white/grey family (M2, federal
+ *     debt, household equity claims) -- one burden, muted colors.
+ * Right axis (log, $tn): BIS global OTC derivatives notional (dashed).
  * Vertical event markers (gold window, Lehman, emergency QE).
  */
 (async function () {
@@ -30,17 +25,27 @@
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.1)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
 
-  // Real economy: gold. Paper layers: muted family (blue-grey, amber-grey,
-  // red-grey) so they read as one burden pressing down on the gold layer.
-  const GOLD = "#b8860b";          // dark goldenrod - the real economy
+  // Real economy: gold pre-1971 (gold-backed), green post-1971 (fiat).
+  // Paper layers: white/grey family -- one burden pressing on the real economy.
+  const GOLD = "#b8860b";
   const GOLD_FILL = "rgba(184,134,11,0.55)";
-  const PAPER1 = "#64748b";        // slate - M2
-  const PAPER1_FILL = "rgba(100,116,139,0.40)";
-  const PAPER2 = "#a16207";        // dark amber - federal debt
-  const PAPER2_FILL = "rgba(161,98,7,0.40)";
-  const PAPER3 = "#9f1239";        // dark rose - equity claims
-  const PAPER3_FILL = "rgba(159,18,57,0.40)";
-  const NOTIONAL = "#7c3aed";      // purple - derivatives notional
+  const GREEN = "#16a34a";
+  const GREEN_FILL = "rgba(22,163,74,0.45)";
+  const PAPER1 = "#94a3b8";        // light slate - M2
+  const PAPER1_FILL = isDark() ? "rgba(148,163,184,0.30)" : "rgba(148,163,184,0.35)";
+  const PAPER2 = "#cbd5e1";        // lighter slate - federal debt
+  const PAPER2_FILL = isDark() ? "rgba(203,213,225,0.25)" : "rgba(203,213,225,0.40)";
+  const PAPER3 = "#e2e8f0";        // near-white - equity claims
+  const PAPER3_FILL = isDark() ? "rgba(226,232,240,0.22)" : "rgba(226,232,240,0.45)";
+  const NOTIONAL = "#6b7280";      // grey - derivatives notional (dashed)
+
+  // Find the 1971 index for the zone split
+  const idx1971 = d.dates.findIndex((x) => x >= "1971-07-01");
+
+  // Segment the GDP dataset: gold before 1971, green after
+  function segmentColors(base, fill, data) {
+    return data.map((_, i) => (i < idx1971 ? base : fill === base ? base : base));
+  }
 
   const eventLines = {
     id: "clipEventLines",
@@ -73,6 +78,18 @@
         ctx.textBaseline = "bottom";
         ctx.fillText(ev.label, x, chartArea.top - 4);
       });
+      // zone labels: "gold-backed" left of 1971, "fiat" right
+      if (idx1971 > 0) {
+        const x1971 = scales.x.getPixelForValue(idx1971);
+        ctx.font = "bold 10px sans-serif";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = isDark() ? "rgba(184,134,11,0.9)" : "rgba(146,64,14,0.9)";
+        ctx.textAlign = "right";
+        ctx.fillText("gold-backed $", x1971 - 6, chartArea.top + 4);
+        ctx.fillStyle = isDark() ? "rgba(22,163,74,0.9)" : "rgba(21,128,61,0.9)";
+        ctx.textAlign = "left";
+        ctx.fillText("fiat $", x1971 + 6, chartArea.top + 4);
+      }
       ctx.restore();
     },
   };
@@ -83,19 +100,28 @@
       labels: d.dates,
       datasets: [
         {
-          label: "Real economy: GDP in gold (bn oz)",
-          data: d.gdp_oz,
-          borderColor: GOLD,
-          backgroundColor: GOLD_FILL,
+          label: "Real economy: GDP ($tn/yr)",
+          data: d.gdp_tn,
+          borderColor: (ctx) => {
+            const i = ctx.dataIndex;
+            return i < idx1971 ? GOLD : GREEN;
+          },
+          backgroundColor: (ctx) => {
+            const i = ctx.dataIndex;
+            return i < idx1971 ? GOLD_FILL : GREEN_FILL;
+          },
           fill: true,
           pointRadius: 0,
           borderWidth: 2,
+          segment: {
+            borderColor: (ctx) => (ctx.p0DataIndex < idx1971 ? GOLD : GREEN),
+          },
           yAxisID: "y",
           order: 4,
         },
         {
-          label: "Paper money: M2 in gold (bn oz)",
-          data: d.m2_oz,
+          label: "Paper money: M2 ($tn)",
+          data: d.m2_tn,
           borderColor: PAPER1,
           backgroundColor: PAPER1_FILL,
           fill: "-1",
@@ -105,8 +131,8 @@
           order: 3,
         },
         {
-          label: "Government debt in gold (bn oz)",
-          data: d.fed_debt_oz,
+          label: "Government debt ($tn)",
+          data: d.fed_debt_tn,
           borderColor: PAPER2,
           backgroundColor: PAPER2_FILL,
           fill: "-1",
@@ -116,8 +142,8 @@
           order: 2,
         },
         {
-          label: "Private claims: equity & funds in gold (bn oz)",
-          data: d.equity_oz,
+          label: "Private claims: equity & funds ($tn)",
+          data: d.equity_tn,
           borderColor: PAPER3,
           backgroundColor: PAPER3_FILL,
           fill: "-1",
@@ -127,8 +153,8 @@
           order: 1,
         },
         {
-          label: "Global OTC derivatives notional in gold (bn oz, right axis)",
-          data: d.bis_notional_oz,
+          label: "Global OTC derivatives notional ($tn, right axis)",
+          data: d.bis_notional_tn,
           borderColor: NOTIONAL,
           backgroundColor: "transparent",
           borderDash: [6, 3],
@@ -153,14 +179,14 @@
         y: {
           stacked: true,
           position: "left",
-          title: { display: true, text: "Billions of gold ounces (stacked)", color: tickColor },
+          title: { display: true, text: "$ trillions (stacked)", color: tickColor },
           ticks: { color: tickColor },
           grid: { color: gridColor },
         },
         y1: {
           type: "logarithmic",
           position: "right",
-          title: { display: true, text: "Notional bn oz gold (log)", color: tickColor },
+          title: { display: true, text: "Notional $tn (log)", color: tickColor },
           ticks: { color: tickColor },
           grid: { drawOnChartArea: false },
         },

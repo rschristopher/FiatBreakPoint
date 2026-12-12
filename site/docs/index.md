@@ -29,14 +29,12 @@ historical episodes.*
 <canvas id="fb-clip-chart" data-json="assets/data/clip_series.json" height="320"></canvas>
 <script type="module" src="assets/fb-clip-chart.mjs"></script>
 
-*Priced in fine ounces of gold, 1959-present. The real economy (GDP, gold
-color, bottom layer) with the paper economy stacked on top in a muted
-family: M2 money (slate), federal debt (amber), household equity and fund
-claims (rose). The purple dashed line is global OTC derivatives notional on
-the right axis (log scale) -- orders of magnitude above everything else.
-The paper stack grows faster than output with every round of rate suppression;
-the gold window closes in 1971. [Full article: the real economy vs. the paper
-economy](pillars/real-vs-paper.md).*
+*Nominal trillions, 1959-present. The real economy (GDP, bottom layer) shown
+in two zones: gold-backed dollar before 1971 (gold color), fiat after (green).
+The paper economy stacked on top in a white/grey family: M2 money, federal
+debt, household equity and fund claims -- one burden pressing down. Grey
+dashed line, right axis (log scale): global OTC derivatives notional. [Full
+article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
 
 ## How to read this
 
