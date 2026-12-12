@@ -69,10 +69,10 @@ intervene. Not a forecast. A measurement.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs"></script>
 
-*Three vectors of forced-intervention risk, 2007-present (weekly). Stacked
-areas are the vectors ranked by risk at each date; the black line is the
-composite. Dashed vertical lines mark historical episodes; the red dashed
-line is the breakpoint-conditions threshold (75).*
+*Three vectors of forced-intervention risk, 2007-present (weekly). Each line
+is one vector on its own 0-100 scale; the dashed line is the composite.
+Dashed vertical lines mark historical episodes; the red dashed line is the
+breakpoint-conditions threshold (75).*
 
 ## How to read this
 
