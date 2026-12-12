@@ -4,5 +4,5 @@ __pycache__/
 data/fdic_raw/
 *.part
 skip.log
-site/site/
+site/public/
 thoughts/

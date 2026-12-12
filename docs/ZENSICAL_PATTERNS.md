@@ -74,7 +74,7 @@ hand-rolled config:
 
 Layout follows the lingua/ora convention: the Zensical project lives in a
 subdirectory (`site/`), content in `site/docs/`, built output in
-`site/site/` (gitignored). The repo root keeps the data pipeline.
+`site/public/` (gitignored). The repo root keeps the data pipeline.
 
 ```
 FiatBreakPoint/
