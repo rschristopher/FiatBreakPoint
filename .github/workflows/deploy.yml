@@ -28,7 +28,7 @@ jobs:
         run: cd site && zensical build --clean
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/site
+          path: site/public
 
   deploy:
     needs: build
