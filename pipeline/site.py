@@ -77,6 +77,18 @@ the Fed's own judgment decides the exact response (in the end, some form of
 money printing is really all they can do). Dashed vertical lines mark
 historical episodes.*
 
+## Two economies
+
+<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json" height="320"></canvas>
+<script type="module" src="assets/fb-clip-chart.mjs"></script>
+
+*The real economy (nominal GDP, green) against the paper economy: household
+corporate-equity and mutual-fund claims (red) and global OTC derivatives
+notional (purple, right axis, log scale). For every dollar of annual output,
+multiple dollars of claims are stacked on top -- and the gap widens with every
+round of rate suppression. [Full article: the real economy vs. the paper
+economy](pillars/real-vs-paper.md).*
+
 ## How to read this
 
 Each measure maps public data to a 0-100 risk score. The composite is a

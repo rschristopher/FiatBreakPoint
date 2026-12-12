@@ -47,6 +47,12 @@ def main() -> int:
     rc = run("chart.py")
     if rc != 0:
         return 2
+    rc = run("clip.py")  # two-economies chart data (GDP vs claims vs notional)
+    if rc != 0:
+        return 2
+    rc = run("chartdata.py")  # weekly score points for the site chart
+    if rc != 0:
+        return 2
     rc = run("site.py")  # static site generation (published by publish.py)
     if rc != 0:
         return 2
