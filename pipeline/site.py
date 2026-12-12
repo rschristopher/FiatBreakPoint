@@ -37,8 +37,9 @@ def main() -> None:
     DATA_JSON.mkdir(parents=True, exist_ok=True)
     (DOCS / "data").mkdir(parents=True, exist_ok=True)
 
-    # --- chart asset ---
-    shutil.copy(ROOT / "output" / "fiat_breakpoint_stacked.png", CHARTS / "stacked.png")
+    # --- chart data for the interactive client-side chart ---
+    # (matplotlib PNG removed as the website charting path; Chart.js renders
+    #  from chart_data.json -- see pipeline/chartdata.py)
 
     # --- JSON for tooling modules ---
     (DATA_JSON / "scores_history.json").write_text(
@@ -64,7 +65,14 @@ intervene. Not a forecast. A measurement.
 | Banking / CRE wall | {latest['v1_banking']} |
 | Employment trap door | {latest['v3_employment']} |
 
-![Three-vector risk history](assets/charts/stacked.png)
+<canvas id="fb-chart" data-json="assets/data/chart_data.json" height="320"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script type="module" src="assets/fb-chart.mjs"></script>
+
+*Three vectors of forced-intervention risk, 2007-present (weekly). Stacked
+areas are the vectors ranked by risk at each date; the black line is the
+composite. Dashed vertical lines mark historical episodes; the red dashed
+line is the breakpoint-conditions threshold (75).*
 
 ## How to read this
 
@@ -126,7 +134,6 @@ understate individual-bank stress. See [limitations](../index.md#limitations).
 
     print(f"wrote {DOCS / 'index.md'}")
     print(f"wrote {DOCS / 'data' / 'index.md'}")
-    print(f"wrote {CHARTS / 'stacked.png'}")
     print(f"wrote {DATA_JSON}/scores_history.json, fdic_quarterly.json, latest.json")
 
 
