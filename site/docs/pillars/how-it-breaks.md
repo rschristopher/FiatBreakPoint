@@ -5,12 +5,28 @@ A breakpoint is not a crash. A crash is a price event. A breakpoint is a
 one direction only, and never change back. The market moves on; the
 rules do not.
 
+The mechanism is a **ratchet**. Each time the system hit a wall, the
+authorities did not let bad claims clear; they permanently altered the
+monetary architecture -- loosening the rules of money -- and wealth
+became progressively more synthetic. Every break produced a "new normal"
+with more leverage, a weaker link to physical reality, and a larger paper
+claim structure stacked on the real economy. Each fix borrowed stability
+from the future by adding another layer of claims on top.
+
 This page isolates five breakpoints -- 1971, 2000, 2008, 2019, 2020 --
 and for each: what broke, the data, why recovery was never possible, and
 what became the new normal. The thread running through all of them is the
 same: **the paper claim structure expands to absorb each break, and the
 real economy is left carrying a heavier and heavier layer of claims on
 itself.**
+
+| Break | What broke | The fix applied | The permanent new normal |
+|---|---|---|---|
+| 1971 | Gold convertibility ran out against foreign dollar claims | Fiat float; physical reserve constraint removed | Chronic inflation; money growth decoupled from output forever |
+| 2000 | Tech credit bubble; equity claims written to zero | Aggressive rate cuts (the "Greenspan Put") redirecting credit into housing | Asset bubbles become the primary engine of growth |
+| 2008 | Bank solvency; repo and derivative chains | Quantitative easing; zero rates for a decade | Central bank balance sheets permanently larger; paper wealth concentrates |
+| 2019 | Overnight repo funding locked up | Bill purchases (QE by another name); QT abandoned | The Fed always backstops repo |
+| 2020 | Sovereign bond liquidity; the fiscal-monetary firewall | Unlimited QE; direct fiscal-monetary merger | Structural deficits; sticky inflation; fiscal dominance |
 
 ## 1971: the dollar stops being money
 
@@ -54,6 +70,11 @@ structure -- evaporated.
 
 **The data:**
 
+- The precedent: after the **Oct 1987 crash**, the Fed cut rates and
+  issued a statement (Oct 20, 1987 -- Greenspan's first days as chair)
+  committing to support the liquidity and credit systems. Markets rebounded
+  within months. The unwritten rule was set: when asset markets drop
+  sharply, the Fed cuts. The "Fed Put."
 - Nasdaq Composite: **5,049 (Mar 2000) -> 1,114 (Oct 2002)**. Trillions
   in paper claims on future tech profits, written to zero.
 - The Fed cut rates from **6.5% to 1.75%** in 12 months.
@@ -162,7 +183,11 @@ and the Fed's balance sheet went from **$4.2tn to $7.1tn**.
   69% growth in 9 months.
 - M2 money supply: **$15.4tn (Jan 2020) -> $18.8tn (Oct 2020)** -- the
   fastest M2 growth since WWII, and the first time money printing showed
-  up in consumer price indices (2021-2022 inflation: 9.1%).
+  up in consumer price indices (CPI inflation peaked at **9.0% y/y,
+  June 2022**; cumulative CPI since Jan 2020: **+30%**).
+- Federal debt: **$39.5tn (Apr 2026)** -- up from $23.2tn at the
+  pre-pandemic print; interest service now competes with discretionary
+  spending in the federal budget (fiscal dominance).
 - OTC derivatives notional: **$607tn (2020-S1) -> $845tn (2025-S1)** --
   the claim structure grew 39% in five years, absorbing every shock.
 
@@ -193,6 +218,22 @@ Five breakpoints, fifty years. Each one:
 4. **The constraint is never restored** (no gold convertibility, no rate
    hikes that break the bubble, no balance sheet shrinkage that sticks,
    no repo reform that reduces the need for backstops).
+
+And the intervals between breaks compress as the claim structure
+densifies -- though not monotonically:
+
+| Interval | Length |
+|---|---|
+| 1971 -> 2000 | 29 years |
+| 2000 -> 2008 | 8 years |
+| 2008 -> 2020 | 12 years |
+| 2020 -> next strain | 6 years and counting |
+
+The compression is not mechanical -- 2008 to 2020 was longer than 2000 to
+2008 -- but the direction is consistent: each fix consumes the room for
+the next one. Zero-percent rates and small balance sheets were spent in
+2008 and 2020. What remains of the toolbox shrinks with each use, because
+each use is itself another layer of claims stacked on the real economy.
 
 The mathematical endpoint is visible in the [two-economies chart](../index.md#two-economies):
 the paper stack now exceeds **3.8x annual output**, and the derivative
