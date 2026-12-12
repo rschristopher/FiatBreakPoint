@@ -51,11 +51,7 @@ def main() -> None:
 
     # --- landing page ---
     band = latest["band"]
-    index_md = f"""{GEN_HEADER}---
-icon: lucide/activity
----
-
-# Fiat Breakpoint Index
+    index_md = f"""{GEN_HEADER}# Fiat Breakpoint
 
 **{latest['composite']} / 100 — {band}** (as of {latest['as_of']})
 

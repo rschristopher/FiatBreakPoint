@@ -1,4 +1,4 @@
-# CONFIDENCE-IN-FIAT
+# Confidence in fiat
 
 *This pillar is being drafted. See the [project plan](https://github.com/rschristopher/FiatBreakPoint) for the content outline.*
 

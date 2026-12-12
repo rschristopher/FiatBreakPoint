@@ -6,7 +6,7 @@ site_author = "R. St. Christopher"
 site_url = "https://fiatbreakpoint.com/"
 
 nav = [
-  { "Index" = "index.md" },
+  { "Fiat Breakpoint" = "index.md" },
   { "Pillars" = [
       "pillars/index.md",
       "pillars/how-fiat-works.md",

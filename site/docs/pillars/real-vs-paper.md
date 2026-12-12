@@ -1,4 +1,4 @@
-# REAL-VS-PAPER
+# The real economy vs. the paper economy
 
 *This pillar is being drafted. See the [project plan](https://github.com/rschristopher/FiatBreakPoint) for the content outline.*
 
