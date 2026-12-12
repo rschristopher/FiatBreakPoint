@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-12-11",
+  "composite": 6.2,
+  "band": "BENIGN",
+  "top_vector": "repo",
+  "v1_banking": 6.2,
+  "v2_repo": 8.2,
+  "v3_employment": 3.5
+}

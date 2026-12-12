@@ -1,0 +1,67 @@
+[project]
+site_name = "Fiat Breakpoint"
+site_description = "Measured conditions under which the Federal Reserve has been forced to intervene. Data-driven analysis of fiat: how it works, how it breaks."
+site_author = "R. St. Christopher"
+# site_url set when domain is registered (fiatbreakpoint.com)
+# site_url = "https://fiatbreakpoint.com/"
+
+nav = [
+  { "Index" = "index.md" },
+  { "Pillars" = [
+      "pillars/index.md",
+      "pillars/how-fiat-works.md",
+      "pillars/how-it-breaks.md",
+      "pillars/real-vs-paper.md",
+      "pillars/structural-instability.md",
+      "pillars/confidence-in-fiat.md",
+    ] },
+  { "Data" = [
+      "data/index.md",
+      "data/methodology.md",
+    ] },
+  { "Tooling" = "tooling/index.md" },
+]
+
+[project.theme]
+variant = "classic"
+language = "en"
+features = [
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "content.code.copy",
+  "content.tooltips",
+  "search.highlight",
+  "search.suggest",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+md_in_html = {}
+pymdownx.betterem = {}
+pymdownx.tilde = {}
+tables = {}
+toc = { permalink = true }
