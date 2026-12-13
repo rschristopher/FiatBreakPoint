@@ -246,7 +246,7 @@ metal stop. The figures are on the [breaks page](pillars/how-it-breaks.md).
 
 ## Plot of dirt
 
-The charts above count this for the whole country. This is one parcel, so the pile has a shape, and a cup of coffee.
+The score chart is when this stack freezes and the Federal Reserve is forced to print. The two-economies chart is this stack, counted for the whole country. This is one parcel and one cup, so you can see the mechanism.
 
 <div id="fb-dirt"></div>
 <script type="module" src="assets/fb-dirt.mjs"></script>

@@ -1,42 +1,9 @@
-/* One parcel. Each year has its own scale, so the layers of the stack
- * can be seen. The country charts are the same pile, measured for everyone.
+/* One parcel and one cup. The numbers are the example: claims on the
+ * parcel, and the price of the same coffee, from 1971 to 2026.
  */
 (async function () {
   const root = document.getElementById("fb-dirt");
   if (!root || typeof Chart === "undefined") return;
-
-  const layers = [
-    { key: "loan", label: "Loan", color: "#78716c" },
-    { key: "bond", label: "Mortgage bond", color: "#57534e" },
-    { key: "pledge", label: "Pledged again", color: "#44403c" },
-    { key: "shares", label: "Company shares", color: "#1d4ed8" },
-    { key: "pension", label: "Pension and stock loans", color: "#7c3aed" },
-    { key: "contracts", label: "Contracts on the payments", color: "#b45309" },
-  ];
-
-  const years = [
-    {
-      title: "1971",
-      land: 10000,
-      coffee: "$0.15",
-      claims: { loan: 25172 },
-      note: "One local loan. Paid back over 30 years. No bundle. No pledge chain.",
-    },
-    {
-      title: "2005",
-      land: 100000,
-      coffee: "$1.85",
-      claims: { bond: 100000, pledge: 271000, shares: 1500000, pension: 2250000, contracts: 1000000 },
-      note: "The same parcel, repriced. The stack is 51 times this land.",
-    },
-    {
-      title: "2026",
-      land: 500000,
-      coffee: "$6.50 to $10",
-      claims: { loan: 1140000, bond: 500000, pledge: 1350000, shares: 9000000, pension: 13500000, contracts: 5000000 },
-      note: "The same parcel, in cheaper dollars. 3,049 times the 1971 land.",
-    },
-  ];
 
   function isDark() {
     const scheme = document.body.getAttribute("data-md-color-scheme");
@@ -46,105 +13,88 @@
   }
   const tick = () => (isDark() ? "#aaa" : "#333");
   const grid = () => (isDark() ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.08)");
-  const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
-  const legend = document.createElement("p");
-  legend.style.cssText = "font-size:13px;margin:8px 0";
-  legend.innerHTML =
-    '<span style="color:#16a34a">■</span> The land ' +
-    layers.map((layer) => '<span style="color:' + layer.color + '">■</span> ' + layer.label).join(" ");
-  root.appendChild(legend);
+  function money(n) {
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + " million";
+    if (n >= 1000) return "$" + Math.round(n).toLocaleString("en-US");
+    return "$" + n.toFixed(2);
+  }
 
-  const charts = [];
-
-  function panel(year) {
-    const stack = layers.reduce((sum, layer) => sum + (year.claims[layer.key] || 0), 0);
+  function labeledBars(title, labels, values, color, format) {
     const h = document.createElement("p");
-    h.style.cssText = "font-weight:600;margin:14px 0 2px";
-    h.textContent = year.title + ". Land " + money.format(year.land) + ". Claims " + money.format(stack) + ". Coffee " + year.coffee + ".";
+    h.style.cssText = "font-weight:600;margin:16px 0 4px";
+    h.textContent = title;
     root.appendChild(h);
-
     const wrap = document.createElement("div");
-    wrap.style.cssText = "position:relative;height:220px";
+    wrap.style.cssText = "position:relative;height:240px";
     const canvas = document.createElement("canvas");
     wrap.appendChild(canvas);
     root.appendChild(wrap);
-
-    const cap = document.createElement("p");
-    cap.style.cssText = "font-size:13px;margin:2px 0 0";
-    cap.textContent = year.note;
-    root.appendChild(cap);
-
-    const datasets = [
-      {
-        label: "The land",
-        data: [year.land, 0],
-        backgroundColor: "#16a34a",
-        stack: "land",
+    return new Chart(canvas, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{ data: values, backgroundColor: color, borderWidth: 0 }],
       },
-      ...layers.map((layer) => ({
-        label: layer.label,
-        data: [0, year.claims[layer.key] || 0],
-        backgroundColor: layer.color,
-        stack: "claims",
-      })),
-    ];
-
-    charts.push(
-      new Chart(canvas, {
-        type: "bar",
-        data: { labels: ["The land", "Claims on it"], datasets },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          animation: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { stacked: true, ticks: { color: tick }, grid: { display: false } },
-            y: {
-              stacked: true,
-              min: 0,
-              ticks: {
-                color: tick,
-                font: { size: 10 },
-                callback(v) {
-                  if (v >= 1e6) return "$" + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + "M";
-                  if (v >= 1e3) return "$" + Math.round(v / 1e3) + "k";
-                  return "$" + v;
-                },
-              },
-              grid: { color: grid },
-            },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        layout: { padding: { top: 28 } },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: tick }, grid: { display: false } },
+          y: { display: false, min: 0, grace: "15%" },
+        },
+      },
+      plugins: [
+        {
+          id: "barLabels",
+          afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            ctx.save();
+            ctx.fillStyle = isDark() ? "#eee" : "#111";
+            ctx.font = "12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "bottom";
+            meta.data.forEach((bar, i) => {
+              ctx.fillText(format(values[i]), bar.x, bar.y - 4);
+            });
+            ctx.restore();
           },
         },
-      })
-    );
+      ],
+    });
   }
 
-  panel(years[0]);
-  panel(years[1]);
+  const claimsChart = labeledBars(
+    "Claims on the same parcel",
+    ["1971", "2005", "2026"],
+    [25172, 5340000, 30490000],
+    "#334155",
+    money
+  );
+  const coffeeChart = labeledBars(
+    "The same cup of coffee",
+    ["1971", "2005", "2020", "2026"],
+    [0.15, 1.85, 4.5, 8],
+    "#b45309",
+    (n) => (n === 8 ? "$6.50–$10" : "$" + n.toFixed(2))
+  );
 
-  const rescue = document.createElement("p");
-  rescue.style.cssText = "margin:14px 0 0";
-  rescue.textContent =
-    "2008 and 2020. That stack froze. The Federal Reserve printed, bought the bonds, and saved the pledge market at full price, rather than let the claims burn. The same cup of coffee: $4.50.";
-  root.appendChild(rescue);
-
-  panel(years[2]);
-
-  const close = document.createElement("p");
-  close.style.cssText = "margin:12px 0 0";
-  close.textContent =
-    "The parcel did not become more land. The coffee did not become more coffee. The claims did. The country charts above are this pile, counted for everyone. The coffee is where the new dollars went.";
-  root.appendChild(close);
+  const stack = document.createElement("div");
+  stack.style.cssText = "font-size:14px;margin-top:12px";
+  stack.innerHTML = [
+    "<p style=\"margin:8px 0\"><strong>1971.</strong> $10,000 parcel. One local mortgage, $25,172 paid back over 30 years. No bundle. No pledge chain. Coffee $0.15.</p>",
+    "<p style=\"margin:8px 0\"><strong>2005.</strong> Same parcel, $100,000. Mortgage bond $100,000. Pledged three times, $271,000. Company shares $1.5 million. Pension and stock loans $2.25 million. Contracts on the payments $1 million. Stack $5.34 million, 53 times the land. Coffee $1.85.</p>",
+    "<p style=\"margin:8px 0\"><strong>2008 and 2020.</strong> The stack freezes. The Federal Reserve prints, buys the bonds, and saves the pledge market at full price. The claims do not burn. Coffee $4.50.</p>",
+    "<p style=\"margin:8px 0\"><strong>2026.</strong> Same parcel, $500,000 in cheaper dollars. Loans $1.14 million. Mortgage bond $500,000. Pledge chain $1.35 million. Company shares $9 million. Pension and stock loans $13.5 million. Contracts $5 million. Stack $30.49 million, 3,049 times the 1971 land. Coffee $6.50 to $10.</p>",
+  ].join("");
+  root.appendChild(stack);
 
   function applyTheme() {
-    for (const chart of charts) {
-      chart.options.scales.x.ticks.color = tick();
-      chart.options.scales.y.ticks.color = tick();
-      chart.options.scales.y.grid.color = grid();
-      chart.update("none");
-    }
+    for (const chart of [claimsChart, coffeeChart]) chart.update("none");
   }
   new MutationObserver(applyTheme).observe(document.body, {
     attributes: true,
