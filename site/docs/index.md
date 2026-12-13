@@ -65,10 +65,10 @@ series. It only puts the first breakpoint on the front page.
 <p style="margin:0">Convertibility was suspended. It was not restored. The price floated: $190 in 1974, $850 in 1980, $2,400 and above in 2025. M2 grew about 10.5% a year from 1972 to 1980. Every dollar since is a claim that cannot be redeemed for metal.</p>
 </div>
 
-## Option D. One house
+## Option D. One dollar of the 29×
 
-<div id="fb-house"></div>
-<script type="module" src="assets/fb-house.mjs"></script>
+<div id="fb-one-dollar" data-json="/assets/data/clip_series.json"></div>
+<script type="module" src="assets/fb-one-dollar.mjs"></script>
 
 ## Option E. Two economies
 
@@ -114,9 +114,6 @@ conditions resembling those that forced intervention in the past are present
       single-measure breakpoint, and the composite does catch it.
     - **The gold panel is not a new series.** Those figures are the ones
       already stated on the breaks page.
-    - **The house chart is an illustration.** One $100,000 house, with the
-      loan, haircut, reuse count, and reference count stated under the
-      chart. It is not a measured house, and it is not the $69tn market.
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 
