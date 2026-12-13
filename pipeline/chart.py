@@ -31,6 +31,9 @@ LABELS = {"v2_repo": "Repo/liquidity lockup", "v1_banking": "Banking/CRE wall", 
 def main() -> None:
     df = pd.read_csv(ROOT / "data" / "processed" / "scores_history.csv", parse_dates=["as_of"])
     df = df.set_index("as_of").sort_index()
+    # Repo is blank before reserve balances exist. A stack has no "missing"
+    # band; zero here means no band, not a reading of calm conditions.
+    df["v2_repo"] = df["v2_repo"].fillna(0)
 
     fig, (ax, ax2) = plt.subplots(
         2,

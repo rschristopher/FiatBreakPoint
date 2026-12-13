@@ -19,20 +19,35 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
     hist = pd.read_csv(ROOT / "data" / "processed" / "scores_history.csv", parse_dates=["as_of"])
-    # thin to weekly (Mondays) for a lighter client-side chart
-    hist = hist.set_index("as_of").resample("W-MON").last().dropna().reset_index()
+    # thin to weekly (Mondays) for a lighter client-side chart.
+    # Do not drop rows where repo is blank: that series starts in Dec 2002.
+    hist = hist.set_index("as_of").resample("W-MON").last()
+    hist = hist.dropna(subset=["v1_banking", "v3_employment", "composite"]).reset_index()
+
+    def num(x):
+        if pd.isna(x):
+            return None
+        return round(float(x), 1)
+
+    dates = [d.strftime("%Y-%m-%d") for d in hist["as_of"]]
+    # Markers must land on a weekly point or the chart skips them.
+    def snap(iso: str) -> str:
+        target = pd.Timestamp(iso)
+        idx = (hist["as_of"] - target).abs().idxmin()
+        return hist.loc[idx, "as_of"].strftime("%Y-%m-%d")
 
     payload = {
-        "dates": [d.strftime("%Y-%m-%d") for d in hist["as_of"]],
-        "repo": [round(float(x), 1) for x in hist["v2_repo"]],
-        "banking": [round(float(x), 1) for x in hist["v1_banking"]],
-        "employment": [round(float(x), 1) for x in hist["v3_employment"]],
-        "composite": [round(float(x), 1) for x in hist["composite"]],
+        "dates": dates,
+        "repo": [num(x) for x in hist["v2_repo"]],
+        "banking": [num(x) for x in hist["v1_banking"]],
+        "employment": [num(x) for x in hist["v3_employment"]],
+        "composite": [num(x) for x in hist["composite"]],
         "events": [
-            {"date": "2008-09-15", "label": "Lehman"},
-            {"date": "2019-09-17", "label": "Repo crisis"},
-            {"date": "2020-03-16", "label": "Emergency cut"},
-            {"date": "2023-03-10", "label": "SVB"},
+            {"date": snap("2001-03-01"), "label": "2001 recession"},
+            {"date": snap("2008-09-15"), "label": "Lehman"},
+            {"date": snap("2019-09-17"), "label": "Repo crisis"},
+            {"date": snap("2020-03-16"), "label": "Emergency cut"},
+            {"date": snap("2023-03-10"), "label": "SVB"},
         ],
     }
     (OUT / "chart_data.json").write_text(json.dumps(payload))

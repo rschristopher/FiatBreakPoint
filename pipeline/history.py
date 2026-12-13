@@ -17,9 +17,10 @@ from pipeline.score import band, compute_index
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data" / "processed"
 
-# Compute daily from 2007-01-01 (covers GFC onward). Weekly steps between data
-# updates are cheap: ~7300 daily evaluations.
-START = pd.Timestamp("2007-01-01")
+# Banking (CRE concentration) and employment both exist from 1991. Repo does
+# not: reserve balances begin 2002-12-18, and that measure is left blank
+# until then rather than scored as zero.
+START = pd.Timestamp("1991-01-01")
 
 
 def build_history() -> pd.DataFrame:

@@ -23,14 +23,21 @@ from __future__ import annotations
 import pandas as pd
 
 
+_SERIES_CACHE: dict[str, pd.Series] = {}
+
+
 def _load(series_id: str) -> pd.Series:
     import pathlib
 
+    cached = _SERIES_CACHE.get(series_id)
+    if cached is not None:
+        return cached
     raw = pathlib.Path(__file__).resolve().parent.parent / "data" / "raw"
     df = pd.read_csv(raw / f"{series_id}.csv", parse_dates=["observation_date"])
     df = df.set_index("observation_date")
     # FRED marks missing values with '.'
     s = df.iloc[:, 0].replace({".": None}).astype(float)
+    _SERIES_CACHE[series_id] = s
     return s
 
 
@@ -90,8 +97,22 @@ def measure2_repo(as_of: pd.Timestamp | None = None) -> dict:
         cur = float("nan")
         spread_score = None
 
-    # reserve drain: current reserves vs trailing 3-year high
+    # reserve drain: current reserves vs trailing 3-year high.
+    # WRESBAL begins 2002-12-18. Before that this measure does not exist;
+    # return no score rather than a zero, so the chart omits the line and
+    # the composite does not treat a missing series as benign.
     r_cut = reserves[reserves.index <= as_of].dropna()
+    if r_cut.empty:
+        return {
+            "as_of": str(pd.Timestamp(as_of).date()),
+            "spread_bps_max_5d": None,
+            "spread_score": None,
+            "reserves_bn": None,
+            "reserves_3y_high_bn": None,
+            "reserve_drain_frac": None,
+            "drain_score": None,
+            "score": None,
+        }
     r_cur = float(r_cut.iloc[-1])
     r_high = float(r_cut.tail(156).max())
     drain_frac = (r_high - r_cur) / r_high if r_high > 0 else 0.0
@@ -167,6 +188,9 @@ def measure3_employment(as_of: pd.Timestamp | None = None) -> dict:
 # ---------------------------------------------------------------------------
 
 
+_FDIC_AOCI_CACHE: pd.Series | None = None
+
+
 def _load_fdic_aoci() -> pd.Series:
     """System unrealized losses (AFS AOCI + HTM surplus/deficit) as % of equity,
     quarterly (FDIC RIS call reports). Indexed by quarter-END date (e.g.
@@ -174,6 +198,9 @@ def _load_fdic_aoci() -> pd.Series:
     SVB's actual hole was HTM+AFS combined, invisible to AOCI alone."""
     import pathlib
 
+    global _FDIC_AOCI_CACHE
+    if _FDIC_AOCI_CACHE is not None:
+        return _FDIC_AOCI_CACHE
     p = pathlib.Path(__file__).resolve().parent.parent / "data" / "processed" / "fdic_aoci_quarterly.csv"
     df = pd.read_csv(p)
     # 'quarter' like '2022Q4' -> quarter-end date
@@ -182,7 +209,8 @@ def _load_fdic_aoci() -> pd.Series:
         return pd.Timestamp(year=int(year), month=3 * int(qq), day=1) + pd.offsets.QuarterEnd(0)
 
     df["quarter_end"] = df["quarter"].map(qend)
-    return df.set_index("quarter_end")["unrealized_pct_eq"].sort_index()
+    _FDIC_AOCI_CACHE = df.set_index("quarter_end")["unrealized_pct_eq"].sort_index()
+    return _FDIC_AOCI_CACHE
 
 
 def measure1_banking(as_of: pd.Timestamp | None = None) -> dict:
@@ -297,7 +325,10 @@ def composite_score(measures: dict) -> float:
     """
     prob_not = 1.0
     for k, w in TRIGGER_P.items():
-        s = measures[k]["score"] / 100.0
+        raw = measures[k]["score"]
+        if raw is None:
+            continue  # series not yet published; do not treat the gap as a zero
+        s = raw / 100.0
         prob_not *= 1.0 - w * s
     return round((1.0 - prob_not) * 100, 1)
 
@@ -308,7 +339,11 @@ def compute_index(as_of: pd.Timestamp | None = None) -> dict:
     v3 = measure3_employment(as_of)
     measures = {"repo": v2, "banking": v1, "employment": v3}
     composite = composite_score(measures)
-    ranked = sorted(measures.items(), key=lambda kv: kv[1]["score"], reverse=True)
+    ranked = sorted(
+        ((k, v) for k, v in measures.items() if v["score"] is not None),
+        key=lambda kv: kv[1]["score"],
+        reverse=True,
+    )
     return {
         "as_of": str(pd.Timestamp(as_of).date()) if as_of else "latest",
         "composite": composite,

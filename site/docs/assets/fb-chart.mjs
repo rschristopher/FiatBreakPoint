@@ -93,6 +93,7 @@
           borderColor: "#3b82c4",
           backgroundColor: "rgba(59,130,196,0.25)",
           fill: true,
+          spanGaps: false,
           pointRadius: 0,
           borderWidth: 1.5,
         },

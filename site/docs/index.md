@@ -16,13 +16,14 @@ intervene. Not a forecast. A measurement.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs"></script>
 
-*Three measures of forced-intervention risk, 2007-present (weekly). Each line
-is one measure on its own 0-100 scale, filled to the axis; the dashed line is
-the composite. The yellow line at 75 marks the zone where the Fed has been
-forced to respond in past episodes -- above it, intervention is likely, though
-the Fed's own judgment decides the exact response (in the end, some form of
-money printing is really all they can do). Dashed vertical lines mark
-historical episodes.*
+*Weekly, from 1991. Banking and employment run the full span. The repo line
+starts in December 2002, when reserve balances begin; before that it is left
+off, not drawn as zero, and the dashed composite uses only the measures that
+exist. Each line is one measure on its own 0-100 scale. The yellow line at 75
+marks the zone where the Fed has been forced to respond in past episodes --
+above it, intervention is likely, though the Fed's own judgment decides the
+exact response (in the end, some form of money printing is really all they can
+do). Dashed vertical lines mark historical episodes.*
 
 ## Two economies
 
@@ -39,7 +40,7 @@ reads high when ANY measure is in trigger territory, because the Fed has
 been forced to act on single-measure crises (Sept 2019 repo, Mar 2023 SVB).
 Bands: &lt;25 benign, 25-50 watch, 50-75 elevated, >=75 breakpoint conditions.
 
-The chart stacks the three measures ranked by risk at each date; event markers
+The chart draws each measure on the same 0-100 scale; event markers
 show historical episodes and the Fed's actual response. A high score means
 conditions resembling those that forced intervention in the past are present
 -- nothing more, and nothing less.
@@ -47,9 +48,10 @@ conditions resembling those that forced intervention in the past are present
 ## Limitations
 
 !!! warning "Read before drawing conclusions"
-    - **Repo history is short.** SOFR data begins April 2018; the
-      SOFR-IORB spread begins July 2021. The September 2019 repo crisis is
-      scored via a reserve-drain proxy.
+    - **Repo history starts December 2002.** That is the first reserve-balance
+      print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
+      The September 2019 repo crisis is scored via a reserve-drain proxy.
+      Before December 2002 the repo line is omitted, not scored as zero.
     - **Banking scores are conservative.** System aggregates from FDIC call
       reports understate individual-bank stress; idiosyncratic failures can
       precede system-level deterioration.
