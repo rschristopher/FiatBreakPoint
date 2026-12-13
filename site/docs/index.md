@@ -14,16 +14,14 @@ intervene. Not a forecast. A measurement.
 
 ## Forced Interventions
 
-The score above is one number, but it is built from three. Each of the
-three measures tracks a place where the claims of the fiat economy meet
-reality, and each has, at some point, pushed the Federal Reserve into an
-intervention it did not want and could not avoid. The repo measure watches
-the overnight funding market -- the plumbing that keeps the claim structure
-liquid. The banking measure watches the balance sheets holding the
-collateral. The employment measure watches the wages that pay for it all.
-When any one of them enters trigger territory, the Fed has historically
-stepped in, because the alternative -- letting the claims clear -- has never
-been allowed.
+The Federal Reserve has been forced to intervene four times in thirty-five
+years, and every intervention traces back to one of three places: the
+overnight funding market that keeps the claim structure liquid, the bank
+balance sheets holding the collateral, or the employment that pays for it
+all. These three measures track those places. Each maps public data to a
+0-100 risk score. When any one of them enters trigger territory, the Fed has
+historically stepped in, because letting the claims clear has never been
+allowed.
 
 The current reading, as of 2026-12-11:
 
