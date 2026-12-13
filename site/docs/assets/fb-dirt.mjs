@@ -1,7 +1,4 @@
-/* Picture, not a measurement. One parcel, the claims stacked on it, and
- * the price of the same cup of coffee. Numbers are the illustration
- * specified for this section, not a series from the charts above.
- */
+/* One parcel, the claims stacked on it, and the price of the same cup of coffee. */
 (async function () {
   const root = document.getElementById("fb-dirt");
   if (!root || typeof Chart === "undefined") return;

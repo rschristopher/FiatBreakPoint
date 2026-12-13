@@ -16,14 +16,10 @@ intervene. Not a forecast. A measurement.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs"></script>
 
-*Weekly, from 1991. Banking and employment run the full span. The repo line
-starts in December 2002, when reserve balances begin; before that it is left
-off, not drawn as zero, and the dashed composite uses only the measures that
-exist. Each line is one measure on its own 0-100 scale. The yellow line at 75
-marks the zone where the Fed has been forced to respond in past episodes --
-above it, intervention is likely, though the Fed's own judgment decides the
-exact response (in the end, some form of money printing is really all they can
-do). Dashed vertical lines mark historical episodes.*
+*Weekly, from 1991. Each line is one measure on its own 0-100 scale. The
+yellow line at 75 marks where the Fed has been forced to respond. Above it,
+intervention is likely. In the end, printing is what they can do. Dashed
+lines mark those episodes. The funding line starts in December 2002.*
 
 ## Two economies
 
@@ -71,31 +67,29 @@ ideology.
 
 ## Brainstorming
 
-Pictures that try to make the point of this page easier to see. They are
-not the measured charts above. Removing one does not change the others.
-
 ## Each crisis alone
 
-The long chart squeezes every crisis into one line. Here each crisis is
-drawn by itself, on the same scale, so you can see its shape.
+Each time the claims broke, the Federal Reserve was forced to act. The
+paper was not allowed to clear.
 
 <div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
 <script type="module" src="assets/fb-episodes.mjs"></script>
 
 ## Paper against a year of making things
 
-The scores fall back after a crisis. These pictures ask whether the claims
-do. Two pictures, because one scale would hide the loans.
+The scores fall back after a crisis. A year of making things does not get
+its old, lighter burden back.
 
 <div id="fb-ratchet" data-json="/assets/data/clip_series.json"></div>
 <script type="module" src="assets/fb-ratchet.mjs"></script>
 
-*Loans and bonds owed, per dollar of a year of making things, were **$1.5** in 1971-07, the quarter before the dollar left gold. The high was **$4.2** in 2020-04. Latest is **$3.6**. The 1971 level has not come back. The high was partly given back. Betting contracts start at **$8** per dollar in 1998 and peaked near **$46** in 2011-01. Latest is **$29**. Some were closed. This is not a one-way climb. Company shares are not drawn. They are a price, not a pile of loans. They were **$1.0** in 2009-01 and **$3.8** at the latest print.*
+*Loans and bonds owed, per dollar of a year of making things, were **$1.5** in 1971-07, just before the dollar left gold. The high was **$4.2** in 2020-04. Latest is **$3.6**. A year of making things still carries more debt than it did in 1971. Betting contracts were **$8** per dollar in 1998, near **$46** in 2011-01, and **$29** at the latest print. Company shares were **$1.0** per dollar in 2009-01 and **$3.8** at the latest print.*
 
 ## Leaving gold
 
-One break. Before, and after. Not a price chart. The figures are already
-on the [breaks page](pillars/how-it-breaks.md).
+On 15 August 1971 the dollar could no longer be turned in for gold. That
+limit was never put back. After this, printing to save the paper had no
+metal stop. The figures are on the [breaks page](pillars/how-it-breaks.md).
 
 <div style="border-left:4px solid #b8860b;padding:8px 12px;margin:8px 0">
 <p style="margin:0 0 4px;font-weight:600">Before 15 August 1971</p>
@@ -109,7 +103,7 @@ on the [breaks page](pillars/how-it-breaks.md).
 
 ## Plot of dirt
 
-A picture, not a measurement. One parcel. One cup of coffee.
+One parcel. One cup of coffee. Neither became more of itself.
 
 <div id="fb-dirt"></div>
 <script type="module" src="assets/fb-dirt.mjs"></script>

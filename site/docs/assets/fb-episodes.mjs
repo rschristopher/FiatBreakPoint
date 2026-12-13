@@ -1,8 +1,4 @@
-/* Episode strips for the three measures. Same 0-100 scale, separate windows,
- * so a breakpoint is a shape instead of a spike on a 35-year axis.
- * Reads the same chart_data.json as the long chart. Repo stays blank where
- * the series does not exist; it is not drawn as zero.
- */
+/* Each crisis on its own, same 0-100 scale. */
 (async function () {
   const root = document.getElementById("fb-episodes");
   if (!root || typeof Chart === "undefined") return;
@@ -12,37 +8,37 @@
       title: "1991 recession",
       from: "1991-01-01",
       to: "1992-12-31",
-      note: "Jobs were bad. The blue line does not exist yet.",
+      note: "Jobs broke. The Fed cut rates to restart lending.",
     },
     {
       title: "2001 recession",
       from: "2000-01-01",
       to: "2002-11-30",
-      note: "Quiet at the stock-market peak. The spike is the recession after it. The blue line does not exist in this window.",
+      note: "The stock bust showed up later, in jobs and banks. The Fed cut, and the new credit went into houses.",
     },
     {
       title: "2008",
       from: "2007-01-01",
       to: "2009-12-31",
-      note: "All three high. The blue line was already high before Lehman. That line is a stand-in, not the later funding rate.",
+      note: "Banks, jobs, and funding all broke. The Fed bought the paper rather than let it burn.",
     },
     {
       title: "2019 repo",
       from: "2019-01-01",
       to: "2019-12-31",
-      note: "Only the blue line. Banks and jobs stayed calm.",
+      note: "Funding locked. Banks and jobs were calm. The Fed still had to step in.",
     },
     {
       title: "2020",
       from: "2020-01-01",
       to: "2021-06-30",
-      note: "March was not the worst print. Jobs caught up after the break.",
+      note: "The bond market seized. The Fed printed without a limit. Jobs broke after.",
     },
     {
       title: "2023 SVB",
       from: "2022-06-01",
       to: "2024-06-30",
-      note: "Banks rose, and stayed far below 2008. The broad numbers missed the one bank.",
+      note: "One bank failed. The broad numbers barely moved. The Fed opened a backstop anyway.",
     },
   ];
 
