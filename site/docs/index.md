@@ -25,6 +25,75 @@ above it, intervention is likely, though the Fed's own judgment decides the
 exact response (in the end, some form of money printing is really all they can
 do). Dashed vertical lines mark historical episodes.*
 
+## Same scores, one episode at a time
+
+The long chart above is the instrument. These strips are the same series,
+each on the same 0-100 scale, so a breakpoint is a shape instead of a thin
+spike. The dashed line at 75 is the same line.
+
+<div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
+<script type="module" src="assets/fb-episodes.mjs"></script>
+
+## Claims per dollar of output
+
+What the score chart does not show. Scores fall back after a crisis. The
+stock of claims does not return to where it was. Two panels, because debt
+claims and derivative notional are different objects, and one axis would
+hide the debt series.
+
+<div id="fb-ratchet" data-json="/assets/data/clip_series.json"></div>
+<script type="module" src="assets/fb-ratchet.mjs"></script>
+
+*Dollars of claims per dollar of annual output. Debt claims (all-sector debt securities and loans) were **$1.5** in the 1971-07 print, the quarter before the gold window closed. The high in this series is **$4.2** in 2020-04. Latest is **$3.6**. The 1971 level has not returned. The high was partly given back. Derivative notional starts at **$8** in 1998 and peaked near **$46** in 2011-01. Latest is **$29**. Contracts were closed after the peak. It is not a one-way ratchet. Equity-market value per dollar of output is not drawn. It is a price, not a stock of debt. It was **$1.0** in 2009-01 and **$3.8** at the latest print.*
+
+## The gold window
+
+One break, drawn as a before and an after. Not a price chart. The figures
+are the ones already stated on the
+[breaks page](pillars/how-it-breaks.md). This is not a new series.
+
+<div style="border-left:4px solid #b8860b;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">Before 15 August 1971</p>
+<p style="margin:0">The dollar was convertible at $35 an ounce, a price fixed from 1934. Official gold reserves fell from 22,000 tonnes in 1949 to 8,133 tonnes in 1971. M2 grew about 7.7% a year from 1960 to 1970.</p>
+</div>
+
+<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">After</p>
+<p style="margin:0">Convertibility was suspended. It was not restored. The price floated: $190 in 1974, $850 in 1980, $2,400 and above in 2025. M2 grew about 10.5% a year from 1972 to 1980. Every dollar since is a claim that cannot be redeemed for metal.</p>
+</div>
+
+## One house
+
+A mechanism, not a measurement. Securitization does not turn the land into
+millions. A mortgage is a claim on the same house, usually for less than
+the house. A mortgage-backed security is that same claim, sliced and sold.
+The face value is still about the mortgage.
+
+<div style="border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">The thing</p>
+<p style="margin:0">One house. One title. This is the real economy.</p>
+</div>
+
+<div style="border-left:4px solid #94a3b8;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">Same claim, new owner</p>
+<p style="margin:0">The mortgage is a claim on payments, secured by the house. Sold into a mortgage-backed security, it is the same claim, now sliced. Face value does not become a new house.</p>
+</div>
+
+<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">Same security, more claimants</p>
+<p style="margin:0">A bank or a fund posts that security in repo. The cash lender can pledge it again. Several parties then have a claim that only one pool of mortgages can satisfy. The land did not grow. The number of people who believe they hold it did.</p>
+</div>
+
+<div style="border-left:4px solid #334155;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">New contracts, not the land</p>
+<p style="margin:0">A credit-default swap can reference the pool for someone who does not own the mortgage. An interest-rate swap hedging it is another contract, with its own face value. That face value is not the house.</p>
+</div>
+
+The measured multiples are system facts, not a property of one lot. Credit
+derivatives were about $69tn at the start of 2008. Lehman held about $639bn
+of assets at about 30 to 1. Both figures are on the
+[2008 case](pillars/how-it-breaks.md#2008-the-claim-structure-meets-reality).
+
 ## Two economies
 
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
@@ -60,8 +129,12 @@ conditions resembling those that forced intervention in the past are present
       delinquency.
     - **Employment data is real-time vintage.** The Sahm Rule is scored as
       first published, not as revised.
-    - **Composite can understate single-measure crises.** In 2019 and 2020 the
-      repo measure maxed while the composite read "watch".
+    - **2020 onset lagged.** The 16 March 2020 print read elevated, not
+      breakpoint. The measures caught up later. September 2019 is a
+      single-measure breakpoint, and the composite does catch it.
+    - **The gold panel and the house diagram are not new series.** The gold
+      figures are the ones already stated on the breaks page. The house
+      diagram is a mechanism. It is not a measured multiple of one lot.
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 
