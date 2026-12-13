@@ -15,15 +15,20 @@
   const el = document.getElementById("fb-clip-chart");
   if (!el || typeof Chart === "undefined") return;
 
-  // Chart.js with responsive:true resizes the canvas to its container.
-  // If the container has no fixed height (or is itself sized by the
-  // canvas), the chart grows on every resize tick -- infinitely. Pin the
-  // canvas to a fixed-height, position:relative wrapper so the resize
-  // observer always measures a stable box.
+  // Chart.js with responsive:true sizes the canvas to its container.
+  // If the container can be sized BY the canvas, that is a feedback
+  // loop and the chart grows forever. Pin the canvas: absolute inside
+  // a fixed-height, position:relative wrapper, so the wrapper's size
+  // never depends on the canvas.
   const wrap = document.createElement("div");
-  wrap.style.cssText = "position:relative;height:460px;max-width:100%";
+  wrap.style.cssText = "position:relative;height:460px;width:100%";
   el.parentNode.insertBefore(wrap, el);
   wrap.appendChild(el);
+  el.style.position = "absolute";
+  el.style.inset = "0";
+  el.style.height = "100%";
+  el.style.width = "100%";
+  el.removeAttribute("height");
 
   const res = await fetch(el.dataset.json);
   const raw = await res.json();

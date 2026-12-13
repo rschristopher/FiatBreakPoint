@@ -81,7 +81,7 @@ collateral, and the employment that pays for it all.
 <div style="max-width:720px">
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json?v=ec86e6023c" height="460"></canvas>
 </div>
-<script type="module" src="/assets/fb-clip-chart.mjs?v=0fca31c0ef"></script>
+<script type="module" src="/assets/fb-clip-chart.mjs?v=300a05a4fd"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, fiat-economy OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the fiat economy](pillars/real-vs-fiat.md).*
 
