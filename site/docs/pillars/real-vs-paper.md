@@ -12,51 +12,43 @@ central bank's hand.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*One year of US output is the bottom band, 1959-present. The unit is
-that year of output, so the real economy is always height 1: **gold**
-while the dollar was convertible, **green** after the gold window
-closes in 1971. The filled area stacked on that band is the paper
-claim structure: global OTC derivatives notional divided by the same
-year's GDP. Latest print: the band on top is **29x** the band on the
-bottom ($952tn of contracts on $33tn of annual output). About
-four-fifths of the notional is interest-rate contracts; most of the
-rest is foreign exchange. BIS statistics begin in 1998, which is why
-the area above the band is empty before then. Vertical markers: the
-gold window, Lehman, emergency QE.*
+*Nominal trillions of dollars, 1947-present. Bottom band: the real
+economy, one year of US output, in actual dollars. **Gold** while the
+dollar was convertible, **green** after the gold window closes in 1971.
+Stacked on that band, also in dollars: debt owed by all sectors, and
+corporate equities at market value. Both series are published from the
+1940s. Vertical markers: the gold window, Lehman, emergency QE.*
 
 As of the latest print:
 
-- The real economy produces **$33 trillion** a year. On this chart that
-  is the entire bottom band.
-- The paper layer on top of it is global OTC derivatives notional,
-  **$952 trillion**, **29x** annual US output. At the first print, in
-  1998, it was 8x. It peaked near 46x in 2011.
-- Of that notional, about **$749tn** is interest-rate contracts and
-  about **$171tn** is foreign exchange. Credit, equity-linked, and
-  commodity contracts together are about **$31tn** -- roughly one more
-  year of output, sitting inside the same claim structure.
-- M2 ($23tn), federal debt ($39tn), and household equity and fund
-  claims ($64tn) are **not on the chart**. Added up they are about
-  **3.8x** annual output, but they are not one pile and they are not
-  repo chains. Money, a government liability, and the market price of
-  real firms overlap. Stacking them under a derivatives line was the
-  picture that could not be read.
+- The real economy produces **$33 trillion** a year. That is the bottom
+  band. In 1959 it was about **$0.5 trillion**. The band gets taller
+  because the dollar amounts got larger, not because the unit changed.
+- Debt owed -- households, business, government, and the financial
+  sector -- is **$121 trillion**. In 1959 it was **$0.7 trillion**.
+  This is the leverage stock. It has been larger than one year of
+  output since the mid-1960s, and the gap has widened in dollars every
+  decade since.
+- Corporate equities at market value, listed and closely held, are
+  **$125 trillion**. In 1959 they were **$0.4 trillion**. This is the
+  investment stock: ownership claims, priced in the market.
+- Together the two claim layers are about **7.5x** one year of output.
+  They are not one pile of wealth. Debt is what is owed. Equity is the
+  residual claim on the same firms, plus claims on firms that also owe
+  the debt. A loan and the bond issued to fund it can both sit in the
+  debt band. That overlap is the leverage.
 
-The real band does not grow on this chart. It is always one year of
-output. What changes is how many years of output the claim structure
-stands on. A dollar axis cannot show that: $33tn under $952tn is a
-rounding error, and the gold-backed years disappear entirely. The
-often-cited "about 10x" was roughly true of US output in the late
-1990s (8x in 1998, 9x in 2000), and it is still the right order of
-magnitude against *world* output. Against US output today the multiple
-is 29x. This chart uses US output because the 1971 break is a dollar
-event.
+The early years look small because a nominal dollar chart has to fit
+today's claims. The levels are still there: hover any year. The gold
+stretch is the left-hand part of the bottom band, when the whole stack
+was a few trillion dollars.
 
-Repo chains -- the same collateral pledged again -- are not a layer
-here. There is no public series, comparable across decades, for how
-many times the same Treasury is reused. The notional is the part of
-that claim structure that is actually measured. It is face value, not
-the cash that would change hands if the contracts closed.
+Global OTC derivatives notional is not on this chart. The BIS series
+starts in 1998, and the latest face value is about **$952 trillion**.
+Drawing it on this axis would flatten the real economy, the debt, and
+the equities into a line. It is a further claim structure -- contracts
+on future payments, not the investments and debts that already existed
+-- and it is face value, not cash that would change hands.
 
 ## What "paper economy" means, precisely
 
@@ -169,13 +161,12 @@ Honesty requires the negatives:
   payment streams, not net risk. Gross market values are far smaller.
   The figure measures the size of the claim structure, not the size of
   the hole if it all unwinds at once.
-- **The chart is one comparison, not a census of paper.** It is OTC
-  derivatives notional over one year of US GDP. It leaves out repo
-  outstanding, rehypothecated collateral, and exchange-traded
-  derivatives. M2, federal debt, and household equity are discussed
-  above and left off the picture: they overlap, and equity is a claim
-  on real firms. Total financial assets of US households exceed $160tn
-  (Fed Z.1). That is a different measurement.
+- **The chart is debt and equity against one year of output.** It is
+  not a census. It leaves out repo outstanding, rehypothecated
+  collateral, exchange-traded derivatives, and the OTC notional
+  discussed above. M2 is not a layer: deposits are the funding for
+  debts already counted. Total financial assets of US households
+  exceed $160tn (Fed Z.1). That is a different measurement.
 - **GDP is not welfare.** Nominal output includes financial services,
   which are partly claim-processing. Real output -- goods, services,
   infrastructure -- is smaller still. The real economy is smaller than
@@ -190,6 +181,11 @@ Honesty requires the negatives:
 All figures re-computable from public data:
 
 - Nominal GDP: FRED series `GDP` (BEA, quarterly, $bn).
+- All-sectors debt securities and loans, liability: FRED series `TCMDO`
+  (Fed Z.1, quarterly, millions of dollars). The debt band.
+- Corporate equities, liability, market value, all sectors: FRED series
+  `BOGZ1LM893064105Q` (Fed Z.1, quarterly, millions of dollars). Listed
+  and closely held. The equity band.
 - M2 money stock: FRED series `M2SL` (Fed, monthly, $bn).
 - Federal public debt: FRED series `GFDEBTN` (Treasury, monthly, $mm).
 - Household corporate equity and mutual fund shares, market value: Fed

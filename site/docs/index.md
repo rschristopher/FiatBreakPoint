@@ -29,7 +29,7 @@ historical episodes.*
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Bottom band: the real economy, one year of US output, 1959-present. Gold while the dollar was convertible, green after 1971. The filled area stacked on that band is the paper claim structure: global OTC derivatives notional, in the same unit. Latest print: real output **$33tn** a year, paper claims **$952tn**, **29x** annual output. About 79% of that notional is interest-rate contracts; most of the rest is foreign exchange. Notional is face value, not cash that would change hands. The series begins in 1998. M2, federal debt, and equity are a different pile and are not drawn here. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
+*Nominal trillions of dollars, 1947-present. Bottom band: the real economy, one year of US output. Gold while the dollar was convertible, green after 1971. Stacked on it: debt owed by all sectors, and corporate equities at market value. Both run from the 1940s. Latest print: real output **$33tn** a year, debt **$121tn**, equities **$125tn**. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
 
 ## How to read this
 

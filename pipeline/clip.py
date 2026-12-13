@@ -1,23 +1,22 @@
-"""Two-economies chart data: one year of US output vs. the claim structure.
+"""Two-economies chart data, nominal dollars.
 
 Builds site/docs/assets/data/clip_series.json for the home-page chart and
 the real-vs-paper pillar. The chart itself is drawn by
 site/docs/assets/fb-clip-chart.mjs.
 
-What the chart plots, in units of one year of US nominal GDP:
+The picture, in nominal $tn, 1947-present:
 
-  bottom band: GDP = 1. Gold before 1971-07, green after.
-  top band:    global OTC derivatives notional / that same GDP.
+  bottom band: one year of US output (nominal GDP). Gold before 1971-07,
+               green after.
+  next band:   debt owed by all sectors (FRED TCMDO). The credit stock.
+               Quarterly from 1945.
+  top band:    corporate equities at market value (FRED
+               BOGZ1LM893064105Q). Public and closely held. From 1945.
 
-M2, federal debt, and household equity are still written into the JSON.
-They are context for the essay. They are not chart layers: they overlap
-each other, equity is a claim on real firms, and stacking them under the
-notional made the picture unreadable.
-
-Notional is face value (BIS outstanding, net-net), not cash that would
-change hands. Component arrays are the BIS risk-category partition of
-that total (interest rate, FX, credit, equity-linked, commodity, other)
-and are there for the tooltip. They sum to the published total.
+OTC derivatives notional is still emitted for the essay. It is not a
+chart layer: the BIS series starts in 1998, and its face value would
+flatten the dollar scale. Credit and equity are the investments and
+leverage that already existed.
 """
 from __future__ import annotations
 
@@ -178,11 +177,15 @@ def main() -> None:
     gdp = fetch_fred("GDP")                    # $bn, quarterly, 1947-
     m2 = fetch_fred("M2SL")                    # $bn, monthly, 1959-
     fed_debt = fetch_fred("GFDEBTN")           # $mm, monthly, 1966-
-    equity = fetch_fred("BOGZ1LM193064105Q")   # $mm, quarterly, 1987-
+    equity = fetch_fred("BOGZ1LM193064105Q")   # household equity, $mm, quarterly, 1987-
+    credit = fetch_fred("TCMDO")               # all-sectors debt, $ millions, quarterly, 1945-
+    equity_mkt = fetch_fred("BOGZ1LM893064105Q")  # all corporate equity, mkt value, $ millions, 1945-
     bis = fetch_bis()                          # $tn by risk category, semi-annual, 1998-
     gold = fetch_gold()                        # $/oz, quarterly, 1959-
 
-    idx = pd.date_range(START, gdp.index.max(), freq="QS")
+    # 1947, not 1959: GDP, credit, and equity all exist. 1959 was only
+    # the start of M2, which is not a layer on this chart.
+    idx = pd.date_range(gdp.index.min(), gdp.index.max(), freq="QS")
 
     def align(s: pd.Series, fill_zero: bool = False) -> pd.Series:
         """Align to quarterly index. Forward-fill between prints; never
@@ -204,10 +207,12 @@ def main() -> None:
 
     # All in nominal $tn (gold pricing removed: dividing by a falling gold
     # price inflated the paper layers in the 1980s-90s, distorting the story).
-    gdp_tn = gdp_q / 1000          # $bn -> $tn
-    m2_tn = m2_q / 1000            # $bn -> $tn
-    debt_tn = debt_q / 1e6         # $mm -> $tn
-    eq_tn = eq_q / 1e6             # $mm -> $tn
+    gdp_tn = gdp_q / 1000              # $bn -> $tn
+    m2_tn = m2_q / 1000                # $bn -> $tn
+    debt_tn = debt_q / 1e6             # $mm -> $tn
+    eq_tn = eq_q / 1e6                 # $mm -> $tn
+    credit_tn = align(credit) / 1e6    # $ millions -> $tn
+    eqm_tn = align(equity_mkt) / 1e6   # $ millions -> $tn
 
     def opt(s: pd.Series, nd: int) -> list:
         return [None if pd.isna(x) else round(float(x), nd) for x in s]
@@ -217,10 +222,12 @@ def main() -> None:
 
     payload = {
         "dates": [d.strftime("%Y-%m-%d") for d in idx],
-        "gdp_tn": [round(float(x), 3) for x in gdp_tn],
-        "m2_tn": [round(float(x), 3) for x in m2_tn],
-        "fed_debt_tn": [round(float(x), 3) for x in debt_tn],
-        "equity_tn": [round(float(x), 2) for x in eq_tn],
+        "gdp_tn": opt(gdp_tn, 3),
+        "m2_tn": opt(m2_tn, 3),
+        "fed_debt_tn": opt(debt_tn, 3),
+        "equity_tn": opt(eq_tn, 2),
+        "credit_tn": opt(credit_tn, 2),
+        "equity_mkt_tn": opt(eqm_tn, 2),
         "bis_notional_tn": opt(bis_q["total"], 1),
         "bis_ir_tn": opt(bis_q["ir"], 1),
         "bis_fx_tn": opt(bis_q["fx"], 1),
@@ -239,6 +246,8 @@ def main() -> None:
             "m2": "M2 money stock, monthly ($bn). FRED: M2SL (Fed).",
             "fed_debt": "Federal public debt, monthly ($mm). FRED: GFDEBTN (Treasury).",
             "equity": "Household holdings of corporate equities and mutual fund shares, market value, quarterly ($mm). Fed Z.1 Financial Accounts L.193 (FRED: BOGZ1LM193064105Q).",
+            "credit": "All sectors; debt securities and loans; liability, quarterly, millions of dollars. FRED: TCMDO (Fed Z.1). Households, business, government, and the financial sector.",
+            "equity_mkt": "All sectors; corporate equities; liability, market value, quarterly, millions of dollars. FRED: BOGZ1LM893064105Q (Fed Z.1). Listed and closely held corporate equity.",
             "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS WS_OTC_DERIV2, all instruments, all counterparties, all currencies, all maturities, net-net. Forward-filled between semi-annual prints.",
             "notional_parts": "Same BIS total split by risk category: interest rate, foreign exchange (excluding the gold double-count), credit derivatives, equity-linked, commodities, other. The parts sum to bis_notional_tn.",
         },
@@ -250,8 +259,9 @@ def main() -> None:
     print(
         f"latest ($tn): GDP {payload['gdp_tn'][last]} | "
         f"M2 {payload['m2_tn'][last]} | debt {payload['fed_debt_tn'][last]} | "
-        f"equity {payload['equity_tn'][last]} | BIS notional {payload['bis_notional_tn'][last]} "
-        f"(ir {payload['bis_ir_tn'][last]}, fx {payload['bis_fx_tn'][last]})"
+        f"equity {payload['equity_tn'][last]} | credit {payload['credit_tn'][last]} | "
+        f"equity mkt {payload['equity_mkt_tn'][last]} | "
+        f"BIS notional {payload['bis_notional_tn'][last]}"
     )
 
 

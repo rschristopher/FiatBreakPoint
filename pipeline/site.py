@@ -34,35 +34,28 @@ def _clip_caption() -> str:
     path = DATA_JSON / "clip_series.json"
     link = "[Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md)."
     fallback = (
-        "*Bottom band: one year of US output, gold before 1971 and green after. "
-        "The filled area on top of it is global OTC derivatives notional, in the same unit. "
+        "*Nominal dollars, 1947-present. Bottom band: one year of US output, "
+        "gold before 1971 and green after. Debt and corporate equities are stacked on it. "
         f"{link}*"
     )
     if not path.exists():
         return fallback
     clip = json.loads(path.read_text())
-    last = next(
-        (i for i in range(len(clip["dates"]) - 1, -1, -1) if clip["bis_notional_tn"][i] is not None),
-        None,
-    )
-    if last is None:
+    if not clip.get("credit_tn") or not clip.get("equity_mkt_tn"):
         return fallback
+    last = len(clip["dates"]) - 1
     gdp = clip["gdp_tn"][last]
-    bis = clip["bis_notional_tn"][last]
-    mult = bis / gdp
-    ir = (clip.get("bis_ir_tn") or [None])[last]
-    mix = ""
-    if ir:
-        mix = f" About {ir / bis:.0%} of that notional is interest-rate contracts; most of the rest is foreign exchange."
+    credit = clip["credit_tn"][last]
+    eq = clip["equity_mkt_tn"][last]
+    if gdp is None or credit is None or eq is None:
+        return fallback
     return (
-        "*Bottom band: the real economy, one year of US output, 1959-present. "
-        "Gold while the dollar was convertible, green after 1971. "
-        "The filled area stacked on that band is the paper claim structure: "
-        "global OTC derivatives notional, in the same unit. "
-        f"Latest print: real output **${gdp:.0f}tn** a year, paper claims **${bis:.0f}tn**, "
-        f"**{mult:.0f}x** annual output.{mix} "
-        "Notional is face value, not cash that would change hands. The series begins in 1998. "
-        "M2, federal debt, and equity are a different pile and are not drawn here. "
+        "*Nominal trillions of dollars, 1947-present. Bottom band: the real economy, "
+        "one year of US output. Gold while the dollar was convertible, green after 1971. "
+        "Stacked on it: debt owed by all sectors, and corporate equities at market value. "
+        "Both run from the 1940s. "
+        f"Latest print: real output **${gdp:.0f}tn** a year, debt **${credit:.0f}tn**, "
+        f"equities **${eq:.0f}tn**. "
         f"{link}*"
     )
 

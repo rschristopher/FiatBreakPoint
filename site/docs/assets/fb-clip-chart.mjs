@@ -1,15 +1,15 @@
-/* Two economies, 1959-present.
+/* Two economies, nominal dollars, 1947-present.
  *
- * Unit is one year of US nominal GDP, so the real economy is the band
- * from 0 to 1 for the whole history: gold before July 1971, green after.
- * The filled area above it is global OTC derivatives notional divided by
- * that same year's GDP. One paper layer, painted here -- Chart.js stack
- * order and fill targets were putting the real economy on top and leaking
- * one color across every series.
+ * Bottom band: one year of US output (nominal GDP). Gold before July 1971,
+ * green after. Stacked on it, still in dollars:
+ *   - debt owed by all sectors (FRED TCMDO), from 1945
+ *   - corporate equities at market value (FRED BOGZ1LM893064105Q), from 1945
  *
- * Dollar levels are in the tooltip. A dollar axis cannot show this: the
- * paper layer is ~30x annual output, so 1971 GDP disappears and the
- * notional reads as a line with everything else scribbled on it.
+ * Fills are painted here. Chart.js stack order was painting the real
+ * economy on top of the paper layers.
+ *
+ * OTC derivatives notional is not drawn. That series starts in 1998 and
+ * its face value flattens every dollar amount under it.
  *
  * Reads assets/data/clip_series.json.
  */
@@ -19,6 +19,7 @@
 
   const res = await fetch(el.dataset.json);
   const d = await res.json();
+  if (!d.credit_tn || !d.equity_mkt_tn) return;
 
   function isDark() {
     const scheme = document.body.getAttribute("data-md-color-scheme");
@@ -31,34 +32,25 @@
   const GREEN = "#17803d";
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
-  const paperFill = () => (isDark() ? "#c5d0dc" : "#4b5563");
-  const paperLine = () => (isDark() ? "#f8fafc" : "#1e293b");
-  const ink = () => (isDark() ? "rgba(226,232,240,0.85)" : "rgba(15,23,42,0.72)");
-  const inkStrong = () => (isDark() ? "#0f172a" : "#f8fafc");
+  const debtFill = () => (isDark() ? "#64748b" : "#1e3a5f");
+  const equityFill = () => (isDark() ? "#7dd3fc" : "#0369a1");
+  const debtLine = () => (isDark() ? "#e2e8f0" : "#0f172a");
+  const equityLine = () => (isDark() ? "#f8fafc" : "#0c4a6e");
+  const ink = () => (isDark() ? "rgba(226,232,240,0.88)" : "rgba(15,23,42,0.75)");
 
-  const split1971 = d.dates.findIndex((x) => x >= "1971-07-01");
   const n = d.dates.length;
-
-  // Height of the paper band, in years of output. Null before the first
-  // BIS print (1998). The total is the published notional, not the sum of
-  // rounded parts.
-  const paperX = d.bis_notional_tn.map((v, i) => {
-    const g = d.gdp_tn[i];
-    if (v == null || g == null || g === 0) return null;
-    return v / g;
-  });
-  const stackTop = paperX.map((v) => (v == null ? null : 1 + v));
-
-  const ones = (pred) => d.gdp_tn.map((_, i) => (pred(i) ? 1 : null));
+  const split1971 = d.dates.findIndex((x) => x >= "1971-07-01");
+  const gdp = d.gdp_tn;
+  const debt = d.credit_tn;
+  const eq = d.equity_mkt_tn;
+  const yDebt = gdp.map((g, i) => (g == null || debt[i] == null ? null : g + debt[i]));
+  const yTop = yDebt.map((v, i) => (v == null || eq[i] == null ? null : v + eq[i]));
 
   function fmtTn(v) {
     if (v == null) return "";
-    return `$${Number(v).toLocaleString(undefined, { maximumFractionDigits: 1 })}tn`;
-  }
-
-  function lastPaperIndex() {
-    for (let i = n - 1; i >= 0; i--) if (paperX[i] != null) return i;
-    return -1;
+    const n = Number(v);
+    const digits = n >= 10 ? 0 : 1;
+    return `$${n.toLocaleString(undefined, { maximumFractionDigits: digits, minimumFractionDigits: digits })}tn`;
   }
 
   const paint = {
@@ -70,12 +62,12 @@
       const px = (i) => x.getPixelForValue(d.dates[i]);
       const py = (v) => y.getPixelForValue(v);
 
-      function band(i0, i1, yBottom, yTopAt, color) {
-        if (i1 < i0) return;
+      function band(i0, i1, yOf, color) {
+        if (i1 <= i0) return;
         ctx.beginPath();
-        ctx.moveTo(px(i0), py(yTopAt(i0)));
-        for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(px(i), py(yTopAt(i)));
-        for (let i = i1; i >= i0; i--) ctx.lineTo(px(i), py(yBottom));
+        ctx.moveTo(px(i0), py(yOf(i0)[1]));
+        for (let i = i0 + 1; i <= i1; i++) ctx.lineTo(px(i), py(yOf(i)[1]));
+        for (let i = i1; i >= i0; i--) ctx.lineTo(px(i), py(yOf(i)[0]));
         ctx.closePath();
         ctx.fillStyle = color;
         ctx.fill();
@@ -91,19 +83,13 @@
       );
       ctx.clip();
 
-      if (split1971 > 0) band(0, split1971, 0, () => 1, GOLD);
-      if (split1971 >= 0 && split1971 < n) band(split1971, n - 1, 0, () => 1, GREEN);
-
-      let run = null;
-      for (let i = 0; i <= n; i++) {
-        const on = i < n && paperX[i] != null;
-        if (on && run == null) run = i;
-        if (!on && run != null) {
-          const end = i - 1;
-          band(run, end, 1, (j) => 1 + paperX[j], paperFill());
-          run = null;
-        }
-      }
+      const real = (i) => [0, gdp[i]];
+      const credit = (i) => [gdp[i], yDebt[i]];
+      const shares = (i) => [yDebt[i], yTop[i]];
+      if (split1971 > 0) band(0, split1971, real, GOLD);
+      if (split1971 >= 0) band(split1971, n - 1, real, GREEN);
+      band(0, n - 1, credit, debtFill());
+      band(0, n - 1, shares, equityFill());
       ctx.restore();
     },
     afterDraw(chart) {
@@ -129,7 +115,7 @@
         }
         const xp = x.getPixelForValue(d.dates[drawIdx]);
         if (xp < chartArea.left || xp > chartArea.right) return;
-        ctx.strokeStyle = isDark() ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.35)";
+        ctx.strokeStyle = isDark() ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.28)";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -137,94 +123,98 @@
         ctx.lineTo(xp, chartArea.bottom);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = isDark() ? "rgba(255,255,255,0.8)" : "rgba(0,0,0,0.75)";
+        ctx.fillStyle = isDark() ? "rgba(255,255,255,0.8)" : "rgba(0,0,0,0.7)";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
         ctx.fillText(ev.label, xp, chartArea.top - 3);
       });
 
-      // Zone tags sit just above the real-economy band.
-      const yTag = y.getPixelForValue(1) - 8;
+      // Regime tags sit over the early, still-small stack.
       ctx.font = "bold 11px sans-serif";
       ctx.textBaseline = "bottom";
-      if (split1971 > 1) {
-        const xGold = x.getPixelForValue(d.dates[Math.floor(split1971 / 2)]);
+      if (split1971 > 2) {
+        const mid = Math.floor(split1971 / 2);
         ctx.fillStyle = isDark() ? "#f0d78c" : "#8a6504";
         ctx.textAlign = "center";
-        ctx.fillText("gold-backed", xGold, yTag);
+        ctx.fillText("gold-backed", x.getPixelForValue(d.dates[mid]), y.getPixelForValue(yTop[mid]) - 6);
       }
-      if (split1971 >= 0 && split1971 < n - 4) {
-        const xFiat = x.getPixelForValue(d.dates[Math.min(n - 1, split1971 + 16)]);
+      const fiatAt = Math.min(n - 1, split1971 + 12);
+      if (split1971 > 0 && fiatAt > split1971) {
         ctx.fillStyle = isDark() ? "#86efac" : "#166534";
         ctx.textAlign = "left";
-        ctx.fillText("fiat", xFiat, yTag);
+        ctx.fillText("fiat", x.getPixelForValue(d.dates[fiatAt]), y.getPixelForValue(yTop[fiatAt]) - 6);
       }
 
-      const end = lastPaperIndex();
-      if (end > 0) {
-        const multiple = paperX[end];
-        const yTop = y.getPixelForValue(1 + multiple);
-        const yBase = y.getPixelForValue(1);
-        const yMid = (yTop + yBase) / 2;
-        const xp = Math.min(x.getPixelForValue(d.dates[end]) - 8, chartArea.right - 8);
-        ctx.fillStyle = inkStrong();
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-        ctx.font = "bold 20px sans-serif";
-        ctx.fillText(`${multiple.toFixed(0)}×`, xp, yMid - 8);
-        ctx.font = "12px sans-serif";
-        ctx.fillText("paper claims", xp, yMid + 12);
+      const last = n - 1;
+      const labels = [
+        { y0: 0, y1: gdp[last], text: `real ${fmtTn(gdp[last])}`, fill: "#f8fafc" },
+        { y0: gdp[last], y1: yDebt[last], text: `debt ${fmtTn(debt[last])}`, fill: isDark() ? "#0f172a" : "#f8fafc" },
+        { y0: yDebt[last], y1: yTop[last], text: `equities ${fmtTn(eq[last])}`, fill: isDark() ? "#0f172a" : "#f8fafc" },
+      ];
+      const xp = Math.min(x.getPixelForValue(d.dates[last]) - 8, chartArea.right - 8);
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.font = "bold 13px sans-serif";
+      labels.forEach((lab) => {
+        const top = y.getPixelForValue(lab.y1);
+        const bot = y.getPixelForValue(lab.y0);
+        if (Math.abs(bot - top) < 18) return;
+        ctx.fillStyle = lab.fill;
+        ctx.fillText(lab.text, xp, (top + bot) / 2);
+      });
 
-        // The pre-1998 area is empty on purpose. Say so, up in that space.
-        const iNote = d.dates.findIndex((dt) => dt >= "1978-01-01");
-        if (iNote > 0) {
-          ctx.fillStyle = ink();
-          ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          ctx.font = "12px sans-serif";
-          const yNote = y.getPixelForValue(Math.max(8, (y.max || 40) * 0.45));
-          ctx.fillText("OTC notional begins 1998", x.getPixelForValue(d.dates[iNote]), yNote);
-        }
+      // Dollar level of the real economy while it is still small, so the
+      // left of the chart is a number and not just a sliver.
+      const early = d.dates.findIndex((dt) => dt >= "1959-01-01");
+      if (early > 0) {
+        ctx.fillStyle = ink();
+        ctx.font = "12px sans-serif";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(
+          `1959 real economy ${fmtTn(gdp[early])}`,
+          x.getPixelForValue(d.dates[early]) + 4,
+          y.getPixelForValue(yTop[early]) - 18
+        );
       }
       ctx.restore();
     },
   };
+
+  const boundary = (label, data, color) => ({
+    label,
+    data,
+    borderColor: color,
+    backgroundColor: color,
+    borderWidth: 1.5,
+    pointRadius: 0,
+    fill: false,
+    spanGaps: false,
+  });
 
   const chart = new Chart(el, {
     type: "line",
     data: {
       labels: d.dates,
       datasets: [
+        boundary(
+          "Real economy, gold-backed dollar",
+          gdp.map((v, i) => (i <= split1971 ? v : null)),
+          GOLD
+        ),
+        boundary(
+          "Real economy, fiat dollar",
+          gdp.map((v, i) => (i >= split1971 ? v : null)),
+          GREEN
+        ),
         {
-          label: "Real economy, gold-backed dollar",
-          data: ones((i) => i <= split1971),
-          borderColor: GOLD,
-          backgroundColor: GOLD,
-          borderWidth: 2,
-          pointRadius: 0,
-          fill: false,
-          spanGaps: false,
+          ...boundary("Debt owed, all sectors", yDebt, debtLine()),
+          backgroundColor: debtFill(),
         },
         {
-          label: "Real economy, fiat dollar",
-          data: ones((i) => i >= split1971),
-          borderColor: GREEN,
-          backgroundColor: GREEN,
-          borderWidth: 2,
-          pointRadius: 0,
-          fill: false,
-          spanGaps: false,
-        },
-        {
-          label: "Paper claims: OTC derivatives notional",
-          data: stackTop,
-          borderColor: paperLine(),
-          backgroundColor: paperFill(),
-          borderWidth: 1.5,
-          pointRadius: 0,
-          fill: false,
-          spanGaps: false,
+          ...boundary("Corporate equities, market value", yTop, equityLine()),
+          backgroundColor: equityFill(),
         },
       ],
     },
@@ -252,34 +242,14 @@
           callbacks: {
             label(item) {
               const i = item.dataIndex;
-              const gdp = d.gdp_tn[i];
-              if (item.datasetIndex === 2) {
-                const bis = d.bis_notional_tn[i];
-                if (bis == null || paperX[i] == null) return null;
-                return ` Paper claims: ${fmtTn(bis)} (${paperX[i].toFixed(1)}× annual output)`;
-              }
               if (item.parsed.y == null) return null;
-              const zone = i < split1971 ? "gold-backed dollar" : "fiat dollar";
-              return ` Real economy, ${zone}: ${fmtTn(gdp)} a year (1×)`;
-            },
-            afterBody(items) {
-              if (!items.length) return [];
-              const i = items[0].dataIndex;
-              if (d.bis_notional_tn[i] == null) return [];
-              const parts = [
-                ["interest-rate contracts", d.bis_ir_tn],
-                ["foreign exchange", d.bis_fx_tn],
-                ["credit derivatives", d.bis_credit_tn],
-                ["equity-linked", d.bis_equity_tn],
-                ["commodities", d.bis_commodity_tn],
-                ["other", d.bis_other_tn],
-              ];
-              const lines = [];
-              for (const [name, arr] of parts) {
-                if (!arr || arr[i] == null) continue;
-                lines.push(`    ${name}: ${fmtTn(arr[i])}`);
+              if (item.datasetIndex === 0 || item.datasetIndex === 1) {
+                const zone = i < split1971 ? "gold-backed dollar" : "fiat dollar";
+                return ` Real economy (${zone}): ${fmtTn(gdp[i])} a year`;
               }
-              return lines;
+              if (item.datasetIndex === 2) return ` Debt owed: ${fmtTn(debt[i])}`;
+              if (item.datasetIndex === 3) return ` Corporate equities: ${fmtTn(eq[i])}`;
+              return null;
             },
           },
         },
@@ -300,16 +270,12 @@
         y: {
           stacked: false,
           beginAtZero: true,
-          grace: "8%",
-          title: {
-            display: true,
-            text: "Years of US output",
-            color: tickColor,
-          },
+          grace: "6%",
+          title: { display: true, text: "Trillions of dollars", color: tickColor },
           ticks: {
             color: tickColor,
             maxTicksLimit: 6,
-            callback: (v) => `${v}×`,
+            callback: (v) => `$${v}`,
           },
           grid: { color: gridColor },
         },
@@ -319,9 +285,10 @@
   });
 
   function applyChrome() {
-    const paper = chart.data.datasets[2];
-    paper.borderColor = paperLine();
-    paper.backgroundColor = paperFill();
+    chart.data.datasets[2].borderColor = debtLine();
+    chart.data.datasets[2].backgroundColor = debtFill();
+    chart.data.datasets[3].borderColor = equityLine();
+    chart.data.datasets[3].backgroundColor = equityFill();
     chart.options.scales.x.ticks.color = tickColor();
     chart.options.scales.y.ticks.color = tickColor();
     chart.options.scales.y.title.color = tickColor();
