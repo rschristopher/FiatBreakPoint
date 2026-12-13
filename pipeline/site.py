@@ -218,9 +218,9 @@ funding market that keeps the claims liquid, the banks holding the
 collateral, and the employment that pays for it all.
 
 <div style="max-width:720px">
-<canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json{v_clip_data}" height="460"></canvas>
+<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json{v_clip_data}" height="460"></canvas>
 </div>
-<script type="module" src="/assets/fb-clip-chart.mjs{v_fb_clip}"></script>
+<script type="module" src="assets/fb-clip-chart.mjs{v_fb_clip}"></script>
 
 {clip_caption}
 
