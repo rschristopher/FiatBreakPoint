@@ -23,10 +23,33 @@ lines mark those episodes. The funding line starts in December 2002.*
 
 ## Two economies
 
+The economy as it truly is: the real economy of goods and services -- people
+working, paying their bills, making things -- carrying a paper economy of
+financialization, rehypothecation chains, derivatives, and claims on claims
+that is now orders of magnitude larger than the real economy it rests on.
+Every business, every house, every cup of coffee: each one wrapped in layers
+of claims that cannot all be honored at once, because the same collateral
+backs each of them again.
+
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
+
+No one inside the paper economy can make it make sense. Its insiders know
+the arithmetic: layers of debt schemes, each one larger than the last, each
+one saved by more paper when it strains. When they speak of a "monetary
+reset," this is what they mean -- the terminal break is coming, and the only
+question is who administers it and who keeps what. Central banks are not
+buying government bonds for the next regime. They are buying gold -- a net
+**1,082 tonnes in 2023, 1,037 tonnes in 2024** (World Gold Council), the
+largest official buying since the 1960s. They know what's coming.
+
+This site does not take sides on the reset. It measures the conditions under
+which it becomes unavoidable. The essays are where the argument lives:
+[the real economy vs. the paper economy](pillars/real-vs-paper.md) -- the
+scale; [when fiat broke](pillars/how-it-breaks.md) -- the five breakpoints
+and the terminal failures each one narrowly averted.
 
 ## How to read this
 
@@ -64,31 +87,6 @@ conditions resembling those that forced intervention in the past are present
 
 All inputs are public and re-computable. No forecasts, no remedies, no
 ideology.
-
-## Two economies, one flag
-
-The economy as it truly is: the real economy of goods and services -- people
-working, paying their bills, making things -- carrying a paper economy of
-financialization, rehypothecation chains, derivatives, and claims on claims
-that is now orders of magnitude larger than the real economy it rests on.
-Every business, every house, every cup of coffee: each one wrapped in layers
-of claims that cannot all be honored at once, because the same collateral
-backs each of them again.
-
-No one inside the paper economy can make it make sense. Its insiders know
-the arithmetic: layers of debt schemes, each one larger than the last, each
-one saved by more paper when it strains. When they speak of a "monetary
-reset," this is what they mean -- the terminal break is coming, and the only
-question is who administers it and who keeps what. Central banks are not
-buying government bonds for the next regime. They are buying gold -- a net
-**1,082 tonnes in 2023, 1,037 tonnes in 2024** (World Gold Council), the
-largest official buying since the 1960s. They know what's coming.
-
-This site does not take sides on the reset. It measures the conditions under
-which it becomes unavoidable. The essays are where the argument lives:
-[the real economy vs. the paper economy](pillars/real-vs-paper.md) -- the
-scale; [when fiat broke](pillars/how-it-breaks.md) -- the five breakpoints
-and the terminal failures each one narrowly averted.
 
 ## Plot of dirt
 
