@@ -24,10 +24,10 @@ less.
 | Employment trap door | 3.5 |
 
 <div style="max-width:720px">
-<canvas id="fb-chart" data-json="assets/data/chart_data.json" height="180"></canvas>
+<canvas id="fb-chart" data-json="assets/data/chart_data.json?v=ca68891334" height="180"></canvas>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="assets/fb-chart.mjs"></script>
+<script type="module" src="assets/fb-chart.mjs?v=98990968a8"></script>
 
 *The composite score, weekly from 1991. Marked episodes are where the Fed
 was forced to act. The yellow line at 75 marks where the Fed has
@@ -35,8 +35,8 @@ historically been forced to respond.*
 
 ???+ info "The Three Measures"
 
-    <canvas id="fb-measures-chart" data-json="assets/data/chart_data.json" height="260"></canvas>
-    <script type="module" src="assets/fb-measures.mjs"></script>
+    <canvas id="fb-measures-chart" data-json="assets/data/chart_data.json?v=ca68891334" height="260"></canvas>
+    <script type="module" src="assets/fb-measures.mjs?v=98ebfde5d6"></script>
 
     *The composite is built from these three lines. Click a name in the
     legend to show or hide it. The funding line starts in December 2002,
@@ -76,8 +76,8 @@ where the fiat economy's claims meet reality and force the Fed's hand: the
 funding market that keeps the claims liquid, the banks holding the
 collateral, and the employment that pays for it all.
 
-<canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
-<script type="module" src="/assets/fb-clip-chart.mjs"></script>
+<canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json?v=ec86e6023c" height="460"></canvas>
+<script type="module" src="/assets/fb-clip-chart.mjs?v=b4de2990cc"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, fiat-economy OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the fiat economy](pillars/real-vs-fiat.md).*
 
