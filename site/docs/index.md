@@ -109,26 +109,7 @@ on the [breaks page](pillars/how-it-breaks.md).
 
 ## Plot of dirt
 
-A picture, not a measurement. One parcel. One cup of coffee. Neither
-became more of itself. The paper claims on the parcel grew. The coffee
-cost more dollars.
+A picture, not a measurement. One parcel. One cup of coffee.
 
-<div style="border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">1971</p>
-<p style="margin:0">The land: $10,000. One local loan. Paid back over 30 years: $25,172. No bundle. No pledge chain. Coffee: $0.15.</p>
-</div>
-
-<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">2005</p>
-<p style="margin:0">The land: $100,000. Sold as a bond: $100,000. Pledged again, three times: $271,000. Counted in company shares: $1,500,000. Borrowed against by pensions and stock loans: $2,250,000. Contracts on the payments: $1,000,000. Stack: $5,340,000, 53 times the land. Coffee: $1.85.</p>
-</div>
-
-<div style="border-left:4px solid #b45309;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">2008 and 2020</p>
-<p style="margin:0">The stack froze. Rather than let it burn, the Federal Reserve printed, bought the bonds, and saved the pledge market at full price. Coffee: $4.50.</p>
-</div>
-
-<div style="border-left:4px solid #334155;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">2026</p>
-<p style="margin:0">The land: $500,000, in cheaper dollars. Loans: $1,140,000. Bond: $500,000. Pledge chain: $1,350,000. Company shares: $9,000,000. Pension and stock loans: $13,500,000. Contracts: $5,000,000. Stack: $30,490,000, 3,049 times the 1971 land. Coffee: $6.50 to $10.</p>
-</div>
+<div id="fb-dirt"></div>
+<script type="module" src="assets/fb-dirt.mjs"></script>
