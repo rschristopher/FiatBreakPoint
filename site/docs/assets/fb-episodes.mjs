@@ -12,37 +12,37 @@
       title: "1991 recession",
       from: "1991-01-01",
       to: "1992-12-31",
-      note: "Employment high. Repo is not scored yet.",
+      note: "Jobs were bad. The blue line does not exist yet.",
     },
     {
       title: "2001 recession",
       from: "2000-01-01",
       to: "2002-11-30",
-      note: "Flat at the Nasdaq peak. The spike is the recession after it. Repo is not scored in this window.",
+      note: "Quiet at the stock-market peak. The spike is the recession after it. The blue line does not exist in this window.",
     },
     {
       title: "2008",
       from: "2007-01-01",
       to: "2009-12-31",
-      note: "All three high. Blue is already elevated before Lehman: that is the reserve-drain proxy, not a funding spread.",
+      note: "All three high. The blue line was already high before Lehman. That line is a stand-in, not the later funding rate.",
     },
     {
       title: "2019 repo",
       from: "2019-01-01",
       to: "2019-12-31",
-      note: "Repo alone. Banking and employment stay low.",
+      note: "Only the blue line. Banks and jobs stayed calm.",
     },
     {
       title: "2020",
       from: "2020-01-01",
       to: "2021-06-30",
-      note: "The March print is not the peak. Employment catches up after the break.",
+      note: "March was not the worst print. Jobs caught up after the break.",
     },
     {
       title: "2023 SVB",
       from: "2022-06-01",
       to: "2024-06-30",
-      note: "Banking rises and stays well below 2008. System data missed the one bank.",
+      note: "Banks rose, and stayed far below 2008. The broad numbers missed the one bank.",
     },
   ];
 
@@ -62,10 +62,10 @@
   const legend = document.createElement("p");
   legend.style.cssText = "font-size:13px;margin:0 0 8px";
   legend.innerHTML =
-    '<span style="color:#3b82c4">■</span> Repo ' +
-    '<span style="color:#d97706">■</span> Banking ' +
-    '<span style="color:#8b5cf6">■</span> Employment ' +
-    '<span style="color:#737373">– –</span> Composite ' +
+    '<span style="color:#3b82c4">■</span> Funding ' +
+    '<span style="color:#d97706">■</span> Banks ' +
+    '<span style="color:#8b5cf6">■</span> Jobs ' +
+    '<span style="color:#737373">– –</span> Combined ' +
     '<span style="color:#a16207">– –</span> 75';
   root.appendChild(legend);
 
@@ -125,13 +125,13 @@
     cap.style.cssText = "font-size:13px;margin:2px 0 0";
     cap.textContent =
       w.note +
-      " Highs in this window: employment " +
+      " Highs in this window: jobs " +
       fmt(highs(employment)) +
-      ", banking " +
+      ", banks " +
       fmt(highs(banking)) +
-      ", repo " +
+      ", funding " +
       fmt(highs(repo)) +
-      ", composite " +
+      ", combined " +
       fmt(highs(comp)) +
       ".";
     root.appendChild(cap);

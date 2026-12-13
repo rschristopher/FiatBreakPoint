@@ -73,8 +73,8 @@ def _claims_caption() -> str:
     same JSON as the two-economies chart, so the caption cannot drift."""
     path = DATA_JSON / "clip_series.json"
     fallback = (
-        "*Debt claims and derivative notional, each divided by annual output. "
-        "Two panels, because the scales are not the same thing.*"
+        "*Loans and bonds, and betting contracts, each set against one year "
+        "of making things. Two pictures, because one scale would hide the loans.*"
     )
     if not path.exists():
         return fallback
@@ -103,20 +103,17 @@ def _claims_caption() -> str:
     npeak = max(notion, key=lambda row: row[1])
     e2009 = nearest(equity, "2009-01-01")
     return (
-        f"*Dollars of claims per dollar of annual output. "
-        f"Debt claims (all-sector debt securities and loans) were "
-        f"**${d1971[1]:.1f}** in the {d1971[0][:7]} print, the quarter before "
-        f"the gold window closed. "
-        f"The high in this series is **${dpeak[1]:.1f}** in {dpeak[0][:7]}. "
-        f"Latest is **${debt[-1][1]:.1f}**. The 1971 level has not returned. "
+        f"*Loans and bonds owed, per dollar of a year of making things, were "
+        f"**${d1971[1]:.1f}** in {d1971[0][:7]}, the quarter before the dollar "
+        f"left gold. The high was **${dpeak[1]:.1f}** in {dpeak[0][:7]}. "
+        f"Latest is **${debt[-1][1]:.1f}**. The 1971 level has not come back. "
         f"The high was partly given back. "
-        f"Derivative notional starts at **${notion[0][1]:.0f}** in {notion[0][0][:4]} "
-        f"and peaked near **${npeak[1]:.0f}** in {npeak[0][:7]}. "
-        f"Latest is **${notion[-1][1]:.0f}**. Contracts were closed after the peak. "
-        f"It is not a one-way ratchet. "
-        f"Equity-market value per dollar of output is not drawn. It is a price, "
-        f"not a stock of debt. It was **${e2009[1]:.1f}** in {e2009[0][:7]} "
-        f"and **${equity[-1][1]:.1f}** at the latest print.*"
+        f"Betting contracts start at **${notion[0][1]:.0f}** per dollar in "
+        f"{notion[0][0][:4]} and peaked near **${npeak[1]:.0f}** in {npeak[0][:7]}. "
+        f"Latest is **${notion[-1][1]:.0f}**. Some were closed. This is not a "
+        f"one-way climb. Company shares are not drawn. They are a price, not "
+        f"a pile of loans. They were **${e2009[1]:.1f}** in {e2009[0][:7]} and "
+        f"**${equity[-1][1]:.1f}** at the latest print.*"
     )
 
 
@@ -172,51 +169,7 @@ above it, intervention is likely, though the Fed's own judgment decides the
 exact response (in the end, some form of money printing is really all they can
 do). Dashed vertical lines mark historical episodes.*
 
-## Options, not a finished page
-
-The score chart above is the current instrument. The blocks below are
-alternatives. None of them is adopted. Pick winners and losers.
-
-## Option A. Episode strips
-
-Same scores as the long chart, split into six windows on one 0-100 scale.
-A breakpoint is a shape. Costs a lot of vertical space.
-
-<div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
-<script type="module" src="assets/fb-episodes.mjs"></script>
-
-## Option B. Claims per dollar of output
-
-Scores fall back. This asks whether the stock of claims does. Two panels,
-because one axis would hide the debt series. It is not a one-way ratchet,
-and the caption says so.
-
-<div id="fb-ratchet" data-json="/assets/data/clip_series.json"></div>
-<script type="module" src="assets/fb-ratchet.mjs"></script>
-
-{claims_caption}
-
-## Option C. The gold window
-
-One break, as a before and an after. Not a price chart. The figures are
-already on the [breaks page](pillars/how-it-breaks.md). This adds no new
-series. It only puts the first breakpoint on the front page.
-
-<div style="border-left:4px solid #b8860b;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">Before 15 August 1971</p>
-<p style="margin:0">The dollar was convertible at $35 an ounce, a price fixed from 1934. Official gold reserves fell from 22,000 tonnes in 1949 to 8,133 tonnes in 1971. M2 grew about 7.7% a year from 1960 to 1970.</p>
-</div>
-
-<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">After</p>
-<p style="margin:0">Convertibility was suspended. It was not restored. The price floated: $190 in 1974, $850 in 1980, $2,400 and above in 2025. M2 grew about 10.5% a year from 1972 to 1980. Every dollar since is a claim that cannot be redeemed for metal.</p>
-</div>
-
-## Option E. Two economies
-
-The measured pile. One year of output under OTC notional, from 1998.
-This is already the scale argument. The question is whether it stays on
-the front page or moves to the article.
+## Two economies
 
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
@@ -254,13 +207,75 @@ conditions resembling those that forced intervention in the past are present
     - **2020 onset lagged.** The 16 March 2020 print read elevated, not
       breakpoint. The measures caught up later. September 2019 is a
       single-measure breakpoint, and the composite does catch it.
-    - **The gold panel is not a new series.** Those figures are the ones
-      already stated on the breaks page.
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 
 All inputs are public and re-computable. No forecasts, no remedies, no
 ideology.
+
+## Brainstorming
+
+Pictures that try to make the point of this page easier to see. They are
+not the measured charts above. Removing one does not change the others.
+
+## Each crisis alone
+
+The long chart squeezes every crisis into one line. Here each crisis is
+drawn by itself, on the same scale, so you can see its shape.
+
+<div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
+<script type="module" src="assets/fb-episodes.mjs"></script>
+
+## Paper against a year of making things
+
+The scores fall back after a crisis. These pictures ask whether the claims
+do. Two pictures, because one scale would hide the loans.
+
+<div id="fb-ratchet" data-json="/assets/data/clip_series.json"></div>
+<script type="module" src="assets/fb-ratchet.mjs"></script>
+
+{claims_caption}
+
+## Leaving gold
+
+One break. Before, and after. Not a price chart. The figures are already
+on the [breaks page](pillars/how-it-breaks.md).
+
+<div style="border-left:4px solid #b8860b;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">Before 15 August 1971</p>
+<p style="margin:0">The dollar could be turned in for gold at $35 an ounce, a price fixed from 1934. Official gold fell from 22,000 tonnes in 1949 to 8,133 tonnes in 1971. The money supply grew about 7.7% a year from 1960 to 1970.</p>
+</div>
+
+<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">After</p>
+<p style="margin:0">That promise was dropped. It was not put back. The price floated: $190 in 1974, $850 in 1980, $2,400 and above in 2025. The money supply grew about 10.5% a year from 1972 to 1980. Every dollar since is a claim that cannot be turned in for metal.</p>
+</div>
+
+## Plot of dirt
+
+A picture, not a measurement. One parcel. One cup of coffee. Neither
+became more of itself. The paper claims on the parcel grew. The coffee
+cost more dollars.
+
+<div style="border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">1971</p>
+<p style="margin:0">The land: $10,000. One local loan. Paid back over 30 years: $25,172. No bundle. No pledge chain. Coffee: $0.15.</p>
+</div>
+
+<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">2005</p>
+<p style="margin:0">The land: $100,000. Sold as a bond: $100,000. Pledged again, three times: $271,000. Counted in company shares: $1,500,000. Borrowed against by pensions and stock loans: $2,250,000. Contracts on the payments: $1,000,000. Stack: $5,340,000, 53 times the land. Coffee: $1.85.</p>
+</div>
+
+<div style="border-left:4px solid #b45309;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">2008 and 2020</p>
+<p style="margin:0">The stack froze. Rather than let it burn, the Federal Reserve printed, bought the bonds, and saved the pledge market at full price. Coffee: $4.50.</p>
+</div>
+
+<div style="border-left:4px solid #334155;padding:8px 12px;margin:8px 0">
+<p style="margin:0 0 4px;font-weight:600">2026</p>
+<p style="margin:0">The land: $500,000, in cheaper dollars. Loans: $1,140,000. Bond: $500,000. Pledge chain: $1,350,000. Company shares: $9,000,000. Pension and stock loans: $13,500,000. Contracts: $5,000,000. Stack: $30,490,000, 3,049 times the 1971 land. Coffee: $6.50 to $10.</p>
+</div>
 """
     (DOCS / "index.md").write_text(index_md)
 

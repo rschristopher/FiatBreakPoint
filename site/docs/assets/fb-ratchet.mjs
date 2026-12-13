@@ -117,7 +117,7 @@
             min: 0,
             title: {
               display: true,
-              text: "Per dollar of annual output",
+              text: "Per dollar of a year of making things",
               color: tick(),
               font: { size: 11 },
             },
@@ -133,12 +133,12 @@
   const debt = pairs("credit_tn");
   const notion = pairs("bis_notional_tn");
   const charts = [
-    panel("Debt claims", debt, [
+    panel("Loans and bonds", debt, [
       { date: "1971-08-15", label: "1971" },
       { date: "2008-09-15", label: "2008" },
       { date: "2020-03-16", label: "2020" },
     ]),
-    panel("Derivative notional", notion, [
+    panel("Betting contracts", notion, [
       { date: "2008-09-15", label: "2008" },
       { date: "2020-03-16", label: "2020" },
     ]),
