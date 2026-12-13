@@ -184,6 +184,7 @@ scale; [when fiat broke](pillars/how-it-breaks.md) -- the five breakpoints
 and the terminal failures each one narrowly averted.
 
 ??? warning "Limitations: read before drawing conclusions"
+
     - **Repo history starts December 2002.** That is the first reserve-balance
       print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
       The September 2019 repo crisis is scored via a reserve-drain proxy.

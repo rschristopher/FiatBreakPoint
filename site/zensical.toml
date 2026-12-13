@@ -67,6 +67,7 @@ attr_list = {}
 def_list = {}
 md_in_html = {}
 pymdownx.betterem = {}
+pymdownx.details = {}
 pymdownx.tilde = {}
 tables = {}
 toc = { permalink = true }
