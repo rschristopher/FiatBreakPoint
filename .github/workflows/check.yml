@@ -16,9 +16,11 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: |
-          pip install pandas
-          pip install zensical==0.1.6
+          pip install pandas zensical==0.1.6
       - name: Run site checks
-        run: python pipeline/check_site.py
+        run: |
+          # run checks with the workflow venv: zensical is importable,
+          # and site.py needs pandas
+          python pipeline/check_site.py
       - name: Check live site
         run: python pipeline/check_site.py --live

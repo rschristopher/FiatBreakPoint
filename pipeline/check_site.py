@@ -67,10 +67,15 @@ def check_deterministic() -> None:
 
 def check_build() -> None:
     print("[2] zensical build reports no issues")
-    r = subprocess.run(
-        ["uvx", "zensical", "build", "--clean"],
-        capture_output=True, text=True, cwd=ROOT / "site",
-    )
+    # prefer uvx (local dev); fall back to an installed zensical (CI)
+    try:
+        cmd = ["uvx", "zensical", "build", "--clean"]
+        r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT / "site")
+        if r.returncode != 0 and "command not found" in (r.stderr or "").lower():
+            raise FileNotFoundError("uvx")
+    except FileNotFoundError:
+        cmd = [sys.executable, "-m", "zensical", "build", "--clean"]
+        r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT / "site")
     out = r.stdout + r.stderr
     if r.returncode != 0:
         fail(f"zensical build exited {r.returncode}: {out[-400:]}")
