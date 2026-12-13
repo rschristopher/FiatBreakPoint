@@ -67,15 +67,6 @@ ideology.
 
 ## Brainstorming
 
-## Each crisis alone
-
-Each time the claims broke, the Federal Reserve was forced to act. The
-paper was not allowed to clear. Each panel is a named crisis and the Fed's
-forced response, on its own timeline.
-
-<div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
-<script type="module" src="assets/fb-episodes.mjs"></script>
-
 ## Plot of dirt
 
 <div style="border-left:4px solid #16a34a;padding:8px 12px;margin:12px 0">
