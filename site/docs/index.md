@@ -4,14 +4,18 @@
 **22.6 / 100 — BENIGN** (as of 2026-12-11)
 
 Measured conditions under which the Federal Reserve has been forced to
-intervene. Not a forecast. A measurement. Three measures, each mapping
-public data to a 0-100 risk score. The composite is a noisy-OR trigger
-probability (repo 0.9, banking 0.7, employment 0.6): it reads high when ANY
-measure is in trigger territory, because the Fed has been forced to act on
-single-measure crises (Sept 2019 repo, Mar 2023 SVB). Bands: &lt;25 benign,
-25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions. A high score means
-conditions resembling those that forced intervention in the past are present
--- nothing more, and nothing less.
+intervene. Not a forecast. A measurement.
+
+## The score
+
+Three measures, each mapping public data to a 0-100 risk score. The
+composite is a noisy-OR trigger probability (repo 0.9, banking 0.7,
+employment 0.6): it reads high when ANY measure is in trigger territory,
+because the Fed has been forced to act on single-measure crises (Sept 2019
+repo, Mar 2023 SVB). Bands: &lt;25 benign, 25-50 watch, 50-75 elevated,
+&gt;=75 breakpoint conditions. A high score means conditions resembling those
+that forced intervention in the past are present -- nothing more, and nothing
+less.
 
 | Measure | Score |
 |---|---|
@@ -27,19 +31,39 @@ conditions resembling those that forced intervention in the past are present
 yellow line at 75 marks where the Fed has been forced to respond. Dashed
 lines mark those episodes. The funding line starts in December 2002.*
 
-## Why these measures: two economies
+??? warning "Limitations of the score"
 
-The three measures track where the claims break, because the economy is
-two economies. One is the **real economy**: goods and services -- people
-working, paying their bills, making things. The other is the **fiat
-economy**: financialization, rehypothecation chains, derivatives, claims on
-claims -- now orders of magnitude larger than the real economy it rests on.
-Every business, every house, every cup of coffee: each one wrapped in layers
-of claims that cannot all be honored at once, because the same collateral
-backs each of them again. The measures watch the three places where the fiat
-economy's claims meet reality and force the Fed's hand: the funding market
-that keeps the claims liquid, the banks holding the collateral, and the
-employment that pays for it all.
+    - **Repo history starts December 2002.** That is the first reserve-balance
+      print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
+      The September 2019 repo crisis is scored via a reserve-drain proxy.
+      Before December 2002 the repo line is omitted, not scored as zero.
+    - **Banking scores are conservative.** System aggregates from FDIC call
+      reports understate individual-bank stress; idiosyncratic failures can
+      precede system-level deterioration.
+    - **No CRE price data.** Office price indices and CMBS delinquency are
+      proprietary; we proxy with construction concentration and C&I
+      delinquency.
+    - **Employment data is real-time vintage.** The Sahm Rule is scored as
+      first published, not as revised.
+    - **2020 onset lagged.** The 16 March 2020 print read elevated, not
+      breakpoint. The measures caught up later. September 2019 is a
+      single-measure breakpoint, and the composite does catch it.
+    - **Thresholds are calibrated, not proven.** Anchored on four historical
+      episodes. The model can be -- and may yet be -- wrong.
+
+## Why the score matters: two economies
+
+The three measures watch the places where claims break. They matter because
+the economy is two economies. One is the **real economy**: goods and services
+-- people working, paying their bills, making things. The other is the
+**fiat economy**: financialization, rehypothecation chains, derivatives,
+claims on claims -- now orders of magnitude larger than the real economy it
+rests on. Every business, every house, every cup of coffee: each one wrapped
+in layers of claims that cannot all be honored at once, because the same
+collateral backs each of them again. The measures watch the three places
+where the fiat economy's claims meet reality and force the Fed's hand: the
+funding market that keeps the claims liquid, the banks holding the
+collateral, and the employment that pays for it all.
 
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
@@ -60,26 +84,6 @@ which it becomes unavoidable. The essays are where the argument lives:
 [the real economy vs. the fiat economy](pillars/real-vs-fiat.md) -- the
 scale; [when fiat broke](pillars/how-it-breaks.md) -- the five breakpoints
 and the terminal failures each one narrowly averted.
-
-??? warning "Limitations: read before drawing conclusions"
-
-    - **Repo history starts December 2002.** That is the first reserve-balance
-      print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
-      The September 2019 repo crisis is scored via a reserve-drain proxy.
-      Before December 2002 the repo line is omitted, not scored as zero.
-    - **Banking scores are conservative.** System aggregates from FDIC call
-      reports understate individual-bank stress; idiosyncratic failures can
-      precede system-level deterioration.
-    - **No CRE price data.** Office price indices and CMBS delinquency are
-      proprietary; we proxy with construction concentration and C&I
-      delinquency.
-    - **Employment data is real-time vintage.** The Sahm Rule is scored as
-      first published, not as revised.
-    - **2020 onset lagged.** The 16 March 2020 print read elevated, not
-      breakpoint. The measures caught up later. September 2019 is a
-      single-measure breakpoint, and the composite does catch it.
-    - **Thresholds are calibrated, not proven.** Anchored on four historical
-      episodes. The model can be -- and may yet be -- wrong.
 
 All inputs are public and re-computable. No forecasts, no remedies, no
 ideology.
