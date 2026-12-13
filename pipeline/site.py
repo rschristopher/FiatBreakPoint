@@ -143,19 +143,29 @@ def main() -> None:
 
 **{latest['composite']} / 100 — {band}** (as of {latest['as_of']})
 
+<div style="max-width:720px">
+<canvas id="fb-chart" data-json="assets/data/chart_data.json{v_chart_data}" height="180"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script type="module" src="assets/fb-chart.mjs{v_fb_chart}"></script>
+
 Measured conditions under which the Federal Reserve has been forced to
 intervene. Not a forecast. A measurement.
 
 ## Forced Interventions
 
-Three measures, each mapping public data to a 0-100 risk score. The
-composite is a noisy-OR trigger probability (repo 0.9, banking 0.7,
-employment 0.6): it reads high when ANY measure is in trigger territory,
-because the Fed has been forced to act on single-measure crises (Sept 2019
-repo, Mar 2023 SVB). Bands: &lt;25 benign, 25-50 watch, 50-75 elevated,
-&gt;=75 breakpoint conditions. A high score means conditions resembling those
-that forced intervention in the past are present -- nothing more, and nothing
-less.
+The score above is one number, but it is built from three. Each of the
+three measures tracks a place where the claims of the fiat economy meet
+reality, and each has, at some point, pushed the Federal Reserve into an
+intervention it did not want and could not avoid. The repo measure watches
+the overnight funding market -- the plumbing that keeps the claim structure
+liquid. The banking measure watches the balance sheets holding the
+collateral. The employment measure watches the wages that pay for it all.
+When any one of them enters trigger territory, the Fed has historically
+stepped in, because the alternative -- letting the claims clear -- has never
+been allowed.
+
+The current reading, as of {latest['as_of']}:
 
 | Measure | Score |
 |---|---|
@@ -163,26 +173,20 @@ less.
 | Banking / CRE wall | {latest['v1_banking']} |
 | Employment trap door | {latest['v3_employment']} |
 
-<div style="max-width:720px">
-<canvas id="fb-chart" data-json="assets/data/chart_data.json{v_chart_data}" height="180"></canvas>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="assets/fb-chart.mjs{v_fb_chart}"></script>
+<canvas id="fb-measures-chart" data-json="assets/data/chart_data.json{v_chart_data}" height="260"></canvas>
+<script type="module" src="assets/fb-measures.mjs{v_fb_measures}"></script>
 
-*The composite score, weekly from 1991. Marked episodes are where the Fed
-was forced to act. The yellow line at 75 marks where the Fed has
-historically been forced to respond.*
+*The three measures over time, weekly. The composite above is a noisy-OR
+trigger probability (repo 0.9, banking 0.7, employment 0.6): it reads high
+when ANY measure is in trigger territory, because the Fed has been forced to
+act on single-measure crises -- September 2019 repo, March 2023 SVB. Bands:
+&lt;25 benign, 25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions. A high
+score means conditions resembling those that forced intervention in the past
+are present -- nothing more, and nothing less. Click a name in the legend to
+show or hide a line. The funding line starts in December 2002, the first
+reserve-balance print.*
 
-???+ info "The Three Measures"
-
-    <canvas id="fb-measures-chart" data-json="assets/data/chart_data.json{v_chart_data}" height="260"></canvas>
-    <script type="module" src="assets/fb-measures.mjs{v_fb_measures}"></script>
-
-    *The composite is built from these three lines. Click a name in the
-    legend to show or hide it. The funding line starts in December 2002,
-    the first reserve-balance print.*
-
-??? warning "Limitations of the score"
+??? warning "Limitations"
 
     - **Repo history starts December 2002.** That is the first reserve-balance
       print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
