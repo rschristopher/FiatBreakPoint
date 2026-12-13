@@ -181,6 +181,22 @@ def check_generated_headers() -> None:
 
 # --- 7. live site (optional) ----------------------------------------------------
 
+def _fetch(url: str, timeout: int = 20) -> bytes:
+    """Fetch a URL, retrying once. GitHub Pages edge nodes occasionally
+    serve a stale empty body right after a deploy; a second attempt
+    against a different edge usually returns the real content."""
+    last = b""
+    for _ in range(2):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as resp:
+                last = resp.read()
+            if last:
+                return last
+        except Exception:  # noqa: BLE001
+            pass
+    return last
+
+
 def check_live(base: str = "https://fiatbreakpoint.com") -> None:
     print(f"[7] live site serves content ({base})")
     targets = [
@@ -190,23 +206,23 @@ def check_live(base: str = "https://fiatbreakpoint.com") -> None:
     ]
     for t in targets:
         url = base + t
-        try:
-            with urllib.request.urlopen(url, timeout=20) as resp:
-                body = resp.read()
-            if len(body) == 0:
-                fail(f"{url} returned an empty body")
-            elif t.endswith(".json"):
+        body = _fetch(url)
+        if len(body) == 0:
+            fail(f"{url} returned an empty body (twice)")
+        elif t.endswith(".json"):
+            try:
                 json.loads(body)
-                ok(f"{t} {len(body)} bytes")
-            elif t.endswith(".html") or t == "/":
-                if b"<html" not in body[:500].lower():
-                    fail(f"{url} does not look like HTML")
-                else:
-                    ok(f"{t} {len(body)} bytes")
+            except json.JSONDecodeError as e:
+                fail(f"{url} is not valid JSON: {e}")
+                continue
+            ok(f"{t} {len(body)} bytes")
+        elif t.endswith(".html") or t == "/":
+            if b"<html" not in body[:500].lower():
+                fail(f"{url} does not look like HTML")
             else:
                 ok(f"{t} {len(body)} bytes")
-        except Exception as e:  # noqa: BLE001
-            fail(f"{url}: {e}")
+        else:
+            ok(f"{t} {len(body)} bytes")
 
 
 def main() -> int:
