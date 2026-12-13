@@ -4,14 +4,12 @@ Builds site/docs/assets/data/clip_series.json for the home-page chart and
 the real-vs-paper pillar. The chart itself is drawn by
 site/docs/assets/fb-clip-chart.mjs.
 
-The picture follows the article. Nominal $tn:
+The chart draws from 1998, the first BIS print. Nominal $tn:
 
-  bottom band: one year of US output (nominal GDP). Gold before 1971-07,
-               green after.
+  bottom band: one year of US output (nominal GDP), in green.
   top band:    global OTC derivatives notional, the claim structure.
-               BIS statistics begin in 1998. Before that the chart shows
-               only output, and the caption says the claims are older
-               than the series.
+
+Earlier GDP stays in the JSON and is not drawn.
 
 Debt and equity series are still written into the JSON for reference.
 They are not chart layers. The article does not define them as the

@@ -34,8 +34,8 @@ def _clip_caption() -> str:
     path = DATA_JSON / "clip_series.json"
     link = "[Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md)."
     fallback = (
-        "*Nominal dollars. Bottom band: one year of US output, gold before 1971 "
-        "and green after. The filled area above it is OTC derivatives notional. "
+        "*Nominal dollars, from 1998. Bottom band: one year of US output. "
+        "The filled area above it is OTC derivatives notional. "
         f"{link}*"
     )
     if not path.exists():
@@ -50,11 +50,10 @@ def _clip_caption() -> str:
     gdp = clip["gdp_tn"][last]
     bis = clip["bis_notional_tn"][last]
     return (
-        "*Nominal trillions of dollars. Bottom band: one year of US output, "
-        "gold while the dollar was convertible, green after 1971. "
+        "*Nominal trillions of dollars, from 1998, when the BIS series begins. "
+        "Bottom band: one year of US output. "
         "The filled area stacked on it is the paper economy in this article: "
         "global OTC derivatives notional, the face value of contracts on future payments. "
-        "BIS statistics begin in 1998. That is a hole in the data, not the birth of the claims. "
         f"Latest print: output **${gdp:.0f}tn** a year, notional **${bis:.0f}tn**. "
         f"{link}*"
     )

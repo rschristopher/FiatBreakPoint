@@ -12,25 +12,20 @@ central bank's hand.
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Nominal trillions of dollars, 1947-present. Bottom band: one year of
-US output. **Gold** while the dollar was convertible, **green** after
-the gold window closes in 1971. The filled area stacked on that band is
-the paper economy as defined below: global OTC derivatives notional,
-the face value of contracts on future payments. The BIS series begins
-in 1998. Before that the chart shows only output. The empty space is a
-hole in the statistics, not a claim that the paper economy began in
-1998. Vertical markers: the gold window, Lehman, emergency QE.*
+*Nominal trillions of dollars, from 1998, when the BIS series begins.
+Bottom band: one year of US output. The filled area stacked on that
+band is the paper economy as defined below: global OTC derivatives
+notional, the face value of contracts on future payments. Vertical
+markers: Lehman, emergency QE.*
 
 As of the latest print:
 
 - The real economy produces **$33 trillion** a year. That is the bottom
-  band. In 1959 it produced about **$0.5 trillion**. On this scale the
-  early years are a thin strip, because the claim structure above them
-  is measured in the hundreds of trillions.
+  band.
 - The paper layer on top of it is **$952 trillion** of OTC derivatives
-  notional. It is face value, not cash that would change hands. The
-  first BIS print, in 1998, was already **$72 trillion** against about
-  **$9 trillion** of annual output.
+  notional. It is face value, not cash that would change hands. At the
+  first print, in 1998, notional was already **$72 trillion** against
+  about **$9 trillion** of annual output.
 
 Debt owed and the market price of corporate equity are not this layer.
 A mortgage, a Treasury bond, and a share of a company are claims on
@@ -152,11 +147,10 @@ Honesty requires the negatives:
   The figure measures the size of the claim structure, not the size of
   the hole if it all unwinds at once.
 - **The chart is one comparison.** Annual US output against OTC
-  derivatives notional. It leaves out repo outstanding, rehypothecated
-  collateral, and exchange-traded derivatives. The empty years before
-  1998 are missing statistics, not a measured zero. Total financial
-  assets of US households exceed $160tn (Fed Z.1). That is a different
-  measurement.
+  derivatives notional, from 1998. It leaves out repo outstanding,
+  rehypothecated collateral, and exchange-traded derivatives. Total
+  financial assets of US households exceed $160tn (Fed Z.1). That is a
+  different measurement.
 - **GDP is not welfare.** Nominal output includes financial services,
   which are partly claim-processing. Real output -- goods, services,
   infrastructure -- is smaller still. The real economy is smaller than
