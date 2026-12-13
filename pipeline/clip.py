@@ -1,24 +1,23 @@
-"""Two-economies chart data: real output vs. paper claims, nominal USD.
+"""Two-economies chart data: one year of US output vs. the claim structure.
 
 Builds site/docs/assets/data/clip_series.json for the home-page chart and
-the real-vs-paper pillar.
+the real-vs-paper pillar. The chart itself is drawn by
+site/docs/assets/fb-clip-chart.mjs.
 
-Stacked layers (bottom to top, $tn):
-  1. Real economy: nominal GDP (FRED: GDP, quarterly, from 1947)
-  2. Paper money: M2 money stock (FRED: M2SL, monthly, from 1959)
-  3. Government debt: federal public debt (FRED: GFDEBTN, monthly, from 1966)
-  4. Private claims: household corporate equity + mutual fund shares,
-     market value (FRED: BOGZ1LM193064105Q, quarterly, from 1987)
+What the chart plots, in units of one year of US nominal GDP:
 
-Right axis (log, $tn):
-  5. Global OTC derivatives notional (BIS WS_OTC_DERIV2, semi-annual, 1998)
+  bottom band: GDP = 1. Gold before 1971-07, green after.
+  top band:    global OTC derivatives notional / that same GDP.
 
-The real economy is shown in two zones: pre-1971 (gold-backed dollar,
-rendered gold-colored) and post-1971 (fiat, rendered green). The paper
-layers stack on top of both in a white/grey family.
+M2, federal debt, and household equity are still written into the JSON.
+They are context for the essay. They are not chart layers: they overlap
+each other, equity is a claim on real firms, and stacking them under the
+notional made the picture unreadable.
 
-The chart starts 1959 (M2 data begins). A vertical marker at 1971 notes
-the Nixon gold-window closure.
+Notional is face value (BIS outstanding, net-net), not cash that would
+change hands. Component arrays are the BIS risk-category partition of
+that total (interest rate, FX, credit, equity-linked, commodity, other)
+and are there for the tooltip. They sum to the published total.
 """
 from __future__ import annotations
 
@@ -95,8 +94,22 @@ def fetch_gold() -> pd.Series:
     return spliced
 
 
-def fetch_bis_notional() -> pd.Series:
-    """BIS OTC derivatives, outstanding notional, all dealers, $tn."""
+# BIS risk-category partition of the published world total. "Foreign
+# exchange" excludes the "including gold" double-count; "Commodities" is
+# the single commodities row, not the metal sub-rows. These six parts
+# sum to "Total (all risk categories)".
+BIS_RISKS = (
+    ("Total (all risk categories)", "total"),
+    ("Interest rate", "ir"),
+    ("Foreign exchange", "fx"),
+    ("Equity", "equity"),
+    ("Credit Derivatives", "credit"),
+    ("Commodities", "commodity"),
+    ("Other derivatives", "other"),
+)
+
+
+def _load_bis_table() -> pd.DataFrame:
     cache = RAW / "bis_otc_deriv.csv"
     if not cache.exists():
         RAW.mkdir(parents=True, exist_ok=True)
@@ -109,27 +122,54 @@ def fetch_bis_notional() -> pd.Series:
             with z.open("WS_OTC_DERIV2_csv_col.csv") as f:
                 cache.write_bytes(f.read())
         zip_path.unlink()
+    return pd.read_csv(cache, low_memory=False)
 
-    df = pd.read_csv(cache, low_memory=False)
-    df = df[
+
+def fetch_bis() -> pd.DataFrame:
+    """BIS OTC outstanding notional by risk category, $tn, semi-annual.
+
+    Filters match the published world total: all instruments, all
+    counterparties, all currencies, all maturities, net-net basis.
+    """
+    df = _load_bis_table()
+    mask = (
         (df["Measure"] == "Outstanding - notional amounts")
         & (df["Instrument"] == "Total (all instruments)")
-        & (df["Risk category"] == "Total (all risk categories)")
         & (df["Counterparty sector"] == "Total (all counterparties)")
         & (df["Counterparty country"] == "All countries")
-    ]
+        & (df["Reporting country"] == "All countries")
+        & (df["Currency leg 1"] == "Total (all currencies)")
+        & (df["Currency leg 2"] == "Total (all currencies)")
+        & (df["Maturity"] == "Total (all maturities)")
+        & (df["Underlying risk sector"] == "Total (all sectors)")
+        & (df["Execution method"] == "Total (all methods)")
+        & (df["Basis"] == "Net - net")
+    )
+    sub = df.loc[mask]
     period_cols = [c for c in df.columns if len(c) == 7 and c[:4].isdigit() and "-" in c]
-    row = df.iloc[0]
-    vals = {}
-    for c in period_cols:
-        v = row[c]
-        if pd.notna(v) and v != "":
-            year, half = c.split("-")
-            month = "01" if half == "S1" else "07"
-            vals[f"{year}-{month}-01"] = float(v) / 1e6  # $mm -> $tn
-    s = pd.Series(vals, dtype=float)
-    s.index = pd.to_datetime(s.index)
-    return s.sort_index()
+    frames = {}
+    for label, key in BIS_RISKS:
+        rows = sub[sub["Risk category"] == label]
+        if len(rows) != 1:
+            raise RuntimeError(f"Expected one BIS row for {label!r}, found {len(rows)}")
+        row = rows.iloc[0]
+        vals = {}
+        for c in period_cols:
+            v = row[c]
+            if pd.notna(v) and v != "":
+                year, half = c.split("-")
+                month = "01" if half == "S1" else "07"
+                vals[f"{year}-{month}-01"] = float(v) / 1e6  # $ millions -> $tn
+        s = pd.Series(vals, dtype=float)
+        s.index = pd.to_datetime(s.index)
+        frames[key] = s.sort_index()
+    out = pd.DataFrame(frames).sort_index()
+    parts = ["ir", "fx", "equity", "credit", "commodity", "other"]
+    resid = (out["total"] - out[parts].sum(axis=1)).abs()
+    bad = resid[resid > 0.05]  # $50bn; the partition should match to rounding
+    if len(bad):
+        raise RuntimeError(f"BIS risk categories do not sum to the published total:\n{bad}")
+    return out
 
 
 def main() -> None:
@@ -139,7 +179,7 @@ def main() -> None:
     m2 = fetch_fred("M2SL")                    # $bn, monthly, 1959-
     fed_debt = fetch_fred("GFDEBTN")           # $mm, monthly, 1966-
     equity = fetch_fred("BOGZ1LM193064105Q")   # $mm, quarterly, 1987-
-    bis = fetch_bis_notional()                 # $tn, semi-annual, 1998-
+    bis = fetch_bis()                          # $tn by risk category, semi-annual, 1998-
     gold = fetch_gold()                        # $/oz, quarterly, 1959-
 
     idx = pd.date_range(START, gdp.index.max(), freq="QS")
@@ -159,7 +199,7 @@ def main() -> None:
     m2_q = align(m2)                   # $bn
     debt_q = align(fed_debt, True)     # $mm, 0 before 1966
     eq_q = align(equity, True)         # $mm, 0 before 1987
-    bis_q = align(bis)                 # $tn, NaN before 1998
+    bis_q = {col: align(bis[col]) for col in bis.columns}  # $tn, NaN before 1998
     gold_q = align(gold)               # $/oz
 
     # All in nominal $tn (gold pricing removed: dividing by a falling gold
@@ -168,9 +208,11 @@ def main() -> None:
     m2_tn = m2_q / 1000            # $bn -> $tn
     debt_tn = debt_q / 1e6         # $mm -> $tn
     eq_tn = eq_q / 1e6             # $mm -> $tn
-    bis_tn = bis_q                 # already $tn
 
-    # Claims-to-GDP ratio.
+    def opt(s: pd.Series, nd: int) -> list:
+        return [None if pd.isna(x) else round(float(x), nd) for x in s]
+
+    # Household equity / GDP. Kept for the essay; not a chart layer.
     ratio = (eq_tn / gdp_tn).replace([float("inf")], None)
 
     payload = {
@@ -179,7 +221,13 @@ def main() -> None:
         "m2_tn": [round(float(x), 3) for x in m2_tn],
         "fed_debt_tn": [round(float(x), 3) for x in debt_tn],
         "equity_tn": [round(float(x), 2) for x in eq_tn],
-        "bis_notional_tn": [None if pd.isna(x) else round(float(x), 1) for x in bis_tn],
+        "bis_notional_tn": opt(bis_q["total"], 1),
+        "bis_ir_tn": opt(bis_q["ir"], 1),
+        "bis_fx_tn": opt(bis_q["fx"], 1),
+        "bis_credit_tn": opt(bis_q["credit"], 1),
+        "bis_equity_tn": opt(bis_q["equity"], 1),
+        "bis_commodity_tn": opt(bis_q["commodity"], 1),
+        "bis_other_tn": opt(bis_q["other"], 1),
         "ratio": [None if pd.isna(x) else round(float(x), 3) for x in ratio],
         "events": [
             {"date": "1971-08-15", "label": "Gold window closes"},
@@ -191,7 +239,8 @@ def main() -> None:
             "m2": "M2 money stock, monthly ($bn). FRED: M2SL (Fed).",
             "fed_debt": "Federal public debt, monthly ($mm). FRED: GFDEBTN (Treasury).",
             "equity": "Household holdings of corporate equities and mutual fund shares, market value, quarterly ($mm). Fed Z.1 Financial Accounts L.193 (FRED: BOGZ1LM193064105Q).",
-            "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS semi-annual OTC derivatives statistics, bulk dataset WS_OTC_DERIV2 (data.bis.org). Forward-filled between semi-annual prints.",
+            "notional": "OTC derivatives outstanding notional, global, semi-annual ($tn). BIS WS_OTC_DERIV2, all instruments, all counterparties, all currencies, all maturities, net-net. Forward-filled between semi-annual prints.",
+            "notional_parts": "Same BIS total split by risk category: interest rate, foreign exchange (excluding the gold double-count), credit derivatives, equity-linked, commodities, other. The parts sum to bis_notional_tn.",
         },
     }
     (OUT / "clip_series.json").write_text(json.dumps(payload))
@@ -201,7 +250,8 @@ def main() -> None:
     print(
         f"latest ($tn): GDP {payload['gdp_tn'][last]} | "
         f"M2 {payload['m2_tn'][last]} | debt {payload['fed_debt_tn'][last]} | "
-        f"equity {payload['equity_tn'][last]} | BIS notional {payload['bis_notional_tn'][last]}"
+        f"equity {payload['equity_tn'][last]} | BIS notional {payload['bis_notional_tn'][last]} "
+        f"(ir {payload['bis_ir_tn'][last]}, fx {payload['bis_fx_tn'][last]})"
     )
 
 

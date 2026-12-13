@@ -8,39 +8,55 @@ central bank's hand.
 
 ## The chart
 
-<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json" height="320"></canvas>
+<canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="assets/fb-clip-chart.mjs"></script>
+<script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Stacked, 1959-present, nominal trillions of dollars, on a single
-shared dollar axis. Bottom layer: the real economy -- nominal GDP,
-everything the country actually produces in a year. It is shown in two
-zones: **gold-backed** (gold color, before 1971) and **fiat** (green,
-after the gold window closes). Stacked on top, in a white/grey family:
-M2 money, federal public debt, household corporate-equity and
-mutual-fund claims -- one burden, pressing down. The grey dashed line
-is global OTC derivatives notional, on the same axis: it is not stacked
-(its $950tn would flatten the stack into nothing), but sharing one
-scale is the point -- the claim structure towers over the real economy
-on the same ruler. Vertical markers: the gold window closing in 1971,
-Lehman, emergency QE.*
+*One year of US output is the bottom band, 1959-present. The unit is
+that year of output, so the real economy is always height 1: **gold**
+while the dollar was convertible, **green** after the gold window
+closes in 1971. The filled area stacked on that band is the paper
+claim structure: global OTC derivatives notional divided by the same
+year's GDP. Latest print: the band on top is **29x** the band on the
+bottom ($952tn of contracts on $33tn of annual output). About
+four-fifths of the notional is interest-rate contracts; most of the
+rest is foreign exchange. BIS statistics begin in 1998, which is why
+the area above the band is empty before then. Vertical markers: the
+gold window, Lehman, emergency QE.*
 
 As of the latest print:
 
-- The real economy produces roughly **$33 trillion** a year.
-- The paper stack on top of it -- M2 ($23tn) + federal debt ($39tn) +
-  household equity and fund claims ($64tn) -- totals about **$127
-  trillion**, roughly **3.8x** annual output.
-- Global OTC derivatives notional -- contracts whose entire purpose is
-  to bet on or transfer the risk of future payments -- stand above
-  **$950 trillion**, roughly **29x** annual US output alone.
+- The real economy produces **$33 trillion** a year. On this chart that
+  is the entire bottom band.
+- The paper layer on top of it is global OTC derivatives notional,
+  **$952 trillion**, **29x** annual US output. At the first print, in
+  1998, it was 8x. It peaked near 46x in 2011.
+- Of that notional, about **$749tn** is interest-rate contracts and
+  about **$171tn** is foreign exchange. Credit, equity-linked, and
+  commodity contracts together are about **$31tn** -- roughly one more
+  year of output, sitting inside the same claim structure.
+- M2 ($23tn), federal debt ($39tn), and household equity and fund
+  claims ($64tn) are **not on the chart**. Added up they are about
+  **3.8x** annual output, but they are not one pile and they are not
+  repo chains. Money, a government liability, and the market price of
+  real firms overlap. Stacking them under a derivatives line was the
+  picture that could not be read.
 
-The chart starts in 1959, when the dollar was still convertible to gold
-at $35/oz. Watch the stack: GDP grows slowly and steadily. The paper
-layers grow faster with every decade. The steps up in 2008-09 and 2020
-are the balance sheet expanding to absorb the unwind. The derivative
-line -- same axis, no second scale -- is the part nobody can see: a
-claim structure two orders of magnitude above the entire paper stack.
+The real band does not grow on this chart. It is always one year of
+output. What changes is how many years of output the claim structure
+stands on. A dollar axis cannot show that: $33tn under $952tn is a
+rounding error, and the gold-backed years disappear entirely. The
+often-cited "about 10x" was roughly true of US output in the late
+1990s (8x in 1998, 9x in 2000), and it is still the right order of
+magnitude against *world* output. Against US output today the multiple
+is 29x. This chart uses US output because the 1971 break is a dollar
+event.
+
+Repo chains -- the same collateral pledged again -- are not a layer
+here. There is no public series, comparable across decades, for how
+many times the same Treasury is reused. The notional is the part of
+that claim structure that is actually measured. It is face value, not
+the cash that would change hands if the contracts closed.
 
 ## What "paper economy" means, precisely
 
@@ -149,15 +165,17 @@ the conditions under which this meeting becomes unavoidable.
 
 Honesty requires the negatives:
 
-- **Notional is not exposure.** The $950tn figure is face value of
+- **Notional is not exposure.** The $952tn figure is face value of
   payment streams, not net risk. Gross market values are far smaller.
   The figure measures the size of the claim structure, not the size of
   the hole if it all unwinds at once.
-- **The stack is not the whole paper economy.** M2, federal debt, and
-  household equity exclude corporate debt, mortgage claims, the
-  interbank layer, and foreign holdings of US assets. Total financial
-  assets of US households exceed $160tn (Fed Z.1). The chart shows the
-  largest marked slices, not the total.
+- **The chart is one comparison, not a census of paper.** It is OTC
+  derivatives notional over one year of US GDP. It leaves out repo
+  outstanding, rehypothecated collateral, and exchange-traded
+  derivatives. M2, federal debt, and household equity are discussed
+  above and left off the picture: they overlap, and equity is a claim
+  on real firms. Total financial assets of US households exceed $160tn
+  (Fed Z.1). That is a different measurement.
 - **GDP is not welfare.** Nominal output includes financial services,
   which are partly claim-processing. Real output -- goods, services,
   infrastructure -- is smaller still. The real economy is smaller than

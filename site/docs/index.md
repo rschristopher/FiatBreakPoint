@@ -26,15 +26,10 @@ historical episodes.*
 
 ## Two economies
 
-<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json" height="320"></canvas>
-<script type="module" src="assets/fb-clip-chart.mjs"></script>
+<canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
+<script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Nominal trillions, 1959-present. The real economy (GDP, bottom layer) shown
-in two zones: gold-backed dollar before 1971 (gold color), fiat after (green).
-The paper economy stacked on top in a white/grey family: M2 money, federal
-debt, household equity and fund claims -- one burden pressing down. Grey
-dashed line, right axis (log scale): global OTC derivatives notional. [Full
-article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
+*Bottom band: the real economy, one year of US output, 1959-present. Gold while the dollar was convertible, green after 1971. The filled area stacked on that band is the paper claim structure: global OTC derivatives notional, in the same unit. Latest print: real output **$33tn** a year, paper claims **$952tn**, **29x** annual output. About 79% of that notional is interest-rate contracts; most of the rest is foreign exchange. Notional is face value, not cash that would change hands. The series begins in 1998. M2, federal debt, and equity are a different pile and are not drawn here. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
 
 ## How to read this
 
