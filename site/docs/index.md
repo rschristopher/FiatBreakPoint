@@ -77,10 +77,10 @@ where the fiat economy's claims meet reality and force the Fed's hand: the
 funding market that keeps the claims liquid, the banks holding the
 collateral, and the employment that pays for it all.
 
-<div style="max-width:720px">
-<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json?v=ec86e6023c" height="460"></canvas>
+<div style="max-width:720px;position:relative;height:300px">
+<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json?v=ec86e6023c"></canvas>
 </div>
-<script type="module" src="assets/fb-clip-chart.mjs?v=b4de2990cc"></script>
+<script type="module" src="assets/fb-clip-chart.mjs?v=b0c50f4218"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, fiat-economy OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the fiat economy](pillars/real-vs-fiat.md).*
 
