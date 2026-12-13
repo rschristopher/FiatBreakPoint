@@ -5,20 +5,6 @@
 
   const WINDOWS = [
     {
-      title: "The recession that ended with a cut that wasn't enough",
-      subtitle: "1991\u201392: jobs broke, the Fed cut, and credit stayed frozen.",
-      from: "1991-01-01",
-      to: "1992-12-31",
-      note: "Jobs broke. The Fed cut rates to restart lending.",
-    },
-    {
-      title: "The stock bust that found its way into houses",
-      subtitle: "2000\u201302: the dot-com bust showed up later, in jobs and banks.",
-      from: "2000-01-01",
-      to: "2002-11-30",
-      note: "The stock bust showed up later, in jobs and banks. The Fed cut, and the new credit went into houses.",
-    },
-    {
       title: "When banks, jobs, and funding all broke at once",
       subtitle: "2007\u201309: the Fed bought the paper rather than let it burn.",
       from: "2007-01-01",
