@@ -46,8 +46,11 @@ def ok(msg: str) -> None:
 def check_deterministic() -> None:
     print("[1] pipeline regenerates identical content")
     before = {p: p.read_bytes() for p in DOCS.rglob("*.md")}
+    # use the project venv when present (local dev), else the ambient python (CI)
+    venv_py = ROOT / ".venv" / "bin" / "python"
+    py = str(venv_py) if venv_py.exists() else sys.executable
     r = subprocess.run(
-        [str(ROOT / ".venv/bin/python"), str(ROOT / "pipeline/site.py")],
+        [py, str(ROOT / "pipeline/site.py")],
         capture_output=True, text=True, cwd=ROOT,
     )
     if r.returncode != 0:
