@@ -13,19 +13,26 @@ central bank's hand.
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins.
-Bottom band: one year of US output. The filled area stacked on that
-band is the paper economy as defined below: global OTC derivatives
-notional, the face value of contracts on future payments. Vertical
-markers: Lehman, emergency QE.*
+Bottom band: one year of US output. Stacked on it, the paper economy
+as defined below, split by BIS risk category. The parts are face value
+and sum to the outstanding notional. Vertical markers: Lehman,
+emergency QE.*
 
 As of the latest print:
 
 - The real economy produces **$33 trillion** a year. That is the bottom
   band.
-- The paper layer on top of it is **$952 trillion** of OTC derivatives
-  notional. It is face value, not cash that would change hands. At the
-  first print, in 1998, notional was already **$72 trillion** against
-  about **$9 trillion** of annual output.
+- The paper layer sums to **$952 trillion** of OTC derivatives notional.
+  It is face value, not cash that would change hands. At the first
+  print, in 1998, notional was already **$72 trillion** against about
+  **$9 trillion** of annual output.
+- **Interest rate** contracts are **$749 trillion**. **Foreign exchange**
+  contracts are **$171 trillion**.
+- **Equity-linked** derivatives are **$14 trillion**. These are contracts
+  on share prices, not the market value of companies. **Credit**
+  derivatives are **$13 trillion** (about **$69 trillion** in the first
+  half of 2008). **Commodities** are **$3 trillion**. Other contracts
+  are under **$1 trillion**.
 
 Debt owed and the market price of corporate equity are not this layer.
 A mortgage, a Treasury bond, and a share of a company are claims on

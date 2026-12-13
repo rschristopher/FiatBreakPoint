@@ -29,7 +29,7 @@ historical episodes.*
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. The filled area stacked on it is the paper economy in this article: global OTC derivatives notional, the face value of contracts on future payments. Latest print: output **$33tn** a year, notional **$952tn**. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
+*Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
 
 ## How to read this
 

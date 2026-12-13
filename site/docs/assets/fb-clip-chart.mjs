@@ -2,8 +2,9 @@
  *
  * The window opens when the BIS series of OTC derivatives notional
  * begins. Bottom band: one year of US output. Stacked on it, same
- * dollar axis: global OTC derivatives notional, the paper economy in
- * the article (face value of contracts on future payments).
+ * dollar axis: that notional split by BIS risk category. The parts
+ * sum to the published total. Equity-linked means derivatives on
+ * share prices, not the market value of firms.
  *
  * Fills are painted here. Chart.js stack order was putting output on
  * top of the claim structure and leaking one color across every layer.
@@ -34,12 +35,33 @@
   const GREEN = "#17803d";
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
-  const paperFill = () => (isDark() ? "#c5d0dc" : "#4b5563");
-  const paperLine = () => (isDark() ? "#f8fafc" : "#1e293b");
-  const inkStrong = () => (isDark() ? "#0f172a" : "#f8fafc");
+  const inkOnBand = () => (isDark() ? "#0f172a" : "#f8fafc");
+  const inkFor = (layer) => (!isDark() && layer.lightInk ? layer.lightInk : inkOnBand());
+
+  // BIS order, bottom to top. Each pair is light-mode fill, dark-mode fill.
+  const layers = [
+    { key: "bis_ir_tn", label: "Interest rate", light: "#3e4c59", dark: "#d5dde6" },
+    { key: "bis_fx_tn", label: "Foreign exchange", light: "#a9c8e8", dark: "#7eaddb", lightInk: "#0f172a" },
+    { key: "bis_equity_tn", label: "Equity-linked", light: "#6a5a86", dark: "#c4b3dc" },
+    { key: "bis_credit_tn", label: "Credit derivatives", light: "#a85b45", dark: "#e7b0a0" },
+    { key: "bis_commodity_tn", label: "Commodities", light: "#a6843b", dark: "#e4cf96" },
+    { key: "bis_other_tn", label: "Other", light: "#8b97a3", dark: "#9aabba" },
+  ];
+  const fillOf = (layer) => (isDark() ? layer.dark : layer.light);
 
   const n = dates.length;
-  const yTop = gdp.map((g, i) => (g == null || notional[i] == null ? null : g + notional[i]));
+  const parts = layers.map((layer) => raw[layer.key].slice(start).map((v) => (v == null ? 0 : v)));
+  const y0 = layers.map(() => new Array(n));
+  const y1 = layers.map(() => new Array(n));
+  for (let i = 0; i < n; i++) {
+    let y = gdp[i] == null ? 0 : gdp[i];
+    for (let k = 0; k < layers.length; k++) {
+      y0[k][i] = y;
+      y += parts[k][i];
+      y1[k][i] = y;
+    }
+  }
+  const yTop = gdp.map((g, i) => (g == null ? null : g + notional[i]));
   const peak = yTop.reduce((m, v) => (v == null ? m : Math.max(m, v)), 0);
   // Hard cap. Chart.js otherwise rounds a ~$985tn peak up to $1500 and
   // spends a third of the picture on empty headroom.
@@ -82,18 +104,17 @@
       );
       ctx.clip();
 
-      const zero = () => 0;
-      const topGdp = (i) => gdp[i];
-      band(0, n - 1, zero, topGdp, GREEN);
-
-      let run = null;
-      for (let i = 0; i <= n; i++) {
-        const on = i < n && yTop[i] != null;
-        if (on && run == null) run = i;
-        if (!on && run != null) {
-          const end = i - 1;
-          band(run, end, topGdp, (j) => yTop[j], paperFill());
-          run = null;
+      band(0, n - 1, () => 0, (i) => gdp[i], GREEN);
+      for (let k = 0; k < layers.length; k++) {
+        let run = null;
+        for (let i = 0; i <= n; i++) {
+          const on = i < n && parts[k][i] > 0 && gdp[i] != null;
+          if (on && run == null) run = i;
+          if (!on && run != null) {
+            const end = i - 1;
+            band(run, end, (j) => y0[k][j], (j) => y1[k][j], fillOf(layers[k]));
+            run = null;
+          }
         }
       }
       ctx.restore();
@@ -152,20 +173,28 @@
 
       const end = n - 1;
       if (end > 0 && yTop[end] != null) {
-        const yPaperTop = y.getPixelForValue(yTop[end]);
-        const yBase = y.getPixelForValue(gdp[end]);
         const xp = Math.min(x.getPixelForValue(dates[end]) - 8, chartArea.right - 8);
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        if (Math.abs(yBase - yPaperTop) > 28) {
-          ctx.fillStyle = inkStrong();
-          ctx.font = "bold 16px sans-serif";
-          ctx.fillText(fmtTn(notional[end]), xp, (yPaperTop + yBase) / 2 - 8);
-          ctx.font = "12px sans-serif";
-          ctx.fillText("paper claims", xp, (yPaperTop + yBase) / 2 + 12);
+        for (let k = 0; k < layers.length; k++) {
+          ctx.fillStyle = inkFor(layers[k]);
+          const topPx = y.getPixelForValue(y1[k][end]);
+          const botPx = y.getPixelForValue(y0[k][end]);
+          const height = Math.abs(botPx - topPx);
+          if (height < 22) continue;
+          const mid = (topPx + botPx) / 2;
+          if (height >= 36) {
+            ctx.font = "bold 15px sans-serif";
+            ctx.fillText(fmtTn(parts[k][end]), xp, mid - 8);
+            ctx.font = "12px sans-serif";
+            ctx.fillText(layers[k].label.toLowerCase(), xp, mid + 10);
+          } else {
+            ctx.font = "12px sans-serif";
+            ctx.fillText(layers[k].label.toLowerCase(), xp, mid);
+          }
         }
-        // The output band is a few pixels on a trillion-dollar axis, so the
-        // dollar label sits on its own chip just above the boundary.
+
+        const yBase = y.getPixelForValue(gdp[end]);
         const outLabel = `output ${fmtTn(gdp[end])}`;
         ctx.font = "bold 12px sans-serif";
         const tw = ctx.measureText(outLabel).width;
@@ -200,16 +229,16 @@
           fill: false,
           spanGaps: false,
         },
-        {
-          label: "Paper claims: OTC derivatives notional",
-          data: yTop,
-          borderColor: paperLine(),
-          backgroundColor: paperFill(),
-          borderWidth: 1.5,
+        ...layers.map((layer, k) => ({
+          label: layer.label,
+          data: parts[k],
+          borderColor: fillOf(layer),
+          backgroundColor: fillOf(layer),
+          borderWidth: 0,
           pointRadius: 0,
           fill: false,
           spanGaps: false,
-        },
+        })),
       ],
     },
     options: {
@@ -240,8 +269,8 @@
               if (item.datasetIndex === 0) {
                 return ` Annual output: ${fmtTn(gdp[i])} a year`;
               }
-              if (notional[i] == null) return null;
-              return ` Paper claims, face value: ${fmtTn(notional[i])}`;
+              const k = item.datasetIndex - 1;
+              return ` ${layers[k].label}: ${fmtTn(parts[k][i])}`;
             },
           },
         },
@@ -277,9 +306,11 @@
   });
 
   function applyChrome() {
-    const paper = chart.data.datasets[1];
-    paper.borderColor = paperLine();
-    paper.backgroundColor = paperFill();
+    layers.forEach((layer, k) => {
+      const ds = chart.data.datasets[k + 1];
+      ds.borderColor = fillOf(layer);
+      ds.backgroundColor = fillOf(layer);
+    });
     chart.options.scales.x.ticks.color = tickColor();
     chart.options.scales.y.ticks.color = tickColor();
     chart.options.scales.y.title.color = tickColor();

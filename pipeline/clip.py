@@ -7,7 +7,9 @@ site/docs/assets/fb-clip-chart.mjs.
 The chart draws from 1998, the first BIS print. Nominal $tn:
 
   bottom band: one year of US output (nominal GDP), in green.
-  top band:    global OTC derivatives notional, the claim structure.
+  above it:    OTC derivatives notional, split by BIS risk category.
+               Interest rate, foreign exchange, equity-linked, credit,
+               commodities, other. The parts sum to the published total.
 
 Earlier GDP stays in the JSON and is not drawn.
 

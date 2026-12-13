@@ -35,7 +35,7 @@ def _clip_caption() -> str:
     link = "[Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md)."
     fallback = (
         "*Nominal dollars, from 1998. Bottom band: one year of US output. "
-        "The filled area above it is OTC derivatives notional. "
+        "Stacked on it, OTC derivatives notional by BIS risk category. "
         f"{link}*"
     )
     if not path.exists():
@@ -48,13 +48,22 @@ def _clip_caption() -> str:
     if last is None:
         return fallback
     gdp = clip["gdp_tn"][last]
-    bis = clip["bis_notional_tn"][last]
+    ir = clip["bis_ir_tn"][last]
+    fx = clip["bis_fx_tn"][last]
+    rest = (
+        clip["bis_equity_tn"][last]
+        + clip["bis_credit_tn"][last]
+        + clip["bis_commodity_tn"][last]
+        + clip["bis_other_tn"][last]
+    )
     return (
         "*Nominal trillions of dollars, from 1998, when the BIS series begins. "
         "Bottom band: one year of US output. "
-        "The filled area stacked on it is the paper economy in this article: "
-        "global OTC derivatives notional, the face value of contracts on future payments. "
-        f"Latest print: output **${gdp:.0f}tn** a year, notional **${bis:.0f}tn**. "
+        "Stacked on it, OTC derivatives notional by risk category. "
+        "The parts are face value and sum to the total. "
+        f"Latest print: output **${gdp:.0f}tn** a year; interest rate **${ir:.0f}tn**, "
+        f"foreign exchange **${fx:.0f}tn**, and **${rest:.0f}tn** of equity-linked, "
+        f"credit, commodity, and other contracts. "
         f"{link}*"
     )
 
