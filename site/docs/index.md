@@ -103,7 +103,39 @@ metal stop. The figures are on the [breaks page](pillars/how-it-breaks.md).
 
 ## Plot of dirt
 
-One parcel. One cup of coffee. Neither became more of itself.
+<div style="border-left:4px solid #16a34a;padding:8px 12px;margin:12px 0">
+<p style="margin:0 0 6px;font-weight:600">1971. The dollar leaves gold.</p>
+<p style="margin:0">A $10,000 parcel. One local loan. Paid back over 30 years: $25,172. No bundle. No pledge chain.</p>
+<p style="margin:6px 0 0">A cup of coffee: $0.15.</p>
+</div>
 
-<div id="fb-dirt"></div>
-<script type="module" src="assets/fb-dirt.mjs"></script>
+<div style="border-left:4px solid #64748b;padding:8px 12px;margin:12px 0">
+<p style="margin:0 0 6px;font-weight:600">2005. The same parcel, repriced to $100,000.</p>
+<p style="margin:0">Bundled into a mortgage bond: $100,000.</p>
+<p style="margin:0">Pledged again, three times: $271,000.</p>
+<p style="margin:0">Counted in company shares: $1,500,000.</p>
+<p style="margin:0">Borrowed against by pensions and stock loans: $2,250,000.</p>
+<p style="margin:0">Contracts on the payments: $1,000,000.</p>
+<p style="margin:6px 0 0">Stack: $5,340,000. 53 times the land.</p>
+<p style="margin:6px 0 0">The same cup of coffee: $1.85.</p>
+</div>
+
+<div style="border-left:4px solid #b45309;padding:8px 12px;margin:12px 0">
+<p style="margin:0 0 6px;font-weight:600">2008 and 2020. The stack freezes.</p>
+<p style="margin:0">The $5,340,000 of claims threatens to burn. The Federal Reserve prints, buys the bonds, and saves the pledge market at full price.</p>
+<p style="margin:6px 0 0">The same cup of coffee: $4.50.</p>
+</div>
+
+<div style="border-left:4px solid #334155;padding:8px 12px;margin:12px 0">
+<p style="margin:0 0 6px;font-weight:600">2026. The same parcel, now $500,000 in cheaper dollars.</p>
+<p style="margin:0">Loans: $1,140,000.</p>
+<p style="margin:0">Mortgage bond: $500,000.</p>
+<p style="margin:0">Pledge chain: $1,350,000.</p>
+<p style="margin:0">Company shares: $9,000,000.</p>
+<p style="margin:0">Pension and stock loans: $13,500,000.</p>
+<p style="margin:0">Contracts: $5,000,000.</p>
+<p style="margin:6px 0 0">Stack: $30,490,000. 3,049 times the 1971 land.</p>
+<p style="margin:6px 0 0">The same cup of coffee: $6.50 to $10.</p>
+</div>
+
+The parcel did not become more land. The coffee did not become more coffee. The claims on the parcel did. Every time those claims were saved, the coffee cost more dollars.
