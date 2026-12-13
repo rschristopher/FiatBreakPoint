@@ -146,12 +146,29 @@ less.
 | Employment trap door | {latest['v3_employment']} |
 
 <canvas id="fb-chart" data-json="assets/data/chart_data.json" height="320"></canvas>
+<div id="fb-chart-legend"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs"></script>
 
-*Weekly, from 1991. Each line is one measure on its own 0-100 scale. The
-yellow line at 75 marks where the Fed has been forced to respond. Dashed
-lines mark those episodes. The funding line starts in December 2002.*
+*The composite score, weekly from 1991. Numbered markers are the episodes
+where the Fed was forced to act -- the score crossed into trigger territory
+before or as each one hit. The yellow line at 75 marks where the Fed has
+historically been forced to respond.*
+
+??? info "The three measures behind the score"
+
+    The composite hides three separate lines, each mapping public data to a
+    0-100 risk score on its own scale:
+
+    - **Repo / liquidity lockup** -- overnight funding stress. Starts
+      December 2002; the funding line is omitted before its first print.
+    - **Banking / CRE wall** -- unrealized securities losses and credit
+      deterioration across the banking system.
+    - **Employment trap door** -- the Sahm Rule and the non-linear
+      unemployment spike.
+
+    The funding line starts in December 2002, the first reserve-balance
+    print.
 
 ??? warning "Limitations of the score"
 

@@ -1,10 +1,9 @@
-/* Fiat Breakpoint measure chart — Chart.js, client-side.
- * Reads assets/data/chart_data.json (weekly points + event markers).
+/* Fiat Breakpoint main chart — Chart.js, client-side.
+ * Reads assets/data/chart_data.json (weekly composite + event markers).
  *
- * Design: the three measures as separate lines on a shared 0-100 axis
- * (each measure is independently 0-100; stacking them was misleading).
- * Composite drawn as a dashed black/white line that adapts to the active
- * theme. Breakpoint threshold at 75. Event markers as vertical lines.
+ * Design: the composite score alone on a 0-100 axis, with numbered event
+ * markers (vertical dashed lines) whose labels live in a legend below the
+ * chart -- on-canvas labels overlapped badly near 2020. Threshold at 75.
  */
 (async function () {
   const el = document.getElementById("fb-chart");
@@ -28,12 +27,15 @@
   const COMPOSITE_COLOR = "#e5e5e5"; // light gray: visible on dark, distinct on light
   const COMPOSITE_COLOR_LIGHT = "#404040"; // dark gray for light mode
 
+  // numbered markers: the number goes on the chart, the words go in the legend
+  const EVENT_NUMBERS = { 0: 1, 1: 2, 2: 3, 3: 4, 4: 5 };
+
   const eventLines = {
     id: "eventLines",
     afterDraw(chart) {
       const { ctx, chartArea, scales } = chart;
       ctx.save();
-      d.events.forEach((ev) => {
+      d.events.forEach((ev, i) => {
         const idx = d.dates.indexOf(ev.date);
         if (idx < 0) return;
         const x = scales.x.getPixelForValue(idx);
@@ -45,12 +47,21 @@
         ctx.lineTo(x, chartArea.bottom);
         ctx.stroke();
         ctx.setLineDash([]);
-        // label above the chart area, horizontal
-        ctx.fillStyle = isDark() ? "rgba(255,255,255,0.75)" : "rgba(0,0,0,0.75)";
+        // numbered circle at the top of the marker
+        const num = EVENT_NUMBERS[i] != null ? EVENT_NUMBERS[i] : i + 1;
+        const cy = chartArea.top + 10;
+        ctx.beginPath();
+        ctx.arc(x, cy, 9, 0, Math.PI * 2);
+        ctx.fillStyle = isDark() ? "#1e293b" : "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = isDark() ? "rgba(255,255,255,0.6)" : "rgba(0,0,0,0.5)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = isDark() ? "rgba(255,255,255,0.9)" : "rgba(0,0,0,0.8)";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-        ctx.fillText(ev.label, x, chartArea.top - 4);
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(num), x, cy + 0.5);
       });
       // warning zone: yellow line at 75, shaded band above it
       // "Fed likely to act" - not deterministic; the Fed's own judgment decides,
@@ -119,8 +130,8 @@
           label: "Composite",
           data: d.composite,
           borderColor: isDark() ? COMPOSITE_COLOR : COMPOSITE_COLOR_LIGHT,
-          backgroundColor: "transparent",
-          borderDash: [6, 3],
+          backgroundColor: isDark() ? "rgba(229,229,229,0.12)" : "rgba(64,64,64,0.10)",
+          fill: true,
           pointRadius: 0,
           borderWidth: 2,
         },
@@ -129,15 +140,18 @@
     options: {
       responsive: true,
       layout: {
-        padding: { top: 18 }, // room for event labels above the chart area
+        padding: { top: 6 },
       },
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: {
-          position: "bottom",
-          labels: { color: tickColor },
+        legend: { display: false },
+        tooltip: {
+          mode: "index",
+          intersect: false,
+          callbacks: {
+            label: (item) => `Composite: ${item.formattedValue}`,
+          },
         },
-        tooltip: { mode: "index", intersect: false },
       },
       scales: {
         x: {
@@ -156,9 +170,29 @@
     plugins: [eventLines],
   });
 
+  // numbered-event legend under the chart, one short blurb per marker
+  const legendHost = document.getElementById("fb-chart-legend");
+  if (legendHost) {
+    const list = document.createElement("ol");
+    list.style.cssText = "font-size:13px;margin:8px 0 0;padding-left:20px";
+    d.events.forEach((ev, i) => {
+      const li = document.createElement("li");
+      li.style.margin = "2px 0";
+      const num = EVENT_NUMBERS[i] != null ? EVENT_NUMBERS[i] : i + 1;
+      li.innerHTML =
+        `<strong>${num}. ${ev.date}</strong> \u2014 ` +
+        (ev.note || ev.label);
+      list.appendChild(li);
+    });
+    legendHost.appendChild(list);
+  }
+
   // re-render colors when theme toggles
   function applyTheme() {
     chart.data.datasets[3].borderColor = isDark() ? COMPOSITE_COLOR : COMPOSITE_COLOR_LIGHT;
+    chart.data.datasets[3].backgroundColor = isDark()
+      ? "rgba(229,229,229,0.12)"
+      : "rgba(64,64,64,0.10)";
     chart.options.scales.x.ticks.color = tickColor();
     chart.options.scales.y.ticks.color = tickColor();
     chart.options.scales.y.title.color = tickColor();

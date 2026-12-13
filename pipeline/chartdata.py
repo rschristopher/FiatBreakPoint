@@ -43,11 +43,26 @@ def main() -> None:
         "employment": [num(x) for x in hist["v3_employment"]],
         "composite": [num(x) for x in hist["composite"]],
         "events": [
-            {"date": snap("2001-03-01"), "label": "2001 recession"},
-            {"date": snap("2008-09-15"), "label": "Lehman"},
-            {"date": snap("2019-09-17"), "label": "Repo crisis"},
-            {"date": snap("2020-03-16"), "label": "Emergency cut"},
-            {"date": snap("2023-03-10"), "label": "SVB"},
+            {
+                "date": snap("2008-09-15"),
+                "label": "Lehman",
+                "note": "Banks, repo, and derivatives seized. The Fed cut rates and opened emergency lending facilities -- then balance-sheet purchases.",
+            },
+            {
+                "date": snap("2019-09-17"),
+                "label": "Repo crisis",
+                "note": "Overnight funding locked at 10% against a 2% target. Banks and jobs were calm; the Fed injected cash and restarted balance-sheet growth anyway.",
+            },
+            {
+                "date": snap("2020-03-16"),
+                "label": "March 2020",
+                "note": "The Treasury market seized. The Fed cut to zero and printed without a limit -- unlimited QE.",
+            },
+            {
+                "date": snap("2023-03-10"),
+                "label": "SVB",
+                "note": "One bank failed on unrealized losses. The Fed opened a backstop for every bank, though the broad numbers barely moved.",
+            },
         ],
     }
     (OUT / "chart_data.json").write_text(json.dumps(payload))
