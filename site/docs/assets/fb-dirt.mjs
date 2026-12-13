@@ -1,5 +1,7 @@
-/* One parcel and one cup. The numbers are the example: claims on the
- * parcel, and the price of the same coffee, from 1971 to 2026.
+/* One parcel, followed from 1971. Claims are counted in 1971 parcels so
+ * the first year is visible and the later years show the multiplication.
+ * The cup is counted in 1971 cups, on its own chart, so a 50-fold rise
+ * in the price of coffee is not crushed by the claims.
  */
 (async function () {
   const root = document.getElementById("fb-dirt");
@@ -14,87 +16,149 @@
   const tick = () => (isDark() ? "#aaa" : "#333");
   const grid = () => (isDark() ? "rgba(255,255,255,0.1)" : "rgba(0,0,0,0.08)");
 
-  function money(n) {
-    if (n >= 1e6) return "$" + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + " million";
-    if (n >= 1000) return "$" + Math.round(n).toLocaleString("en-US");
-    return "$" + n.toFixed(2);
-  }
+  const layers = [
+    { label: "Loan", color: "#78716c", y1971: 2.5, y2005: 0, y2026: 114 },
+    { label: "Mortgage bond", color: "#a8a29e", y2005: 10, y2026: 50 },
+    { label: "Pledged again", color: "#57534e", y2005: 27, y2026: 135 },
+    { label: "Company shares", color: "#1d4ed8", y2005: 150, y2026: 900 },
+    { label: "Retirement loans", color: "#7c3aed", y2005: 225, y2026: 1350 },
+    { label: "Contracts", color: "#b45309", y2005: 100, y2026: 500 },
+  ];
 
-  function labeledBars(title, labels, values, color, format) {
+  function frame(title) {
     const h = document.createElement("p");
-    h.style.cssText = "font-weight:600;margin:16px 0 4px";
+    h.style.cssText = "font-weight:600;margin:14px 0 4px";
     h.textContent = title;
     root.appendChild(h);
     const wrap = document.createElement("div");
-    wrap.style.cssText = "position:relative;height:240px";
+    wrap.style.cssText = "position:relative;height:260px";
     const canvas = document.createElement("canvas");
     wrap.appendChild(canvas);
     root.appendChild(wrap);
-    return new Chart(canvas, {
-      type: "bar",
-      data: {
-        labels,
-        datasets: [{ data: values, backgroundColor: color, borderWidth: 0 }],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: false,
-        layout: { padding: { top: 28 } },
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { ticks: { color: tick }, grid: { display: false } },
-          y: { display: false, min: 0, grace: "15%" },
-        },
-      },
-      plugins: [
-        {
-          id: "barLabels",
-          afterDatasetsDraw(chart) {
-            const { ctx } = chart;
-            const meta = chart.getDatasetMeta(0);
-            ctx.save();
-            ctx.fillStyle = isDark() ? "#eee" : "#111";
-            ctx.font = "12px sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "bottom";
-            meta.data.forEach((bar, i) => {
-              ctx.fillText(format(values[i]), bar.x, bar.y - 4);
-            });
-            ctx.restore();
-          },
-        },
-      ],
-    });
+    return canvas;
   }
 
-  const claimsChart = labeledBars(
-    "Claims on the same parcel",
-    ["1971", "2005", "2026"],
-    [25172, 5340000, 30490000],
-    "#334155",
-    money
-  );
-  const coffeeChart = labeledBars(
-    "The same cup of coffee",
-    ["1971", "2005", "2020", "2026"],
-    [0.15, 1.85, 4.5, 8],
-    "#b45309",
-    (n) => (n === 8 ? "$6.50–$10" : "$" + n.toFixed(2))
-  );
+  const claimsCanvas = frame("Claims on one parcel, in 1971 parcels");
+  const coffeeCanvas = frame("The same cup, in 1971 cups");
 
-  const stack = document.createElement("div");
-  stack.style.cssText = "font-size:14px;margin-top:12px";
-  stack.innerHTML = [
-    "<p style=\"margin:8px 0\"><strong>1971.</strong> $10,000 parcel. One local mortgage, $25,172 paid back over 30 years. No bundle. No pledge chain. Coffee $0.15.</p>",
-    "<p style=\"margin:8px 0\"><strong>2005.</strong> Same parcel, $100,000. Mortgage bond $100,000. Pledged three times, $271,000. Company shares $1.5 million. Pension and stock loans $2.25 million. Contracts on the payments $1 million. Stack $5.34 million, 53 times the land. Coffee $1.85.</p>",
-    "<p style=\"margin:8px 0\"><strong>2008 and 2020.</strong> The stack freezes. The Federal Reserve prints, buys the bonds, and saves the pledge market at full price. The claims do not burn. Coffee $4.50.</p>",
-    "<p style=\"margin:8px 0\"><strong>2026.</strong> Same parcel, $500,000 in cheaper dollars. Loans $1.14 million. Mortgage bond $500,000. Pledge chain $1.35 million. Company shares $9 million. Pension and stock loans $13.5 million. Contracts $5 million. Stack $30.49 million, 3,049 times the 1971 land. Coffee $6.50 to $10.</p>",
-  ].join("");
-  root.appendChild(stack);
+  const claimsChart = new Chart(claimsCanvas, {
+    type: "bar",
+    data: {
+      labels: ["1971", "2005", "2026"],
+      datasets: [
+        ...layers.map((layer) => ({
+          label: layer.label,
+          data: [layer.y1971 || 0, layer.y2005, layer.y2026],
+          backgroundColor: layer.color,
+          stack: "s",
+        })),
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      plugins: {
+        legend: { position: "bottom", labels: { color: tick, boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label(item) {
+              if (!item.parsed.y) return null;
+              return item.dataset.label + ": " + item.parsed.y + "×";
+            },
+          },
+        },
+      },
+      scales: {
+        x: { stacked: true, ticks: { color: tick }, grid: { display: false } },
+        y: {
+          stacked: true,
+          min: 0,
+          title: { display: true, text: "Times the 1971 parcel", color: tick, font: { size: 11 } },
+          ticks: { color: tick },
+          grid: { color: grid },
+        },
+      },
+    },
+    plugins: [
+      {
+        id: "totals",
+        afterDatasetsDraw(chart) {
+          const totals = ["2.5×", "512×", "3,049×"];
+          const { ctx } = chart;
+          ctx.save();
+          ctx.fillStyle = isDark() ? "#eee" : "#111";
+          ctx.font = "12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          chart.data.labels.forEach((_, i) => {
+            let top = null;
+            chart.data.datasets.forEach((_, d) => {
+              const bar = chart.getDatasetMeta(d).data[i];
+              if (bar && (top === null || bar.y < top)) top = bar.y;
+            });
+            if (top !== null) ctx.fillText(totals[i], chart.getDatasetMeta(0).data[i].x, top - 4);
+          });
+          ctx.restore();
+        },
+      },
+    ],
+  });
+
+  const coffeeChart = new Chart(coffeeCanvas, {
+    type: "bar",
+    data: {
+      labels: ["1971", "2005", "2020", "2026"],
+      datasets: [
+        {
+          label: "Coffee",
+          data: [1, 12, 30, 50],
+          backgroundColor: "#b45309",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label(item) {
+              const prices = ["$0.15", "$1.85", "$4.50", "$6.50 to $10"];
+              return prices[item.dataIndex] + "  (" + item.parsed.y + "×)";
+            },
+          },
+        },
+      },
+      scales: {
+        x: { ticks: { color: tick }, grid: { display: false } },
+        y: {
+          min: 0,
+          title: { display: true, text: "Times the 1971 cup", color: tick, font: { size: 11 } },
+          ticks: { color: tick },
+          grid: { color: grid },
+        },
+      },
+    },
+  });
+
+  const note = document.createElement("p");
+  note.style.cssText = "font-size:14px;margin:12px 0 0";
+  note.textContent =
+    "In 2008 and 2020 the stack froze. It was bought and saved, not allowed to fail. That is why a larger stack could be written on the same dirt, and why the cup costs more dollars.";
+  root.appendChild(note);
 
   function applyTheme() {
-    for (const chart of [claimsChart, coffeeChart]) chart.update("none");
+    for (const chart of [claimsChart, coffeeChart]) {
+      chart.options.scales.x.ticks.color = tick();
+      chart.options.scales.y.ticks.color = tick();
+      chart.options.scales.y.title.color = tick();
+      chart.options.scales.y.grid.color = grid();
+      if (chart.options.plugins.legend) chart.options.plugins.legend.labels.color = tick();
+      chart.update("none");
+    }
   }
   new MutationObserver(applyTheme).observe(document.body, {
     attributes: true,

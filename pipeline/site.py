@@ -246,7 +246,7 @@ metal stop. The figures are on the [breaks page](pillars/how-it-breaks.md).
 
 ## Plot of dirt
 
-The score chart is when this stack freezes and the Federal Reserve is forced to print. The two-economies chart is this stack, counted for the whole country. This is one parcel and one cup, so you can see the mechanism.
+One parcel of land, followed from the year the dollar left gold. In 1971 it carried a single loan, a little more than twice the price of the dirt. After the dollar could no longer be turned in for metal, that loan was sold, pledged, and written into shares, retirement accounts, and contracts. When the stack froze, it was saved. The next stack was larger. A cup of coffee is the same cup. It is how you see the new dollars.
 
 <div id="fb-dirt"></div>
 <script type="module" src="assets/fb-dirt.mjs"></script>
