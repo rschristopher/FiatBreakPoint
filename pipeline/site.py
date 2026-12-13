@@ -128,7 +128,7 @@ def main() -> None:
 Measured conditions under which the Federal Reserve has been forced to
 intervene. Not a forecast. A measurement.
 
-## The score
+## Forced Interventions
 
 Three measures, each mapping public data to a 0-100 risk score. The
 composite is a noisy-OR trigger probability (repo 0.9, banking 0.7,
@@ -145,30 +145,24 @@ less.
 | Banking / CRE wall | {latest['v1_banking']} |
 | Employment trap door | {latest['v3_employment']} |
 
-<canvas id="fb-chart" data-json="assets/data/chart_data.json" height="320"></canvas>
-<div id="fb-chart-legend"></div>
+<div style="max-width:720px">
+<canvas id="fb-chart" data-json="assets/data/chart_data.json" height="180"></canvas>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs"></script>
 
-*The composite score, weekly from 1991. Numbered markers are the episodes
-where the Fed was forced to act -- the score crossed into trigger territory
-before or as each one hit. The yellow line at 75 marks where the Fed has
+*The composite score, weekly from 1991. Marked episodes are where the Fed
+was forced to act. The yellow line at 75 marks where the Fed has
 historically been forced to respond.*
 
-??? info "The three measures behind the score"
+???+ info "The Three Measures"
 
-    The composite hides three separate lines, each mapping public data to a
-    0-100 risk score on its own scale:
+    <canvas id="fb-measures-chart" data-json="assets/data/chart_data.json" height="260"></canvas>
+    <script type="module" src="assets/fb-measures.mjs"></script>
 
-    - **Repo / liquidity lockup** -- overnight funding stress. Starts
-      December 2002; the funding line is omitted before its first print.
-    - **Banking / CRE wall** -- unrealized securities losses and credit
-      deterioration across the banking system.
-    - **Employment trap door** -- the Sahm Rule and the non-linear
-      unemployment spike.
-
-    The funding line starts in December 2002, the first reserve-balance
-    print.
+    *The composite is built from these three lines. Click a name in the
+    legend to show or hide it. The funding line starts in December 2002,
+    the first reserve-balance print.*
 
 ??? warning "Limitations of the score"
 
@@ -190,7 +184,7 @@ historically been forced to respond.*
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 
-## Why the score matters: two economies
+## The Fiat Economy
 
 The three measures watch the places where claims break. They matter because
 the economy is two economies. One is the **real economy**: goods and services
@@ -227,7 +221,7 @@ and the terminal failures each one narrowly averted.
 All inputs are public and re-computable. No forecasts, no remedies, no
 ideology.
 
-## Plot of dirt
+## Case Study: A Plot of Dirt
 
 <div style="border-left:4px solid #16a34a;padding:8px 12px;margin:12px 0">
 <p style="margin:0 0 6px;font-weight:600">1971. The dollar leaves gold.</p>

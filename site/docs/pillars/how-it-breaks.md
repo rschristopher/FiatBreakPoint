@@ -235,7 +235,7 @@ the next one. Zero-percent rates and small balance sheets were spent in
 2008 and 2020. What remains of the toolbox shrinks with each use, because
 each use is itself another layer of claims stacked on the real economy.
 
-The mathematical endpoint is visible in the [two-economies chart](../index.md#why-the-score-matters-two-economies):
+The mathematical endpoint is visible in the [two-economies chart](../index.md#the-fiat-economy):
 OTC derivatives notional, about **$952tn** of face value, stands on
 **$33tn** of annual output. The rehypothecation chains -- the same
 collateral pledged multiple times, the same risk sold multiple times --
