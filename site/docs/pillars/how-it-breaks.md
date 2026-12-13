@@ -9,14 +9,14 @@ The mechanism is a **ratchet**. Each time the system hit a wall, the
 authorities did not let bad claims clear; they permanently altered the
 monetary architecture -- loosening the rules of money -- and wealth
 became progressively more synthetic. Every break produced a "new normal"
-with more leverage, a weaker link to physical reality, and a larger paper
+with more leverage, a weaker link to physical reality, and a larger fiat
 claim structure stacked on the real economy. Each fix borrowed stability
 from the future by adding another layer of claims on top.
 
 This page isolates five breakpoints -- 1971, 2000, 2008, 2019, 2020 --
 and for each: what broke, the data, why recovery was never possible, and
 what became the new normal. The thread running through all of them is the
-same: **the paper claim structure expands to absorb each break, and the
+same: **the fiat claim structure expands to absorb each break, and the
 real economy is left carrying a heavier and heavier layer of claims on
 itself.**
 
@@ -24,7 +24,7 @@ itself.**
 |---|---|---|---|
 | 1971 | Gold convertibility ran out against foreign dollar claims | Fiat float; physical reserve constraint removed | Chronic inflation; money growth decoupled from output forever |
 | 2000 | Tech credit bubble; equity claims written to zero | Aggressive rate cuts (the "Greenspan Put") redirecting credit into housing | Asset bubbles become the primary engine of growth |
-| 2008 | Bank solvency; repo and derivative chains | Quantitative easing; zero rates for a decade | Central bank balance sheets permanently larger; paper wealth concentrates |
+| 2008 | Bank solvency; repo and derivative chains | Quantitative easing; zero rates for a decade | Central bank balance sheets permanently larger; fiat wealth concentrates |
 | 2019 | Overnight repo funding locked up | Bill purchases (QE by another name); QT abandoned | The Fed always backstops repo |
 | 2020 | Sovereign bond liquidity; the fiscal-monetary firewall | Unlimited QE; direct fiscal-monetary merger | Structural deficits; sticky inflation; fiscal dominance |
 
@@ -76,7 +76,7 @@ structure -- evaporated.
   within months. The unwritten rule was set: when asset markets drop
   sharply, the Fed cuts. The "Fed Put."
 - Nasdaq Composite: **5,049 (Mar 2000) -> 1,114 (Oct 2002)**. Trillions
-  in paper claims on future tech profits, written to zero.
+  in fiat claims on future tech profits, written to zero.
 - The Fed cut rates from **6.5% to 1.75%** in 12 months.
 - But the real damage was what the Fed did *next*: with the tech channel
   closed, capital flowed into the one asset class the Fed had not yet
@@ -114,7 +114,7 @@ subprime).
   market value): **$14.1tn (Q2 2007) -> $7.2tn (Q1 2009)** -- a **$6.9tn**
   paper loss in seven quarters (Fed Z.1).
 - Lehman Brothers: **$639bn assets**, leveraged ~30:1. Its failure froze
-  the repo market -- the plumbing that funds the paper economy overnight.
+  the repo market -- the plumbing that funds the fiat economy overnight.
 - The Fed's balance sheet: **$0.9tn (Sep 2008) -> $2.4tn (Dec 2010)** --
   QE1. Not because the Fed wanted to, but because no private buyer existed
   for the toxic collateral.
@@ -138,7 +138,7 @@ structure had grown beyond private absorption capacity.
 ## 2019: the repo lockup
 
 **What broke:** the overnight funding market. In September 2019, the repo
-market -- the circulatory system of the paper economy -- **locked up**.
+market -- the circulatory system of the fiat economy -- **locked up**.
 SOFR spiked to **5.25%** against IORB at 2.30%, a **295bps** spread. The
 Fed's response: **$75bn of repo operations within days**, then **$60bn/month
 of bill purchases** (which is QE by another name), then a permanent
@@ -156,7 +156,7 @@ increase in the size of the Fed's balance sheet.
   measure is in trigger territory, not when the average is high.
 
 **Why this is a breakpoint:** the repo market is the circulatory system
-of the paper economy. When it locks, every paper claim -- every MBS,
+of the fiat economy. When it locks, every fiat claim -- every MBS,
 every CDS, every corporate bond financed in repo -- is at risk. The Fed's
 response was not a rate cut; it was a **structural admission** that the
 "ample reserves" framework could not survive the weight of the claim
@@ -164,7 +164,7 @@ structure. QT was dead within months.
 
 **The new normal:** the Fed will always backstop repo. The "ample
 reserves" regime is not a technical choice; it is a surrender to the
-fact that the paper economy's funding needs exceed the collateral the
+fact that the fiat economy's funding needs exceed the collateral the
 real economy can provide.
 
 ## 2020: the sovereign debt pivot
@@ -194,7 +194,7 @@ and the Fed's balance sheet went from **$4.2tn to $7.1tn**.
 **Why recovery was impossible:** unlimited QE is not a policy; it is the
 **surrender of monetary policy as an independent variable**. Once the
 central bank commits to buying whatever the market will not absorb, the
-direction of travel is set: the paper claim structure expands to fill
+direction of travel is set: the fiat claim structure expands to fill
 whatever capacity the central bank provides. There is no return to a
 constraint.
 
@@ -208,12 +208,12 @@ absorb before the currency itself breaks?"
 
 Five breakpoints, fifty years. Each one:
 
-1. **A paper claim structure meets reality** (gold convertibility, tech
+1. **A fiat claim structure meets reality** (gold convertibility, tech
    earnings, subprime collateral, repo funding, sovereign debt
    sustainability).
 2. **The Fed responds by expanding the claim structure** (money growth,
    housing credit, QE, repo backstop, unlimited QE).
-3. **The real economy is left carrying a heavier paper burden** (debt/GDP,
+3. **The real economy is left carrying a heavier fiat burden** (debt/GDP,
    claims/GDP, notional/GDP all rise permanently).
 4. **The constraint is never restored** (no gold convertibility, no rate
    hikes that break the bubble, no balance sheet shrinkage that sticks,
@@ -235,7 +235,7 @@ the next one. Zero-percent rates and small balance sheets were spent in
 2008 and 2020. What remains of the toolbox shrinks with each use, because
 each use is itself another layer of claims stacked on the real economy.
 
-The mathematical endpoint is visible in the [two-economies chart](../index.md#two-economies):
+The mathematical endpoint is visible in the [two-economies chart](../index.md#why-these-measures-two-economies):
 OTC derivatives notional, about **$952tn** of face value, stands on
 **$33tn** of annual output. The rehypothecation chains -- the same
 collateral pledged multiple times, the same risk sold multiple times --
@@ -276,7 +276,7 @@ claim structure. The near misses are the argument.
   sheet growth before anyone had to ask. Banks and jobs were calm; the
   funding market was not, and it was the only market that mattered.
 - **2020** averted a sovereign liquidity failure. The US Treasury market --
-  the collateral base of the entire paper economy -- seized in March: bid
+  the collateral base of the entire fiat economy -- seized in March: bid
   ask spreads on on-the-run Treasuries went from a few cents to over 40.
   The Fed stood up unlimited QE and bought every dealer needed. The firewall
   between fiscal and monetary policy did not survive the month; it has not

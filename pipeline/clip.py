@@ -1,7 +1,7 @@
 """Two-economies chart data, nominal dollars.
 
 Builds site/docs/assets/data/clip_series.json for the home-page chart and
-the real-vs-paper pillar. The chart itself is drawn by
+the real-vs-fiat pillar. The chart itself is drawn by
 site/docs/assets/fb-clip-chart.mjs.
 
 The chart draws from 1998, the first BIS print. Nominal $tn:
@@ -15,7 +15,7 @@ Earlier GDP stays in the JSON and is not drawn.
 
 Debt and equity series are still written into the JSON for reference.
 They are not chart layers. The article does not define them as the
-paper economy.
+fiat economy.
 """
 from __future__ import annotations
 
@@ -205,7 +205,7 @@ def main() -> None:
     gold_q = align(gold)               # $/oz
 
     # All in nominal $tn (gold pricing removed: dividing by a falling gold
-    # price inflated the paper layers in the 1980s-90s, distorting the story).
+    # price inflated the fiat layers in the 1980s-90s, distorting the story).
     gdp_tn = gdp_q / 1000              # $bn -> $tn
     m2_tn = m2_q / 1000                # $bn -> $tn
     debt_tn = debt_q / 1e6             # $mm -> $tn

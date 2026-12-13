@@ -4,7 +4,14 @@
 **22.6 / 100 — BENIGN** (as of 2026-12-11)
 
 Measured conditions under which the Federal Reserve has been forced to
-intervene. Not a forecast. A measurement.
+intervene. Not a forecast. A measurement. Three measures, each mapping
+public data to a 0-100 risk score. The composite is a noisy-OR trigger
+probability (repo 0.9, banking 0.7, employment 0.6): it reads high when ANY
+measure is in trigger territory, because the Fed has been forced to act on
+single-measure crises (Sept 2019 repo, Mar 2023 SVB). Bands: &lt;25 benign,
+25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions. A high score means
+conditions resembling those that forced intervention in the past are present
+-- nothing more, and nothing less.
 
 | Measure | Score |
 |---|---|
@@ -17,28 +24,31 @@ intervene. Not a forecast. A measurement.
 <script type="module" src="assets/fb-chart.mjs"></script>
 
 *Weekly, from 1991. Each line is one measure on its own 0-100 scale. The
-yellow line at 75 marks where the Fed has been forced to respond. Above it,
-intervention is likely. In the end, printing is what they can do. Dashed
+yellow line at 75 marks where the Fed has been forced to respond. Dashed
 lines mark those episodes. The funding line starts in December 2002.*
 
-## Two economies
+## Why these measures: two economies
 
-The economy as it truly is: the real economy of goods and services -- people
-working, paying their bills, making things -- carrying a paper economy of
-financialization, rehypothecation chains, derivatives, and claims on claims
-that is now orders of magnitude larger than the real economy it rests on.
+The three measures track where the claims break, because the economy is
+two economies. One is the **real economy**: goods and services -- people
+working, paying their bills, making things. The other is the **fiat
+economy**: financialization, rehypothecation chains, derivatives, claims on
+claims -- now orders of magnitude larger than the real economy it rests on.
 Every business, every house, every cup of coffee: each one wrapped in layers
 of claims that cannot all be honored at once, because the same collateral
-backs each of them again.
+backs each of them again. The measures watch the three places where the fiat
+economy's claims meet reality and force the Fed's hand: the funding market
+that keeps the claims liquid, the banks holding the collateral, and the
+employment that pays for it all.
 
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
+*Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, fiat-economy OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the fiat economy](pillars/real-vs-fiat.md).*
 
-No one inside the paper economy can make it make sense. Its insiders know
+No one inside the fiat economy can make it make sense. Its insiders know
 the arithmetic: layers of debt schemes, each one larger than the last, each
-one saved by more paper when it strains. When they speak of a "monetary
+one saved by more printing when it strains. When they speak of a "monetary
 reset," this is what they mean -- the terminal break is coming, and the only
 question is who administers it and who keeps what. Central banks are not
 buying government bonds for the next regime. They are buying gold -- a net
@@ -47,26 +57,11 @@ largest official buying since the 1960s. They know what's coming.
 
 This site does not take sides on the reset. It measures the conditions under
 which it becomes unavoidable. The essays are where the argument lives:
-[the real economy vs. the paper economy](pillars/real-vs-paper.md) -- the
+[the real economy vs. the fiat economy](pillars/real-vs-fiat.md) -- the
 scale; [when fiat broke](pillars/how-it-breaks.md) -- the five breakpoints
 and the terminal failures each one narrowly averted.
 
-## How to read this
-
-Each measure maps public data to a 0-100 risk score. The composite is a
-noisy-OR trigger probability (repo 0.9, banking 0.7, employment 0.6) -- it
-reads high when ANY measure is in trigger territory, because the Fed has
-been forced to act on single-measure crises (Sept 2019 repo, Mar 2023 SVB).
-Bands: &lt;25 benign, 25-50 watch, 50-75 elevated, >=75 breakpoint conditions.
-
-The chart draws each measure on the same 0-100 scale; event markers
-show historical episodes and the Fed's actual response. A high score means
-conditions resembling those that forced intervention in the past are present
--- nothing more, and nothing less.
-
-## Limitations
-
-!!! warning "Read before drawing conclusions"
+??? warning "Limitations: read before drawing conclusions"
     - **Repo history starts December 2002.** That is the first reserve-balance
       print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
       The September 2019 repo crisis is scored via a reserve-drain proxy.

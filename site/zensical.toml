@@ -15,7 +15,7 @@ nav = [
       "pillars/index.md",
       "pillars/how-fiat-works.md",
       "pillars/how-it-breaks.md",
-      "pillars/real-vs-paper.md",
+      "pillars/real-vs-fiat.md",
       "pillars/structural-instability.md",
       "pillars/confidence-in-fiat.md",
     ] },

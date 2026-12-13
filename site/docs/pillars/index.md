@@ -7,7 +7,7 @@ as such.
    Fed's balance sheet, the Cantillon effect, rate-setting.
 2. [How it breaks](how-it-breaks.md) -- the episodes: 2008, Sept 2019 repo,
    Mar 2020, 2023 banking. Case studies from the data.
-3. [The real economy vs. the paper economy](real-vs-paper.md) -- the scale
+3. [The real economy vs. the fiat economy](real-vs-fiat.md) -- the scale
    argument: productive assets vs. derivatives, rehypothecation, and leverage.
 4. [Structural instability](structural-instability.md) -- why breaks recur;
    the debt-growth imperative; historical precedent.

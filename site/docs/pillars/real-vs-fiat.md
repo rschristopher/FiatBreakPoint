@@ -1,4 +1,4 @@
-# The real economy vs. the paper economy
+# The real economy vs. the fiat economy
 
 Two economies share one flag. One produces things. The other produces
 claims on things. This page measures the gap between them, with public
@@ -13,7 +13,7 @@ central bank's hand.
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins.
-Bottom band: one year of US output. Stacked on it, the paper economy
+Bottom band: one year of US output. Stacked on it, the fiat economy
 as defined below, split by BIS risk category. The parts are face value
 and sum to the outstanding notional. Vertical markers: Lehman,
 emergency QE.*
@@ -22,7 +22,7 @@ As of the latest print:
 
 - The real economy produces **$33 trillion** a year. That is the bottom
   band.
-- The paper layer sums to **$952 trillion** of OTC derivatives notional.
+- The fiat layer sums to **$952 trillion** of OTC derivatives notional.
   It is face value, not cash that would change hands. At the first
   print, in 1998, notional was already **$72 trillion** against about
   **$9 trillion** of annual output.
@@ -36,13 +36,13 @@ As of the latest print:
 
 Debt owed and the market price of corporate equity are not this layer.
 A mortgage, a Treasury bond, and a share of a company are claims on
-income and ownership of firms. The paper economy in this article is
+income and ownership of firms. The fiat economy in this article is
 contracts about those claims: the same risk written again, the same
 collateral pledged again, a payment promised on a payment. That stock
 of contracts is what the notional measures, and the public series for
 it starts in 1998.
 
-## What "paper economy" means, precisely
+## What "fiat economy" means, precisely
 
 A derivative is a contract about a future payment. A swap is a contract
 about a future payment stream. A futures contract is a contract about a
@@ -63,7 +63,7 @@ The equity figure is different in kind: those are ownership claims on
 real firms, priced at market value. But market value itself is a
 discounted stream of *expected future claims on future production*.
 When discount rates fall -- when the central bank suppresses the price
-of money -- the same production is re-priced higher. The paper layer
+of money -- the same production is re-priced higher. The fiat layer
 inflates without a single additional good or service being produced.
 
 ## How the gap is created
@@ -78,7 +78,7 @@ data:
 2. **The subsidy is capitalized.** Cheap money does not just lower
    borrowing costs; it raises the price of every asset whose value is
    a discounted stream of future payments. Lower rates mean higher
-   asset prices. The paper economy re-prices upward.
+   asset prices. The fiat economy re-prices upward.
 3. **The re-pricing enables more leverage.** Higher asset prices mean
    more collateral. More collateral means more borrowing. More
    borrowing means more claims stacked on the same production. This is
@@ -96,7 +96,7 @@ prices assets off the administered price.
 
 ## Who pays
 
-The gap between the real and paper economies is not free. It is a
+The gap between the real and fiat economies is not free. It is a
 transfer, and the data shows where it runs:
 
 - **Savers pay borrowers.** Every dollar of suppressed rates moves
@@ -125,7 +125,7 @@ this site measures conditions instead of accusing individuals.
 
 ## How the gap forces the breakpoint
 
-The paper economy is only as good as the confidence that the claims
+The fiat economy is only as good as the confidence that the claims
 will be honored. Confidence is a function of the discount rate: if the
 market believes the administered rate will hold, the claims are worth
 what they are marked at. If it believes the rate will rise -- or that
