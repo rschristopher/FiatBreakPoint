@@ -34,28 +34,28 @@ def _clip_caption() -> str:
     path = DATA_JSON / "clip_series.json"
     link = "[Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md)."
     fallback = (
-        "*Nominal dollars, 1947-present. Bottom band: one year of US output, "
-        "gold before 1971 and green after. Debt and corporate equities are stacked on it. "
+        "*Nominal dollars. Bottom band: one year of US output, gold before 1971 "
+        "and green after. The filled area above it is OTC derivatives notional. "
         f"{link}*"
     )
     if not path.exists():
         return fallback
     clip = json.loads(path.read_text())
-    if not clip.get("credit_tn") or not clip.get("equity_mkt_tn"):
+    last = next(
+        (i for i in range(len(clip["dates"]) - 1, -1, -1) if clip["bis_notional_tn"][i] is not None),
+        None,
+    )
+    if last is None:
         return fallback
-    last = len(clip["dates"]) - 1
     gdp = clip["gdp_tn"][last]
-    credit = clip["credit_tn"][last]
-    eq = clip["equity_mkt_tn"][last]
-    if gdp is None or credit is None or eq is None:
-        return fallback
+    bis = clip["bis_notional_tn"][last]
     return (
-        "*Nominal trillions of dollars, 1947-present. Bottom band: the real economy, "
-        "one year of US output. Gold while the dollar was convertible, green after 1971. "
-        "Stacked on it: debt owed by all sectors, and corporate equities at market value. "
-        "Both run from the 1940s. "
-        f"Latest print: real output **${gdp:.0f}tn** a year, debt **${credit:.0f}tn**, "
-        f"equities **${eq:.0f}tn**. "
+        "*Nominal trillions of dollars. Bottom band: one year of US output, "
+        "gold while the dollar was convertible, green after 1971. "
+        "The filled area stacked on it is the paper economy in this article: "
+        "global OTC derivatives notional, the face value of contracts on future payments. "
+        "BIS statistics begin in 1998. That is a hole in the data, not the birth of the claims. "
+        f"Latest print: output **${gdp:.0f}tn** a year, notional **${bis:.0f}tn**. "
         f"{link}*"
     )
 

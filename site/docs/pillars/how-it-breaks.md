@@ -236,9 +236,8 @@ the next one. Zero-percent rates and small balance sheets were spent in
 each use is itself another layer of claims stacked on the real economy.
 
 The mathematical endpoint is visible in the [two-economies chart](../index.md#two-economies):
-in nominal dollars, debt owed by all sectors is about **$121tn** and
-corporate equities at market value about **$125tn**, against **$33tn**
-of annual output. The rehypothecation chains -- the same
+OTC derivatives notional, about **$952tn** of face value, stands on
+**$33tn** of annual output. The rehypothecation chains -- the same
 collateral pledged multiple times, the same risk sold multiple times --
 mean the claim structure is not merely large; it is **interlocked**. A
 break in one link propagates through all of them.

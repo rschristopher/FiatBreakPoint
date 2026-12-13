@@ -29,7 +29,7 @@ historical episodes.*
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
 
-*Nominal trillions of dollars, 1947-present. Bottom band: the real economy, one year of US output. Gold while the dollar was convertible, green after 1971. Stacked on it: debt owed by all sectors, and corporate equities at market value. Both run from the 1940s. Latest print: real output **$33tn** a year, debt **$121tn**, equities **$125tn**. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
+*Nominal trillions of dollars. Bottom band: one year of US output, gold while the dollar was convertible, green after 1971. The filled area stacked on it is the paper economy in this article: global OTC derivatives notional, the face value of contracts on future payments. BIS statistics begin in 1998. That is a hole in the data, not the birth of the claims. Latest print: output **$33tn** a year, notional **$952tn**. [Full article: the real economy vs. the paper economy](pillars/real-vs-paper.md).*
 
 ## How to read this
 

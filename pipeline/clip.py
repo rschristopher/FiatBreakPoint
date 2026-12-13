@@ -4,19 +4,18 @@ Builds site/docs/assets/data/clip_series.json for the home-page chart and
 the real-vs-paper pillar. The chart itself is drawn by
 site/docs/assets/fb-clip-chart.mjs.
 
-The picture, in nominal $tn, 1947-present:
+The picture follows the article. Nominal $tn:
 
   bottom band: one year of US output (nominal GDP). Gold before 1971-07,
                green after.
-  next band:   debt owed by all sectors (FRED TCMDO). The credit stock.
-               Quarterly from 1945.
-  top band:    corporate equities at market value (FRED
-               BOGZ1LM893064105Q). Public and closely held. From 1945.
+  top band:    global OTC derivatives notional, the claim structure.
+               BIS statistics begin in 1998. Before that the chart shows
+               only output, and the caption says the claims are older
+               than the series.
 
-OTC derivatives notional is still emitted for the essay. It is not a
-chart layer: the BIS series starts in 1998, and its face value would
-flatten the dollar scale. Credit and equity are the investments and
-leverage that already existed.
+Debt and equity series are still written into the JSON for reference.
+They are not chart layers. The article does not define them as the
+paper economy.
 """
 from __future__ import annotations
 
