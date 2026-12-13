@@ -67,35 +67,8 @@ series. It only puts the first breakpoint on the front page.
 
 ## Option D. One house
 
-A mechanism, not a measurement. Securitization does not turn the land into
-millions. A mortgage is a claim on the same house, usually for less than
-the house. A mortgage-backed security is that same claim, sliced and sold.
-The face value is still about the mortgage.
-
-<div style="border-left:4px solid #16a34a;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">The thing</p>
-<p style="margin:0">One house. One title. This is the real economy.</p>
-</div>
-
-<div style="border-left:4px solid #94a3b8;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">Same claim, new owner</p>
-<p style="margin:0">The mortgage is a claim on payments, secured by the house. Sold into a mortgage-backed security, it is the same claim, now sliced. Face value does not become a new house.</p>
-</div>
-
-<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">Same security, more claimants</p>
-<p style="margin:0">A bank or a fund posts that security in repo. The cash lender can pledge it again. Several parties then have a claim that only one pool of mortgages can satisfy. The land did not grow. The number of people who believe they hold it did.</p>
-</div>
-
-<div style="border-left:4px solid #334155;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">New contracts, not the land</p>
-<p style="margin:0">A credit-default swap can reference the pool for someone who does not own the mortgage. An interest-rate swap hedging it is another contract, with its own face value. That face value is not the house.</p>
-</div>
-
-The measured multiples are system facts, not a property of one lot. Credit
-derivatives were about $69tn at the start of 2008. Lehman held about $639bn
-of assets at about 30 to 1. Both figures are on the
-[2008 case](pillars/how-it-breaks.md#2008-the-claim-structure-meets-reality).
+<div id="fb-house"></div>
+<script type="module" src="assets/fb-house.mjs"></script>
 
 ## Option E. Two economies
 
@@ -139,9 +112,11 @@ conditions resembling those that forced intervention in the past are present
     - **2020 onset lagged.** The 16 March 2020 print read elevated, not
       breakpoint. The measures caught up later. September 2019 is a
       single-measure breakpoint, and the composite does catch it.
-    - **The gold panel and the house diagram are not new series.** The gold
-      figures are the ones already stated on the breaks page. The house
-      diagram is a mechanism. It is not a measured multiple of one lot.
+    - **The gold panel is not a new series.** Those figures are the ones
+      already stated on the breaks page.
+    - **The house chart is an illustration.** One $100,000 house, with the
+      loan, haircut, reuse count, and reference count stated under the
+      chart. It is not a measured house, and it is not the $69tn market.
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 
