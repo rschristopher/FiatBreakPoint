@@ -1,0 +1,223 @@
+"""Site integrity checks.
+
+Run locally (make check) and in CI (.github/workflows/check.yml). These
+exist because the site shipped broken more than once: empty pages,
+infinite chart growth, dead anchors, stale asset hashes. Every check here
+corresponds to a real failure that reached production.
+
+Checks:
+  1. Pipeline regenerates site content deterministically (no drift).
+  2. Zensical builds with zero issues (catches dead anchors, bad md).
+  3. Built HTML references only assets that exist in the build output.
+  4. Chart JSON payloads are valid and contain the expected keys.
+  5. All .mjs modules parse (node --check) and are referenced by pages.
+  6. Generated pages carry the generated-file header (no hand edits lost).
+  7. The live site (optional, --live) serves non-empty HTML and assets.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ROOT / "site" / "docs"
+PUBLIC = ROOT / "site" / "public"
+ASSETS = DOCS / "assets"
+DATA = ASSETS / "data"
+
+FAILURES: list[str] = []
+
+
+def fail(msg: str) -> None:
+    FAILURES.append(msg)
+    print(f"  FAIL: {msg}")
+
+
+def ok(msg: str) -> None:
+    print(f"  ok: {msg}")
+
+
+# --- 1. deterministic regeneration -----------------------------------------
+
+def check_deterministic() -> None:
+    print("[1] pipeline regenerates identical content")
+    before = {p: p.read_bytes() for p in DOCS.rglob("*.md")}
+    r = subprocess.run(
+        [str(ROOT / ".venv/bin/python"), str(ROOT / "pipeline/site.py")],
+        capture_output=True, text=True, cwd=ROOT,
+    )
+    if r.returncode != 0:
+        fail(f"pipeline/site.py exited {r.returncode}: {r.stderr[-400:]}")
+        return
+    drifted = [p.name for p, b in before.items() if p.read_bytes() != b]
+    if drifted:
+        fail(f"regeneration changed committed content: {drifted}")
+    else:
+        ok("regeneration is deterministic")
+
+
+# --- 2. zensical build -------------------------------------------------------
+
+def check_build() -> None:
+    print("[2] zensical build reports no issues")
+    r = subprocess.run(
+        ["uvx", "zensical", "build", "--clean"],
+        capture_output=True, text=True, cwd=ROOT / "site",
+    )
+    out = r.stdout + r.stderr
+    if r.returncode != 0:
+        fail(f"zensical build exited {r.returncode}: {out[-400:]}")
+    elif "No issues found" in out:
+        ok("build clean")
+    else:
+        fail(f"zensical build reported issues:\n{out[-800:]}")
+
+
+# --- 3. asset references resolve --------------------------------------------
+
+def check_asset_refs() -> None:
+    print("[3] built pages reference only existing assets")
+    if not (PUBLIC / "index.html").exists():
+        fail("site/public/index.html missing -- build did not run?")
+        return
+    missing = []
+    for page in PUBLIC.rglob("*.html"):
+        html = page.read_text()
+        for m in re.finditer(r'(?:src|href)="((?:assets|\.\./assets|/assets)[^"?#]*)', html):
+            ref = m.group(1).lstrip("/")
+            # relative to the page's directory
+            target = (page.parent / ref).resolve()
+            if not target.exists():
+                # also try relative to public root
+                if not (PUBLIC / ref.lstrip("/")).exists():
+                    missing.append(f"{page.relative_to(PUBLIC)} -> {ref}")
+    if missing:
+        fail(f"dangling asset references: {missing}")
+    else:
+        ok("all asset references resolve")
+
+
+# --- 4. chart data payloads ---------------------------------------------------
+
+REQUIRED_JSON = {
+    "chart_data.json": ["dates", "repo", "banking", "employment", "composite", "events"],
+    "clip_series.json": ["dates", "gdp_tn", "bis_notional_tn"],
+    "latest.json": ["as_of", "composite", "band", "v1_banking", "v2_repo", "v3_employment"],
+    "scores_history.json": None,
+    "fdic_quarterly.json": None,
+}
+
+
+def check_json_payloads() -> None:
+    print("[4] chart data payloads valid")
+    for name, keys in REQUIRED_JSON.items():
+        path = DATA / name
+        if not path.exists():
+            fail(f"{name} missing")
+            continue
+        try:
+            payload = json.loads(path.read_text())
+        except json.JSONDecodeError as e:
+            fail(f"{name} is not valid JSON: {e}")
+            continue
+        if keys:
+            missing = [k for k in keys if k not in payload]
+            if missing:
+                fail(f"{name} missing keys: {missing}")
+                continue
+        if name == "chart_data.json":
+            n = len(payload["dates"])
+            if n < 100:
+                fail(f"chart_data.json has only {n} points -- expected weekly history")
+            for ev in payload["events"]:
+                if "date" not in ev or "label" not in ev:
+                    fail(f"chart_data.json event missing date/label: {ev}")
+        ok(f"{name} valid")
+
+
+# --- 5. module scripts --------------------------------------------------------
+
+def check_modules() -> None:
+    print("[5] chart modules parse and are referenced")
+    referenced = set()
+    for page in PUBLIC.rglob("*.html"):
+        for m in re.finditer(r'src="([^"]*\.mjs)', page.read_text()):
+            referenced.add(m.group(1).split("/")[-1].split("?")[0])
+    for mod in sorted(ASSETS.glob("*.mjs")):
+        r = subprocess.run(["node", "--check", str(mod)], capture_output=True, text=True)
+        if r.returncode != 0:
+            fail(f"{mod.name} does not parse: {r.stderr[-300:]}")
+        elif mod.name not in referenced:
+            fail(f"{mod.name} exists but no page references it")
+        else:
+            ok(f"{mod.name} parses and is referenced")
+
+
+# --- 6. generated header -------------------------------------------------------
+
+def check_generated_headers() -> None:
+    print("[6] generated pages carry their header")
+    for rel in ["index.md", "data/index.md"]:
+        path = DOCS / rel
+        if not path.exists():
+            fail(f"{rel} missing")
+        elif "GENERATED by pipeline/site.py" not in path.read_text()[:200]:
+            fail(f"{rel} lost its generated header (hand edit overwritten?)")
+        else:
+            ok(f"{rel} header present")
+
+
+# --- 7. live site (optional) ----------------------------------------------------
+
+def check_live(base: str = "https://fiatbreakpoint.com") -> None:
+    print(f"[7] live site serves content ({base})")
+    targets = [
+        "/", "/index.html", "/pillars/how-it-breaks/",
+        "/assets/fb-chart.mjs", "/assets/fb-clip-chart.mjs",
+        "/assets/data/chart_data.json", "/assets/data/clip_series.json",
+    ]
+    for t in targets:
+        url = base + t
+        try:
+            with urllib.request.urlopen(url, timeout=20) as resp:
+                body = resp.read()
+            if len(body) == 0:
+                fail(f"{url} returned an empty body")
+            elif t.endswith(".json"):
+                json.loads(body)
+                ok(f"{t} {len(body)} bytes")
+            elif t.endswith(".html") or t == "/":
+                if b"<html" not in body[:500].lower():
+                    fail(f"{url} does not look like HTML")
+                else:
+                    ok(f"{t} {len(body)} bytes")
+            else:
+                ok(f"{t} {len(body)} bytes")
+        except Exception as e:  # noqa: BLE001
+            fail(f"{url}: {e}")
+
+
+def main() -> int:
+    live = "--live" in sys.argv
+    check_deterministic()
+    check_build()
+    check_asset_refs()
+    check_json_payloads()
+    check_modules()
+    check_generated_headers()
+    if live:
+        check_live()
+    print()
+    if FAILURES:
+        print(f"{len(FAILURES)} check(s) FAILED")
+        return 1
+    print("all checks passed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

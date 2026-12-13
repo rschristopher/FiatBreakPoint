@@ -9,7 +9,7 @@
 
 VENV := .venv/bin/python
 
-.PHONY: help sync fetch audit scores chart site build serve kill restart weekly publish
+.PHONY: help sync fetch audit scores chart site build serve kill restart weekly publish check
 
 help:
 	@echo "FiatBreakPoint targets:"
@@ -25,6 +25,7 @@ help:
 	@echo "  make restart    - kill then restart dev server"
 	@echo "  make weekly     - weekly publish: sync + publish (data, outputs, site)"
 	@echo "  make publish    - commit+push processed data, outputs, and site content"
+	@echo "  make check      - site integrity checks (determinism, build, assets, live site)"
 	@echo ""
 	@echo "Run 'make serve' (or 'make restart') in a separate window while editing."
 
@@ -64,3 +65,6 @@ publish:
 	git add data/processed output site/docs
 	git diff --cached --quiet || git commit -m "weekly: refresh data, outputs, and site content"
 	git push origin main
+
+check:
+	$(VENV) pipeline/check_site.py --live
