@@ -246,6 +246,87 @@ This is not a prediction. It is arithmetic. The question is not whether
 the next breakpoint comes -- it is whether the claim structure can absorb
 the next shock, or whether the currency itself becomes the collateral.
 
+## Terminal failure, narrowly averted
+
+Every one of the five breaks ran a high risk of ending the system as a
+system -- not a recession, but hyperinflation or currency collapse for the
+dollar itself. Each was averted, and each averment made the next break more
+likely, because the fix was always the same: print, guarantee, expand the
+claim structure. The near misses are the argument.
+
+- **1971** was the terminal failure, absorbed. The dollar's constraint was
+  removed, not restored. What was averted was not a crisis but a reckoning:
+  the debt-denominated claims on gold could never all be honored, and
+  Washington chose not to let them be. Every fiat regime since has lived
+  under that decision. The averted failure was a deflationary liquidation of
+  claims; what replaced it was permanent money growth -- 7.7%/yr under
+  Bretton Woods became 10.5%/yr after, and never went back.
+- **2008** averted a cascade no one could size. Lehman's failure touched
+  roughly $62tn of OTC derivatives notional (BIS, mid-2008 -- about 4.5x
+  US GDP at the time) with no legal framework for an orderly resolution of
+  a dealer. AIG's failure would have unwound the hedge funds and pension
+  funds on the other side of its credit default swap book overnight. The
+  TAF facility offered $800bn against roughly $1tn of estimated exposures;
+  the Fed's balance sheet went from $900bn to $4.5tn. The interlocking was
+  real; the printing was the only brake available.
+- **2019** averted a repeat of 2008 in the funding market. On September 16,
+  repo rates spiked to 10% intraday against a 2% target -- overnight funding
+  for the largest financial system in history had locked. The Fed was
+  injecting cash into the banking system within days and announced balance
+  sheet growth before anyone had to ask. Banks and jobs were calm; the
+  funding market was not, and it was the only market that mattered.
+- **2020** averted a sovereign liquidity failure. The US Treasury market --
+  the collateral base of the entire paper economy -- seized in March: bid
+  ask spreads on on-the-run Treasuries went from a few cents to over 40.
+  The Fed stood up unlimited QE and bought every dealer needed. The firewall
+  between fiscal and monetary policy did not survive the month; it has not
+  existed since.
+- **2023** averted a run on the banks that the data said was coming. The
+  system's combined unrealized securities losses reached **-16.2% of equity**
+  at the 2022Q4 peak, while the worst single bank was thousands of percent
+  negative. SVB was the first bank the marks caught. The BTF backstop opened
+  for every bank, and the broad numbers barely moved. The averted failure
+  was a run; the new normal is a permanent backstop.
+
+The pattern in the averting: every time, the alternative to printing was
+not stability. It was a forced liquidation of the claim structure --
+fire sales, defaults, margin cascades -- with no limit set in advance and no
+one in control of the sequence. Printing converts an unknown, potentially
+terminal loss into a known, bounded one: currency debasement. That is why
+the Fed prints. It is also why each averment leaves more claims stacked on
+a thinner real base.
+
+## Who is positioned for the next break
+
+The claim structure is owned, not shared. US households hold roughly
+**$56tn** of financial assets (Fed Z.1) against **$186tn** of federal public
+debt, and the ownership of both is concentrated: the top 10% of households
+hold close to 90% of corporate equity and roughly half of all directly held
+business assets (Fed Z.1, Distributional Financial Accounts). When the
+breakpoint comes and the Fed responds by expanding the currency, the
+expansion arrives first in the assets the connected own, and last -- if at
+all -- in the wages of people who sell labor, not claims.
+
+That asymmetry shapes behavior at the top. Central banks have responded to
+the same arithmetic by moving into the one asset that is no one's liability:
+
+gold. Official institutions bought a net **1,082 tonnes** of gold in 2023,
+**1,037 tonnes** in 2024 (World Gold Council), and roughly **1,045 tonnes**
+in 2025 (WGC) -- the third, fourth, and fifth largest purchases on record,
+and by a wide margin the largest official buying since the 1960s. Central
+banks are not buying gold because they expect to spend it. They are buying
+it because, after fifty years of watching the claim structure expand to
+absorb every break, they are positioning for the one that will not be
+absorbed by printing.
+
+*Moral argument, labeled as such: the reset that any terminal failure forces
+will be administered by the people who own the claims. Programmable currency
+and surveillance payment rails, already in deployment across central banks
+dozens of countries (the BIS surveyed 66 of them in 2024), give whoever
+runs the reset the tools to decide who keeps what. The data cannot tell you
+whether that reset will be fair. It can tell you that the people positioned
+for it know it is coming.*
+
 ## Sources
 
 All figures re-computable from public data. Key series:
@@ -258,6 +339,15 @@ All figures re-computable from public data. Key series:
 - M2 money supply: FRED: `M2SL`.
 - OTC derivatives notional: BIS semi-annual survey, bulk dataset
   `WS_OTC_DERIV2` (data.bis.org).
+- Household financial assets and equity concentration: Fed Z.1
+  Distributional Financial Accounts (FRED: `BOGZ1LF193064105Q`,
+  `BOGZ1FL194090005Q`).
+- Official gold purchases: World Gold Council, Gold Demand Trends
+  (central bank statistics).
+- CBDC survey: BIS survey on central bank digital currencies, 2024
+  (66 of 93 respondents developing or piloting a CBDC).
+- Lehman derivatives exposure and TAF: Fed NY, September 2008;
+  BIS semi-annual derivatives survey, June 2008.
 - SOFR / IORB: FRED: `SOFR`, `IORB`.
 - Case-Shiller: FRED: `CSUSHPINSA`.
 - Nasdaq Composite: FRED: `NASDAQCOM`.
