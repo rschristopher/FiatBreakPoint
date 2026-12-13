@@ -6,7 +6,7 @@
 #   -> zensical build -> commit + push (if material change)
 #
 # Intended to be run manually each week, or later wired to cron/scheduler
-# (see docs/OPERATIONS.md). No cron is installed by this script.
+# (see docs/operations.md). No cron is installed by this script.
 #
 # Usage:
 #   ./weekly.sh            # full run, publish if changed

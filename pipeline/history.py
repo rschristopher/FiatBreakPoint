@@ -3,7 +3,7 @@
 Output: scores_history.csv with columns
     as_of, composite, band, v1_banking, v2_repo, v3_employment, top_measure
 
-Cadence note (docs/DATA_CADENCE.md): daily repo score uses daily data; banking and
+Cadence note (docs/data_cadence.md): daily repo score uses daily data; banking and
 employment scores step with their publication cadence but are computed at daily
 grain here so the stacked chart is continuous. Weekly publish = rows on Mondays.
 """

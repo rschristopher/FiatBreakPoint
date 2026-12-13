@@ -13,7 +13,7 @@ pipeline stateless and idempotent (~90s runtime; correctness over efficiency
 at this scale).
 
 Data quality gate: `audit.py` runs inside every sync and writes
-`data/processed/data_audit.csv`. See `docs/DATA_AUDIT.md` for the current
+`data/processed/data_audit.csv`. See `docs/data_audit.md` for the current
 audit state and provenance of every series.
 
 - **When:** cron weekdays 10:00 ET (after NY Fed SOFR/RRP morning prints,
