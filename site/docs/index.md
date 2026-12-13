@@ -25,32 +25,35 @@ above it, intervention is likely, though the Fed's own judgment decides the
 exact response (in the end, some form of money printing is really all they can
 do). Dashed vertical lines mark historical episodes.*
 
-## Same scores, one episode at a time
+## Options, not a finished page
 
-The long chart above is the instrument. These strips are the same series,
-each on the same 0-100 scale, so a breakpoint is a shape instead of a thin
-spike. The dashed line at 75 is the same line.
+The score chart above is the current instrument. The blocks below are
+alternatives. None of them is adopted. Pick winners and losers.
+
+## Option A. Episode strips
+
+Same scores as the long chart, split into six windows on one 0-100 scale.
+A breakpoint is a shape. Costs a lot of vertical space.
 
 <div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
 <script type="module" src="assets/fb-episodes.mjs"></script>
 
-## Claims per dollar of output
+## Option B. Claims per dollar of output
 
-What the score chart does not show. Scores fall back after a crisis. The
-stock of claims does not return to where it was. Two panels, because debt
-claims and derivative notional are different objects, and one axis would
-hide the debt series.
+Scores fall back. This asks whether the stock of claims does. Two panels,
+because one axis would hide the debt series. It is not a one-way ratchet,
+and the caption says so.
 
 <div id="fb-ratchet" data-json="/assets/data/clip_series.json"></div>
 <script type="module" src="assets/fb-ratchet.mjs"></script>
 
 *Dollars of claims per dollar of annual output. Debt claims (all-sector debt securities and loans) were **$1.5** in the 1971-07 print, the quarter before the gold window closed. The high in this series is **$4.2** in 2020-04. Latest is **$3.6**. The 1971 level has not returned. The high was partly given back. Derivative notional starts at **$8** in 1998 and peaked near **$46** in 2011-01. Latest is **$29**. Contracts were closed after the peak. It is not a one-way ratchet. Equity-market value per dollar of output is not drawn. It is a price, not a stock of debt. It was **$1.0** in 2009-01 and **$3.8** at the latest print.*
 
-## The gold window
+## Option C. The gold window
 
-One break, drawn as a before and an after. Not a price chart. The figures
-are the ones already stated on the
-[breaks page](pillars/how-it-breaks.md). This is not a new series.
+One break, as a before and an after. Not a price chart. The figures are
+already on the [breaks page](pillars/how-it-breaks.md). This adds no new
+series. It only puts the first breakpoint on the front page.
 
 <div style="border-left:4px solid #b8860b;padding:8px 12px;margin:8px 0">
 <p style="margin:0 0 4px;font-weight:600">Before 15 August 1971</p>
@@ -62,7 +65,7 @@ are the ones already stated on the
 <p style="margin:0">Convertibility was suspended. It was not restored. The price floated: $190 in 1974, $850 in 1980, $2,400 and above in 2025. M2 grew about 10.5% a year from 1972 to 1980. Every dollar since is a claim that cannot be redeemed for metal.</p>
 </div>
 
-## One house
+## Option D. One house
 
 A mechanism, not a measurement. Securitization does not turn the land into
 millions. A mortgage is a claim on the same house, usually for less than
@@ -94,7 +97,11 @@ derivatives were about $69tn at the start of 2008. Lehman held about $639bn
 of assets at about 30 to 1. Both figures are on the
 [2008 case](pillars/how-it-breaks.md#2008-the-claim-structure-meets-reality).
 
-## Two economies
+## Option E. Two economies
+
+The measured pile. One year of output under OTC notional, from 1998.
+This is already the scale argument. The question is whether it stays on
+the front page or moves to the article.
 
 <canvas id="fb-clip-chart" data-json="/assets/data/clip_series.json" height="460"></canvas>
 <script type="module" src="/assets/fb-clip-chart.mjs"></script>
