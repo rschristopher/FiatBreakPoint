@@ -139,7 +139,6 @@ def main() -> None:
     v_fb_chart = _v(ASSETS / "fb-chart.mjs")
     v_fb_measures = _v(ASSETS / "fb-measures.mjs")
     v_fb_clip = _v(ASSETS / "fb-clip-chart.mjs")
-    v_fb_hello = _v(ASSETS / "fb-hello.mjs")
     index_md = f"""{GEN_HEADER}# Fiat Breakpoint
 
 **{latest['composite']} / 100 — {band}** (as of {latest['as_of']})
@@ -172,7 +171,10 @@ The current reading, as of {latest['as_of']}:
 | Banking / CRE wall | {latest['v1_banking']} |
 | Employment trap door | {latest['v3_employment']} |
 
-
+<div style="max-width:720px;position:relative;height:300px">
+<canvas id="fb-measures-chart" data-json="assets/data/chart_data.json{v_chart_data}"></canvas>
+</div>
+<script type="module" src="assets/fb-measures.mjs{v_fb_measures}"></script>
 
 *The three measures over time, weekly. The composite above is a noisy-OR
 trigger probability (repo 0.9, banking 0.7, employment 0.6): it reads high
@@ -222,11 +224,6 @@ collateral, and the employment that pays for it all.
 <canvas id="fb-clip-chart" data-json="assets/data/clip_series.json{v_clip_data}"></canvas>
 </div>
 <script type="module" src="assets/fb-clip-chart.mjs{v_fb_clip}"></script>
-
-<div style="max-width:720px;position:relative;height:300px">
-<canvas id="fb-measures-chart" data-json="assets/data/chart_data.json{v_chart_data}"></canvas>
-</div>
-<script type="module" src="assets/fb-hello.mjs{v_fb_hello}"></script>
 
 {clip_caption}
 
