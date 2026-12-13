@@ -35,19 +35,36 @@
   const GREEN = "#17803d";
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
-  const inkOnBand = () => (isDark() ? "#0f172a" : "#f8fafc");
-  const inkFor = (layer) => (!isDark() && layer.lightInk ? layer.lightInk : inkOnBand());
 
-  // BIS order, bottom to top. Each pair is light-mode fill, dark-mode fill.
+  // BIS order, bottom to top. One family of mid-to-dark greys.
+  // Light mode can sit darker on the white page. Dark mode stays in the
+  // same range, only lifted enough to clear the slate background.
+  // Ink is chosen per fill.
   const layers = [
-    { key: "bis_ir_tn", label: "Interest rate", light: "#3e4c59", dark: "#d5dde6" },
-    { key: "bis_fx_tn", label: "Foreign exchange", light: "#a9c8e8", dark: "#7eaddb", lightInk: "#0f172a" },
-    { key: "bis_equity_tn", label: "Equity-linked", light: "#6a5a86", dark: "#c4b3dc" },
-    { key: "bis_credit_tn", label: "Credit derivatives", light: "#a85b45", dark: "#e7b0a0" },
-    { key: "bis_commodity_tn", label: "Commodities", light: "#a6843b", dark: "#e4cf96" },
-    { key: "bis_other_tn", label: "Other", light: "#8b97a3", dark: "#9aabba" },
+    { key: "bis_ir_tn", label: "Interest rate", light: "#2f2f2f", dark: "#555555" },
+    { key: "bis_fx_tn", label: "Foreign exchange", light: "#484848", dark: "#686868" },
+    { key: "bis_equity_tn", label: "Equity-linked", light: "#5a5a5a", dark: "#767676" },
+    { key: "bis_credit_tn", label: "Credit derivatives", light: "#6c6c6c", dark: "#848484" },
+    { key: "bis_commodity_tn", label: "Commodities", light: "#7e7e7e", dark: "#909090" },
+    { key: "bis_other_tn", label: "Other", light: "#909090", dark: "#9a9a9a" },
   ];
   const fillOf = (layer) => (isDark() ? layer.dark : layer.light);
+
+  function relLum(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const r = lin(((n >> 16) & 255) / 255);
+    const g = lin(((n >> 8) & 255) / 255);
+    const b = lin((n & 255) / 255);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function inkFor(layer) {
+    const L = relLum(fillOf(layer));
+    const dark = "#0f172a";
+    const light = "#f8fafc";
+    const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    return contrast(L, relLum(dark)) >= contrast(L, relLum(light)) ? dark : light;
+  }
 
   const n = dates.length;
   const parts = layers.map((layer) => raw[layer.key].slice(start).map((v) => (v == null ? 0 : v)));
