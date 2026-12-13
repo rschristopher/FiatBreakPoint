@@ -68,9 +68,7 @@ def _clip_caption() -> str:
     )
 
 
-def _claims_caption() -> str:
-    """Homepage blurb for the claims-per-output charts. Numbers from the
-    same JSON as the two-economies chart, so the caption cannot drift."""
+
     path = DATA_JSON / "clip_series.json"
     fallback = (
         "*Loans and bonds, and betting contracts, each set against one year "
@@ -98,24 +96,6 @@ def _claims_caption() -> str:
     equity = rows("equity_mkt_tn")
     if not debt or not notion:
         return fallback
-    d1971 = nearest(debt, "1971-08-15")
-    dpeak = max(debt, key=lambda row: row[1])
-    npeak = max(notion, key=lambda row: row[1])
-    e2009 = nearest(equity, "2009-01-01")
-    return (
-        f"*Loans and bonds owed, per dollar of a year of making things, were "
-        f"**${d1971[1]:.1f}** in {d1971[0][:7]}, just before the dollar left "
-        f"gold. The high was **${dpeak[1]:.1f}** in {dpeak[0][:7]}. Latest is "
-        f"**${debt[-1][1]:.1f}**. A year of making things still carries more "
-        f"debt than it did in 1971. "
-        f"Betting contracts were **${notion[0][1]:.0f}** per dollar in "
-        f"{notion[0][0][:4]}, near **${npeak[1]:.0f}** in {npeak[0][:7]}, and "
-        f"**${notion[-1][1]:.0f}** at the latest print. "
-        f"Company shares were **${e2009[1]:.1f}** per dollar in {e2009[0][:7]} "
-        f"and **${equity[-1][1]:.1f}** at the latest print.*"
-    )
-
-
 def main() -> None:
     hist = pd.read_csv(ROOT / "data" / "processed" / "scores_history.csv", parse_dates=["as_of"])
     fdic = pd.read_csv(ROOT / "data" / "processed" / "fdic_aoci_quarterly.csv")
@@ -141,7 +121,6 @@ def main() -> None:
     # --- landing page ---
     band = latest["band"]
     clip_caption = _clip_caption()
-    claims_caption = _claims_caption()
     index_md = f"""{GEN_HEADER}# Fiat Breakpoint
 
 **{latest['composite']} / 100 — {band}** (as of {latest['as_of']})
@@ -213,36 +192,11 @@ ideology.
 ## Each crisis alone
 
 Each time the claims broke, the Federal Reserve was forced to act. The
-paper was not allowed to clear.
+paper was not allowed to clear. Each panel is a named crisis and the Fed's
+forced response, on its own timeline.
 
 <div id="fb-episodes" data-json="assets/data/chart_data.json"></div>
 <script type="module" src="assets/fb-episodes.mjs"></script>
-
-## Paper against a year of making things
-
-The scores fall back after a crisis. A year of making things does not get
-its old, lighter burden back.
-
-<div id="fb-ratchet" data-json="/assets/data/clip_series.json"></div>
-<script type="module" src="assets/fb-ratchet.mjs"></script>
-
-{claims_caption}
-
-## Leaving gold
-
-On 15 August 1971 the dollar could no longer be turned in for gold. That
-limit was never put back. After this, printing to save the paper had no
-metal stop. The figures are on the [breaks page](pillars/how-it-breaks.md).
-
-<div style="border-left:4px solid #b8860b;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">Before 15 August 1971</p>
-<p style="margin:0">The dollar could be turned in for gold at $35 an ounce, a price fixed from 1934. Official gold fell from 22,000 tonnes in 1949 to 8,133 tonnes in 1971. The money supply grew about 7.7% a year from 1960 to 1970.</p>
-</div>
-
-<div style="border-left:4px solid #64748b;padding:8px 12px;margin:8px 0">
-<p style="margin:0 0 4px;font-weight:600">After</p>
-<p style="margin:0">That promise was dropped. It was not put back. The price floated: $190 in 1974, $850 in 1980, $2,400 and above in 2025. The money supply grew about 10.5% a year from 1972 to 1980. Every dollar since is a claim that cannot be turned in for metal.</p>
-</div>
 
 ## Plot of dirt
 

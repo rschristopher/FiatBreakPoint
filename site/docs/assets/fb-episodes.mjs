@@ -5,37 +5,43 @@
 
   const WINDOWS = [
     {
-      title: "1991 recession",
+      title: "The recession that ended with a cut that wasn't enough",
+      subtitle: "1991\u201392: jobs broke, the Fed cut, and credit stayed frozen.",
       from: "1991-01-01",
       to: "1992-12-31",
       note: "Jobs broke. The Fed cut rates to restart lending.",
     },
     {
-      title: "2001 recession",
+      title: "The stock bust that found its way into houses",
+      subtitle: "2000\u201302: the dot-com bust showed up later, in jobs and banks.",
       from: "2000-01-01",
       to: "2002-11-30",
       note: "The stock bust showed up later, in jobs and banks. The Fed cut, and the new credit went into houses.",
     },
     {
-      title: "2008",
+      title: "When banks, jobs, and funding all broke at once",
+      subtitle: "2007\u201309: the Fed bought the paper rather than let it burn.",
       from: "2007-01-01",
       to: "2009-12-31",
       note: "Banks, jobs, and funding all broke. The Fed bought the paper rather than let it burn.",
     },
     {
-      title: "2019 repo",
+      title: "The night the funding market locked",
+      subtitle: "Sept 2019: banks and jobs were calm. Funding was not. The Fed still had to step in.",
       from: "2019-01-01",
       to: "2019-12-31",
       note: "Funding locked. Banks and jobs were calm. The Fed still had to step in.",
     },
     {
-      title: "2020",
+      title: "The bond market seizure and the unlimited print",
+      subtitle: "March 2020: the Fed printed without a limit. Jobs broke after.",
       from: "2020-01-01",
       to: "2021-06-30",
       note: "The bond market seized. The Fed printed without a limit. Jobs broke after.",
     },
     {
-      title: "2023 SVB",
+      title: "One bank failed, and the backstop opened anyway",
+      subtitle: "March 2023 SVB: the broad numbers barely moved.",
       from: "2022-06-01",
       to: "2024-06-30",
       note: "One bank failed. The broad numbers barely moved. The Fed opened a backstop anyway.",
@@ -69,6 +75,41 @@
     let best = null;
     for (const v of vals) if (v != null && (best == null || v > best)) best = v;
     return best;
+  }
+
+  /* Zoom the axis to the window's own action instead of a flat 0-100:
+     pad the peak upward and the trough downward, always keeping the 75
+     trigger line in view when the data comes near it. */
+  function yScaleFor(series) {
+    let lo = 100;
+    let hi = 0;
+    for (const vals of series) {
+      for (const v of vals) {
+        if (v == null) continue;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+    }
+    if (hi === 0) hi = 100;
+    if (lo === 100) lo = 0;
+    // Keep 75 in frame when the window approaches it.
+    if (hi >= 50 && lo < 75) hi = Math.max(hi, 75);
+    const pad = Math.max((hi - lo) * 0.12, 2);
+    let min = Math.max(0, Math.floor((lo - pad) / 5) * 5);
+    let max = Math.min(100, Math.ceil((hi + pad) / 5) * 5);
+    if (max - min < 20) {
+      const mid = (max + min) / 2;
+      min = Math.max(0, Math.floor(mid - 10));
+      max = Math.min(100, Math.ceil(mid + 10));
+    }
+    const span = max - min;
+    const step = span <= 30 ? 5 : span <= 60 ? 10 : 25;
+    return {
+      min,
+      max,
+      ticks: { stepSize: step, color: tick(), font: { size: 10 } },
+      grid: { color: grid() },
+    };
   }
   function fmt(v) {
     return v == null ? "not scored" : String(v);
@@ -109,6 +150,13 @@
     h.textContent = w.title;
     h.style.margin = "14px 0 2px";
     root.appendChild(h);
+
+    if (w.subtitle) {
+      const sub = document.createElement("p");
+      sub.style.cssText = "font-size:13px;margin:0 0 4px;color:#888";
+      sub.textContent = w.subtitle;
+      root.appendChild(sub);
+    }
 
     const wrap = document.createElement("div");
     wrap.style.cssText = "position:relative;height:150px";
@@ -189,12 +237,7 @@
               ticks: { maxTicksLimit: 4, color: tick(), font: { size: 10 } },
               grid: { color: grid() },
             },
-            y: {
-              min: 0,
-              max: 100,
-              ticks: { stepSize: 25, color: tick(), font: { size: 10 } },
-              grid: { color: grid() },
-            },
+            y: yScaleFor([repo, banking, employment, comp]),
           },
         },
         plugins: [line75],
