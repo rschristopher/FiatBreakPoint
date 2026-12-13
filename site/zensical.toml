@@ -18,8 +18,8 @@ nav = [
       "pillars/real-vs-paper.md",
       "pillars/structural-instability.md",
       "pillars/confidence-in-fiat.md",
-      "pillars/central-bank-speak.md",
     ] },
+  { "Translating central-bank speak" = "central-bank-speak.md" },
   { "Data" = [
       "data/index.md",
       "data/methodology.md",
