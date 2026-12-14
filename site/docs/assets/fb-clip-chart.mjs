@@ -100,6 +100,15 @@
       const px = (i) => x.getPixelForValue(dates[i]);
       const py = (v) => y.getPixelForValue(v);
 
+      // Legend select/unselect: a dataset is hidden when the user toggles
+      // it off. The bands are painted here (not by Chart.js datasets), so
+      // the paint pass must honor visibility itself. Dataset 0 is output,
+      // datasets 1..layers.length are the BIS layers in order.
+      const visible = (dsIndex) => {
+        const meta = chart.getDatasetMeta(dsIndex);
+        return meta && meta.hidden !== true;
+      };
+
       function band(i0, i1, y0at, y1at, color) {
         if (i1 < i0) return;
         ctx.beginPath();
@@ -121,8 +130,9 @@
       );
       ctx.clip();
 
-      band(0, n - 1, () => 0, (i) => gdp[i], GREEN);
+      if (visible(0)) band(0, n - 1, () => 0, (i) => gdp[i], GREEN);
       for (let k = 0; k < layers.length; k++) {
+        if (!visible(k + 1)) continue;
         let run = null;
         for (let i = 0; i <= n; i++) {
           const on = i < n && parts[k][i] > 0 && gdp[i] != null;
