@@ -20,6 +20,7 @@ nav = [
       "pillars/confidence-in-fiat.md",
     ] },
   { "Translating central-bank speak" = "central-bank-speak.md" },
+  { "Glossary" = "glossary.md" },
   { "Data" = [
       "data/index.md",
       "data/methodology.md",
