@@ -270,8 +270,7 @@
     },
     options: {
       responsive: true,
-      maintainAspectRatio: true,
-      aspectRatio: 1.45,
+      maintainAspectRatio: false,
       animation: false,
       layout: { padding: { top: 18, right: 4 } },
       interaction: { mode: "index", intersect: false },

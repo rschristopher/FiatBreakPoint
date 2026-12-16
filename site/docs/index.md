@@ -4,7 +4,7 @@
 **22.6 / 100 — BENIGN** (as of 2026-12-11)
 
 <div style="max-width:720px">
-<canvas id="fb-chart" data-json="assets/data/chart_data.json?v=ca68891334" height="180"></canvas>
+<canvas id="fb-chart" data-json="assets/data/chart_data.json?v=ca68891334" height="280"></canvas>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="assets/fb-chart.mjs?v=98990968a8"></script>
@@ -83,10 +83,10 @@ where the fiat economy's claims meet reality and force the Fed's hand: the
 funding market that keeps the claims liquid, the banks holding the
 collateral, and the employment that pays for it all.
 
-<div style="max-width:720px;position:relative;height:300px">
+<div style="max-width:720px;position:relative;height:400px">
 <canvas id="fb-clip-chart" data-json="assets/data/clip_series.json?v=ec86e6023c"></canvas>
 </div>
-<script type="module" src="assets/fb-clip-chart.mjs?v=a94daa24eb"></script>
+<script type="module" src="assets/fb-clip-chart.mjs?v=352adfa26a"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, fiat-economy OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts. [Full article: the real economy vs. the fiat economy](pillars/real-vs-fiat.md).*
 
