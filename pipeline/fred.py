@@ -40,6 +40,10 @@ SERIES: dict[str, dict[str, str]] = {
     "FEDFUNDS": "Effective federal funds rate (monthly)",
     "DGS10": "10-year treasury yield (daily)",
     "CSUSHPINSA": "Case-Shiller national home price index (monthly)",
+    "GOLDAMGBD228NLBM": "Gold fixing price, London AM (daily, London Bullion Market)",
+    "CPIAUCSL": "CPI for all urban consumers (monthly)",
+    "M1SL": "M1 money stock (monthly)",
+    "M2SL": "M2 money stock (monthly)",
 }
 
 

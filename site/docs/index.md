@@ -101,68 +101,73 @@ which it becomes unavoidable.
 
 ## Case Study: A Plot of Dirt
 
-In 1971, a parcel of dirt sold for ten thousand dollars. One local loan
-stood against it, repaid over thirty years with interest -- twenty-five
-thousand dollars in total, accounted for by one borrower, one lender, and
-one piece of land. At that same time, a cup of coffee cost fifteen cents in
-the real economy.
+Imagine a parcel of land. In 1971 it sells for ten thousand dollars -- a
+price that, measured in the metal the dollar was still supposed to represent,
+is 285 ounces of gold. One local loan stands against it. The borrower repays
+over thirty years: twenty-five thousand dollars in total, one lender, one
+borrower, one piece of dirt. At that same time, a cup of coffee costs fifteen
+cents in the real economy.
 
-That was the whole relationship between the dirt and the money: one claim on
-one asset, matched one-to-one.
+That is the whole relationship between the dirt and the money: one claim on
+one asset, matched one-to-one. Nothing else references the land. Nothing
+else promises anything about it.
 
-Thirty-four years later, the same parcel -- unchanged, still dirt -- carried
-a stack of claims worth thirty million dollars. Three thousand times the
-land it rested on. At that same time, a cup of coffee cost six and a half
-dollars to ten, in dollars that had lost more than ninety-five percent of
-their purchasing power since 1971.
+Now imagine the same parcel today. It is still dirt. It has not gained a
+single acre. But stacked above it now sit claims worth thirty million
+dollars -- three thousand times the land they rest on. And the dollar that
+prices them has lost 97 percent of its purchasing power since 1971: the
+money supply grew thirty-four-fold, and the gold price went from $35 an ounce
+to over $4,000. Ten thousand dollars in 1971 would buy about eighty-one
+thousand dollars of goods today. The parcel's claims did not grow because
+the land grew. They grew because the dollar shrank -- and because everyone
+who touched the land wrote another promise about it.
 
-Here is how a plot of dirt accumulates thirty million dollars of paper.
+Here is the stack, layer by layer.
 
 The land itself is worth about five hundred thousand dollars in today's
-money. But it has been borrowed against: **$1.1 million** in loans. Its
-payments have been cut into slices and sold as a mortgage bond:
-**$500,000**. The same collateral has been pledged again and again down a
-chain of lenders, each of whom believes they stand first in line:
-**$1.4 million**. The company that owns the surrounding development is
-counted in the stock market, and this parcel's share of that valuation:
-**$9 million**. Pensions and funds have borrowed against those shares, twice
-over: **$13.5 million**. And contracts -- bets on the payments, insurance on
-the bets, more bets on the insurance -- reference the whole structure:
-**$5 million**.
+money. Above it sit the claims:
 
-No new dirt was created. No new coffee was grown. Only claims: the same land
-backing the same dollar of value, sold as collateral, counted as equity,
-pledged again, borrowed against again, and wagered on again. Each layer is a
-promise about a promise about the dirt. Every one of them cannot be honored
-at once.
+- **$1.1 million** in loans, borrowed against the dirt itself.
+- **$500,000** in a mortgage bond -- the parcel's payments, cut into slices
+  and sold to investors who will never see the land.
+- **$1.4 million** in a pledge chain -- the same collateral pledged again
+  and again down a line of lenders, each of whom believes they stand first.
+- **$9 million** in company shares -- the parcel's share of the market
+  valuation of the firm that owns the surrounding development.
+- **$13.5 million** in pension and stock loans -- money borrowed against
+  those shares, twice over.
+- **$5 million** in contracts -- bets on the payments, insurance on the
+  bets, and more bets on the insurance.
 
-What happens when the promises are called at the same time?
+No new dirt was created. No new coffee was grown. Every layer is a promise
+about a promise about the dirt, and every promise cannot be honored at once.
 
-In 2008, and again in 2020, the claims on assets like this parcel came due
+What happens when they are called at the same time?
+
+In 2008, and again in 2020, claims on assets like this parcel came due
 faster than the real economy could pay them. The pledge chains jammed:
 lenders who thought they held first claim discovered they were holding paper
 about paper. The bond market seized. The banks that had lent against the
 collateral demanded it back.
 
-The alternative was liquidation -- fire sales, in which everyone sells at
-once, prices collapse, and the real value of the dirt is destroyed along
-with the claims. So the Federal Reserve did what it has done every time: it
-printed, and bought the claims at full price. The stack was saved. The
-coffee kept its price -- for a while.
+The alternative was liquidation: fire sales, in which everyone sells at once,
+prices collapse, and the real value of the dirt is destroyed along with the
+claims. So the Federal Reserve did what it has done every time -- it printed,
+and bought the claims at full price. The stack was saved. The coffee kept
+its price, for a while.
 
-But the printing does not vanish. It enters the economy as new dollars
-bidding against the same goods. The parcel did not gain a single acre. The
-coffee did not gain a single bean. But the dollars chasing them multiplied,
-and so their prices rose: fifteen cents in 1971, a dollar and eighty-five
-cents by 2005, four and a half dollars after the rescue, and six and a half
-to ten dollars today.
+But printing does not vanish. It enters the economy as new dollars bidding
+against the same goods. The parcel gained no acre. The coffee gained no
+bean. The dollars chasing them multiplied, and their prices rose: fifteen
+cents in 1971, a dollar and eighty-five cents by 2005, four and a half
+dollars after the rescue, six and a half to ten dollars today.
 
-This is the unwind -- not a collapse of the paper economy into the real one,
+This is the unwind. Not the paper economy collapsing into the real economy,
 but the real economy absorbing the paper economy, dollar by dollar. When the
-claims finally stop being honored, the loss does not land on the claim
-structure, which is printed away. It lands on the dirt: repriced upward in
-the only currency that cannot be printed. Every rescue makes the next rescue
-larger, and every rescue makes the dirt -- and the coffee -- more expensive.
+claims stop being honored, the loss does not land on the claim structure,
+which is printed away. It lands on the dirt -- repriced upward in the only
+currency that cannot be printed. Every rescue makes the next rescue larger,
+and every rescue makes the dirt, and the coffee, more expensive.
 
 The parcel never became more land. The coffee never became more coffee. The
 claims did. And the bill for saving them arrives, as it always has, in the
