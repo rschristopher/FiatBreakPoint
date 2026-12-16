@@ -100,13 +100,13 @@ which it becomes unavoidable.
 
 ## Case Study: A Plot of Dirt
 
-Imagine a parcel of land. In 1971 it sells for ten thousand dollars --
-about thirty acres at the then-average American farmland value of roughly
-$310 an acre (USDA). Priced in the metal the dollar was still supposed to
-represent, ten thousand dollars is 285 ounces of gold. One local loan stands
-against it. The borrower repays
-over thirty years: twenty-five thousand dollars in total, one lender, one
-borrower, one piece of dirt. At that same time, a cup of coffee costs fifteen
+Imagine a parcel of land: forty acres, out in the counties, selling for
+ten thousand dollars in 1971 -- two hundred fifty dollars an acre, a
+fourth below the then-average American farmland value (USDA, roughly
+$310). Priced in the metal the dollar was still supposed to represent,
+ten thousand dollars is 285 ounces of gold. One local loan stands against
+it. The borrower repays over thirty years: twenty-five thousand dollars in
+total, one lender, one borrower, one piece of dirt. At that same time, a cup of coffee costs fifteen
 cents in the real economy.
 
 That is the whole relationship between the dirt and the money: one claim on
