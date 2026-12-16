@@ -240,9 +240,11 @@ which it becomes unavoidable.
 
 ## Case Study: A Plot of Dirt
 
-Imagine a parcel of land. In 1971 it sells for ten thousand dollars -- a
-price that, measured in the metal the dollar was still supposed to represent,
-is 285 ounces of gold. One local loan stands against it. The borrower repays
+Imagine a parcel of land. In 1971 it sells for ten thousand dollars --
+about thirty acres at the then-average American farmland value of roughly
+$310 an acre (USDA). Priced in the metal the dollar was still supposed to
+represent, ten thousand dollars is 285 ounces of gold. One local loan stands
+against it. The borrower repays
 over thirty years: twenty-five thousand dollars in total, one lender, one
 borrower, one piece of dirt. At that same time, a cup of coffee costs fifteen
 cents in the real economy.
@@ -252,30 +254,36 @@ one asset, matched one-to-one. Nothing else references the land. Nothing
 else promises anything about it.
 
 Now imagine the same parcel today. It is still dirt. It has not gained a
-single acre. But stacked above it now sit claims worth thirty million
-dollars -- three thousand times the land they rest on. And the dollar that
-prices them has lost 97 percent of its purchasing power since 1971: the
-money supply grew thirty-four-fold, and the gold price went from $35 an ounce
-to over $4,000. Ten thousand dollars in 1971 would buy about eighty-one
-thousand dollars of goods today. The parcel's claims did not grow because
-the land grew. They grew because the dollar shrank -- and because everyone
-who touched the land wrote another promise about it.
+single acre. But stacked above it now sit claims worth more than five
+hundred million dollars -- a thousand times the land they rest on. And the
+dollar that prices them has lost over 99 percent of its value since 1971,
+measured in the metal it used to stand for: gold was $35 an ounce when the
+window closed; it traded at $3,691 on December 11, 2026, and peaked at
+$5,148 in March. A dollar today buys less than one penny of the gold a
+dollar once promised. Measured in goods instead, the loss is "only" about
+97 percent -- ten thousand dollars in 1971 buys about eighty-one thousand
+dollars of stuff today. But the same 285 ounces that sold for ten thousand
+dollars in 1971 would sell for over a million today. It is the same dirt.
+Only the dollar shrank. The parcel's claims did not grow because the land
+grew. They grew because the dollar shrank -- and because everyone who
+touched the land wrote another promise about it.
 
 Here is the stack, layer by layer.
 
 The land itself is worth about five hundred thousand dollars in today's
 money. Above it sit the claims:
 
-- **$1.1 million** in loans, borrowed against the dirt itself.
-- **$500,000** in a mortgage bond -- the parcel's payments, cut into slices
-  and sold to investors who will never see the land.
-- **$1.4 million** in a pledge chain -- the same collateral pledged again
+- **$18 million** in loans, borrowed against the dirt itself -- dozens of
+  times what the dirt could fetch at a forced sale.
+- **$8 million** in a mortgage bond -- the parcel's payments, cut into
+  slices and sold to investors who will never see the land.
+- **$22 million** in a pledge chain -- the same collateral pledged again
   and again down a line of lenders, each of whom believes they stand first.
-- **$9 million** in company shares -- the parcel's share of the market
+- **$130 million** in company shares -- the parcel's share of the market
   valuation of the firm that owns the surrounding development.
-- **$13.5 million** in pension and stock loans -- money borrowed against
+- **$175 million** in pension and stock loans -- money borrowed against
   those shares, twice over.
-- **$5 million** in contracts -- bets on the payments, insurance on the
+- **$150 million** in contracts -- bets on the payments, insurance on the
   bets, and more bets on the insurance.
 
 No new dirt was created. No new coffee was grown. Every layer is a promise
