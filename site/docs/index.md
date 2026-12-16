@@ -69,7 +69,7 @@ reserve-balance print.*
 ## The Fiat Economy
 
 The three measures watch the places where claims break. They matter because
-the economy is two economies. One is the **real economy**: goods and services
+there are two economies. One is the **real economy**: goods and services
 -- people working, paying their bills, making things. The other is the
 **fiat economy**: financialization, rehypothecation chains, derivatives,
 claims on claims -- now orders of magnitude larger than the real economy it
