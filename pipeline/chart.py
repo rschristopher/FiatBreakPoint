@@ -48,9 +48,13 @@ def main() -> None:
     cols = ["v2_repo", "v1_banking", "v3_employment"]
     stacked = df[cols].values
     order = np.argsort(-stacked, axis=1)  # rank per row
+    # Per row, take the column ranked i-th. NOTE: values[:, order[:, i]] would
+    # be 2-axis fancy indexing -> a (rows, rows) grid per series (~88M elements
+    # x3, OOM). Index per-row instead.
+    rows = np.arange(len(stacked))
     ax.stackplot(
         df.index,
-        *[df[cols].values[:, order[:, i]] for i in range(3)],
+        *[stacked[rows, order[:, i]] for i in range(3)],
         colors=[COLORS[c] for c in cols],
         alpha=0.85,
         labels=[LABELS[c] for c in cols],
