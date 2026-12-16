@@ -240,69 +240,93 @@ which it becomes unavoidable.
 
 ## Case Study: A Plot of Dirt
 
-Imagine a parcel of land: twenty acres, sold in 1971 for ten thousand
-dollars. Priced in the metal the dollar was still supposed to represent,
-that was 285 ounces of gold. One loan stood against it, repaid over thirty
-years. One lender, one borrower, one piece of dirt. A cup of coffee cost
-fifteen cents.
+### 1971: one currency
 
-That is the whole relationship between the dirt and the money: one claim on
-one asset, matched one-to-one. Nothing else references the land. Nothing
-else promises anything about it.
+In 1971, a farmer bought twenty acres of dirt for ten thousand dollars.
+Measured in the metal the dollar was still supposed to represent, that was
+290 ounces of gold at the official $35 Bretton Woods peg. To buy it, he
+walked into a local bank and signed one thirty-year note. The bank lent out
+real deposits collected from local savers. The farmer paid the note down
+from crops sold in the real economy. Down the road, a diner poured a cup of
+coffee for a quarter.
 
-Now imagine the same parcel today. It is still dirt. It has not gained a
-single acre. But the dollar that prices it has lost over 99 percent of its
-value: gold was $35 an ounce when the window closed; it trades at $3,691
-today and peaked at $5,148 in March. A dollar now buys less than one penny
-of the gold it once promised. The same 285 ounces that sold for ten
-thousand dollars in 1971 would sell for over a million today. Same dirt.
-Only the dollar shrank.
+Back then there was only one kind of money. The cash in the farmer's pocket,
+the deposits in the bank's vault, and the collateral backing the loan all
+operated in the same closed loop. One parcel of dirt supported one claim.
+Nothing else referenced it.
+
+### Today: two economies, two monies
+
+That same twenty acres has not gained a single square foot of soil. Yet the
+dollar that prices it has lost over 99 percent of its value: gold was $35 an
+ounce when the window closed; it trades at $3,691 today and peaked at $5,148
+in March. A dollar now buys less than one penny of the gold it once
+promised. The same 290 ounces that sold for ten thousand dollars in 1971
+would sell for over a million today. Same dirt. Only the dollar shrank.
 
 And the claims stacked on that dirt have not shrunk -- they have multiplied.
 The land is worth about half a million dollars in today's money. Above it
-sit claims worth half a billion, a thousand times the dirt they rest on:
+sit claims worth half a billion, a thousand times the dirt they rest on.
 
-- **$20 million** in loans, borrowed against the dirt itself.
-- **$10 million** in a mortgage bond -- the parcel's payments, cut into
-  slices and sold to investors who will never see the land.
-- **$25 million** in a pledge chain -- the same collateral pledged again and
-  again down a line of lenders, each of whom believes they stand first.
-- **$150 million** in company shares -- the parcel's share of the market
-  valuation of the firm that owns the surrounding development.
-- **$200 million** in pension and stock loans -- money borrowed against
-  those shares, twice over.
-- **$100 million** in contracts -- bets on the payments, insurance on the
-  bets, and more bets on the insurance.
+That gap exists because the economy split into two monetary tiers after
+August 1971:
 
-No new dirt was created. No new coffee was grown. Every layer is a promise
-about a promise about the dirt, and every promise cannot be honored at once.
+- **Tier 1 -- the real economy (cash).** Wage earners, farmers, and small
+  businesses earn and spend retail dollars: checking balances and paper
+  bills. They earn it through labor and spend it on physical goods.
+- **Tier 2 -- the fiat economy (collateral).** Banks, primary dealers, and
+  funds do not use checking accounts as money; to them, cash is an uninsured
+  liability. Their money is pristine collateral and the credit capacity
+  manufactured against it.
 
-What happens when they are called at the same time?
+Here is how Tier 2 turns a half-million-dollar parcel of dirt into a half-
+billion-dollar monetary base:
 
-In 2008, and again in 2020, claims on assets like this parcel came due
-faster than the real economy could pay them. The pledge chains jammed:
-lenders who thought they held first claim discovered they were holding paper
-about paper. The bond market seized. The banks demanded their collateral
-back. The alternative was liquidation -- everyone selling at once, prices
-collapsing, the dirt's real value destroyed along with the claims. So the
-Federal Reserve did what it has done every time: it printed, and bought the
-claims at full price. The stack was saved.
+1. **The mortgage ($20M).** A commercial lender writes a loan against the
+   appraised development value of the land.
+2. **The securitization ($10M).** That loan is sliced into a mortgage-backed
+   security and sold to an institutional investor.
+3. **The repo chain ($25M).** A prime broker pledges that bond overnight in
+   the repo market for cash -- then the repo lender rehypothecates the same
+   bond to back another trade down the chain.
+4. **The equity ($150M).** The parcel sits on the balance sheet of a
+   publicly traded developer, inflating its market capitalization.
+5. **The margin stack ($200M).** Pension funds and hedge funds borrow cash
+   against those shares, twice over.
+6. **The derivatives ($100M).** Dealers write interest-rate swaps, credit
+   default swaps, and options referencing the payment streams below.
 
-But printing does not vanish. It enters the economy as new dollars bidding
-against the same goods. The parcel gained no acre. The coffee gained no
-bean. The dollars chasing them multiplied, and prices rose: fifteen cents
-in 1971, four and a half dollars after the rescue, ten today.
+The farmer in Tier 1 never sees this stack. To him, the land is still just
+dirt that grows crops. To Tier 2 insiders, that dirt is raw collateral --
+the foundation for six layers of overlapping promises, each pledged to a
+different counterparty who believes they hold first claim.
 
-This is the unwind. Not the paper economy collapsing into the real economy,
-but the real economy absorbing the paper economy, dollar by dollar. When
-the claims stop being honored, the loss does not land on the claim
-structure, which is printed away. It lands on the dirt -- repriced upward
-in the only currency that cannot be printed. Every rescue makes the next
-rescue larger, and the dirt, and the coffee, more expensive.
+### How the bill arrives
 
-The parcel never became more land. The coffee never became more coffee. The
-claims did. And the bill for saving them arrives, as it always has, in the
-price of things that are real.
+Because every layer in Tier 2 is funded with short-term debt, the entire
+half-billion-dollar tower depends on one condition: nobody asks for
+settlement at the same time.
+
+In 2008, in September 2019, and in March 2020, they did. Rehypothecation
+chains jammed. Repo lenders demanded higher haircuts overnight. Left alone,
+the stack would have liquidated down to the value of the dirt -- wiping out
+the institutions holding the upper layers. So the Federal Reserve stepped in
+to defend Tier 2. It created new reserves out of nothing and bought the
+impaired claims at par, keeping the collateral chains liquid.
+
+But liquidity created to save Tier 2 never stays sealed inside Wall Street.
+Insiders borrow against their rescued portfolios and buy real assets. New
+dollars leak out of the collateral markets and into the real economy,
+bidding against wage earners for finite goods.
+
+The twenty acres gained no soil. The coffee harvest gained no beans. Yet the
+quarter cup of coffee from 1971 now costs six and a half to ten dollars.
+
+This is the mechanics of a fiat unwind. The paper claims are never allowed to
+fail; instead, their losses are absorbed by the currency itself. Every rescue
+preserves the insider's collateral stack at the direct expense of the wage
+earner's purchasing power -- repricing the dirt, and the coffee, upward
+forever.
 """
     (DOCS / "index.md").write_text(index_md)
 
