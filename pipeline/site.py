@@ -176,10 +176,13 @@ The current reading, as of {latest['as_of']}:
 </div>
 <script type="module" src="assets/fb-measures.mjs{v_fb_measures}"></script>
 
-*The three measures over time, weekly. The composite above is a noisy-OR
-trigger probability (repo 0.9, banking 0.7, employment 0.6): it reads high
-when ANY measure is in trigger territory, because the Fed has been forced to
-act on single-measure crises -- September 2019 repo, March 2023 SVB. Bands:
+*The three measures over time, weekly. The composite above is not an average.
+A financial system is like a submarine hull: if one compartment floods --
+repo in 2019, banking in 2023 -- the whole vessel sinks, even if the other
+two are bone dry. So the composite is a noisy-OR trigger probability (repo
+0.9, banking 0.7, employment 0.6): it reads high when ANY measure is in
+trigger territory, because the Fed has been forced to act on single-measure
+crises -- September 2019 repo, March 2023 SVB. Bands:
 &lt;25 benign, 25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions. A high
 score means conditions resembling those that forced intervention in the past
 are present -- nothing more, and nothing less. Click a name in the legend to
