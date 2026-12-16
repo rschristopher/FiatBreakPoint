@@ -9,10 +9,10 @@ central bank's hand.
 ## The chart
 
 <div style="max-width:720px">
-<canvas id="fb-clip-chart" data-json="assets/data/clip_series.json?v=ec86e6023c" height="460"></canvas>
+<canvas id="fb-clip-chart" data-json="../assets/data/clip_series.json?v=ec86e6023c" height="460"></canvas>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="assets/fb-clip-chart.mjs?v=b4de2990cc"></script>
+<script type="module" src="../assets/fb-clip-chart.mjs?v=b4de2990cc"></script>
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins.
 Bottom band: one year of US output. Stacked on it, the fiat economy
