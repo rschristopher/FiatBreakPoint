@@ -237,10 +237,10 @@ buying government bonds for the next regime. They are buying gold -- a net
 largest official buying since the 1960s. They know what's coming.
 
 This site does not take sides on the reset. It measures the conditions under
-which it becomes unavoidable. The essays are where the argument lives:
-[the real economy vs. the fiat economy](pillars/real-vs-fiat.md) -- the
-scale; [when fiat broke](pillars/how-it-breaks.md) -- the five breakpoints
-and the terminal failures each one narrowly averted.
+which it becomes unavoidable. For the full argument, see [the real economy
+vs. the fiat economy](pillars/real-vs-fiat.md) and [when fiat
+broke](pillars/how-it-breaks.md) -- the five breakpoints and the terminal
+failures each one narrowly averted.
 
 All inputs are public and re-computable. No forecasts, no remedies, no
 ideology.
