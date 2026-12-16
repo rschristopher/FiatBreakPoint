@@ -237,52 +237,76 @@ buying government bonds for the next regime. They are buying gold -- a net
 largest official buying since the 1960s. They know what's coming.
 
 This site does not take sides on the reset. It measures the conditions under
-which it becomes unavoidable. For the full argument, see [the real economy
-vs. the fiat economy](pillars/real-vs-fiat.md) and [when fiat
-broke](pillars/how-it-breaks.md) -- the five breakpoints and the terminal
-failures each one narrowly averted.
-
-All inputs are public and re-computable. No forecasts, no remedies, no
-ideology.
+which it becomes unavoidable.
 
 ## Case Study: A Plot of Dirt
 
-<div style="border-left:4px solid #16a34a;padding:8px 12px;margin:12px 0">
-<p style="margin:0 0 6px;font-weight:600">1971. The dollar leaves gold.</p>
-<p style="margin:0">A $10,000 parcel. One local loan. Paid back over 30 years: $25,172. No bundle. No pledge chain.</p>
-<p style="margin:6px 0 0">A cup of coffee: $0.15.</p>
-</div>
+In 1971, a parcel of dirt sold for ten thousand dollars. One local loan
+stood against it, repaid over thirty years with interest -- twenty-five
+thousand dollars in total, accounted for by one borrower, one lender, and
+one piece of land. At that same time, a cup of coffee cost fifteen cents in
+the real economy.
 
-<div style="border-left:4px solid #64748b;padding:8px 12px;margin:12px 0">
-<p style="margin:0 0 6px;font-weight:600">2005. The same parcel, repriced to $100,000.</p>
-<p style="margin:0">Bundled into a mortgage bond: $100,000.</p>
-<p style="margin:0">Pledged again, three times: $271,000.</p>
-<p style="margin:0">Counted in company shares: $1,500,000.</p>
-<p style="margin:0">Borrowed against by pensions and stock loans: $2,250,000.</p>
-<p style="margin:0">Contracts on the payments: $1,000,000.</p>
-<p style="margin:6px 0 0">Stack: $5,340,000. 53 times the land.</p>
-<p style="margin:6px 0 0">The same cup of coffee: $1.85.</p>
-</div>
+That was the whole relationship between the dirt and the money: one claim on
+one asset, matched one-to-one.
 
-<div style="border-left:4px solid #b45309;padding:8px 12px;margin:12px 0">
-<p style="margin:0 0 6px;font-weight:600">2008 and 2020. The stack freezes.</p>
-<p style="margin:0">The $5,340,000 of claims threatens to burn. The Federal Reserve prints, buys the bonds, and saves the pledge market at full price.</p>
-<p style="margin:6px 0 0">The same cup of coffee: $4.50.</p>
-</div>
+Thirty-four years later, the same parcel -- unchanged, still dirt -- carried
+a stack of claims worth thirty million dollars. Three thousand times the
+land it rested on. At that same time, a cup of coffee cost six and a half
+dollars to ten, in dollars that had lost more than ninety-five percent of
+their purchasing power since 1971.
 
-<div style="border-left:4px solid #334155;padding:8px 12px;margin:12px 0">
-<p style="margin:0 0 6px;font-weight:600">2026. The same parcel, now $500,000 in cheaper dollars.</p>
-<p style="margin:0">Loans: $1,140,000.</p>
-<p style="margin:0">Mortgage bond: $500,000.</p>
-<p style="margin:0">Pledge chain: $1,350,000.</p>
-<p style="margin:0">Company shares: $9,000,000.</p>
-<p style="margin:0">Pension and stock loans: $13,500,000.</p>
-<p style="margin:0">Contracts: $5,000,000.</p>
-<p style="margin:6px 0 0">Stack: $30,490,000. 3,049 times the 1971 land.</p>
-<p style="margin:6px 0 0">The same cup of coffee: $6.50 to $10.</p>
-</div>
+Here is how a plot of dirt accumulates thirty million dollars of paper.
 
-The parcel did not become more land. The coffee did not become more coffee. The claims on the parcel did. Every time those claims were saved, the coffee cost more dollars.
+The land itself is worth about five hundred thousand dollars in today's
+money. But it has been borrowed against: **$1.1 million** in loans. Its
+payments have been cut into slices and sold as a mortgage bond:
+**$500,000**. The same collateral has been pledged again and again down a
+chain of lenders, each of whom believes they stand first in line:
+**$1.4 million**. The company that owns the surrounding development is
+counted in the stock market, and this parcel's share of that valuation:
+**$9 million**. Pensions and funds have borrowed against those shares, twice
+over: **$13.5 million**. And contracts -- bets on the payments, insurance on
+the bets, more bets on the insurance -- reference the whole structure:
+**$5 million**.
+
+No new dirt was created. No new coffee was grown. Only claims: the same land
+backing the same dollar of value, sold as collateral, counted as equity,
+pledged again, borrowed against again, and wagered on again. Each layer is a
+promise about a promise about the dirt. Every one of them cannot be honored
+at once.
+
+What happens when the promises are called at the same time?
+
+In 2008, and again in 2020, the claims on assets like this parcel came due
+faster than the real economy could pay them. The pledge chains jammed:
+lenders who thought they held first claim discovered they were holding paper
+about paper. The bond market seized. The banks that had lent against the
+collateral demanded it back.
+
+The alternative was liquidation -- fire sales, in which everyone sells at
+once, prices collapse, and the real value of the dirt is destroyed along
+with the claims. So the Federal Reserve did what it has done every time: it
+printed, and bought the claims at full price. The stack was saved. The
+coffee kept its price -- for a while.
+
+But the printing does not vanish. It enters the economy as new dollars
+bidding against the same goods. The parcel did not gain a single acre. The
+coffee did not gain a single bean. But the dollars chasing them multiplied,
+and so their prices rose: fifteen cents in 1971, a dollar and eighty-five
+cents by 2005, four and a half dollars after the rescue, and six and a half
+to ten dollars today.
+
+This is the unwind -- not a collapse of the paper economy into the real one,
+but the real economy absorbing the paper economy, dollar by dollar. When the
+claims finally stop being honored, the loss does not land on the claim
+structure, which is printed away. It lands on the dirt: repriced upward in
+the only currency that cannot be printed. Every rescue makes the next rescue
+larger, and every rescue makes the dirt -- and the coffee -- more expensive.
+
+The parcel never became more land. The coffee never became more coffee. The
+claims did. And the bill for saving them arrives, as it always has, in the
+price of things that are real.
 """
     (DOCS / "index.md").write_text(index_md)
 
