@@ -43,11 +43,7 @@ two are bone dry. So the composite is a noisy-OR trigger probability (repo
 0.9, banking 0.7, employment 0.6): it reads high when ANY measure is in
 trigger territory, because the Fed has been forced to act on single-measure
 crises -- September 2019 repo, March 2023 SVB. Bands:
-&lt;25 benign, 25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions. A high
-score means conditions resembling those that forced intervention in the past
-are present -- nothing more, and nothing less. Click a name in the legend to
-show or hide a line. The funding line starts in December 2002, the first
-reserve-balance print.*
+&lt;25 benign, 25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions.*
 
 ??? warning "Limitations"
 
