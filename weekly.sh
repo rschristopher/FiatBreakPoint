@@ -2,8 +2,12 @@
 # Weekly update pipeline for FiatBreakPoint.
 #
 # Runs the full deterministic chain locally:
-#   fetch -> audit -> breaker -> fdic build -> scores -> chart -> site content
-#   -> zensical build -> commit + push (if material change)
+#   fetch -> audit -> breaker -> fdic build -> scores -> chart -> publish snapshot
+#   -> site content -> zensical build -> commit + push (if material change)
+#
+# Ordering note: publish.py runs BEFORE site.py because site.py stamps the
+# score/date from output/latest.json, which publish.py writes. Running site.py
+# first would stamp the page with the previous run's date.
 #
 # Intended to be run manually each week, or later wired to cron/scheduler
 # (see docs/operations.md). No cron is installed by this script.
@@ -47,6 +51,9 @@ $VENV pipeline/history.py
 log "signature chart"
 $VENV pipeline/chart.py
 
+log "publish snapshot"  # updates output/latest.json, which site.py stamps into the page
+$VENV pipeline/publish.py
+
 log "site content generation"
 $VENV pipeline/site.py
 
@@ -55,7 +62,7 @@ if [ "$BUILD" = "1" ]; then
   (cd site && uvx zensical build)
 fi
 
-log "publish"
+log "publish site content"
 $VENV pipeline/publish.py
 
 if [ "$PUSH" = "0" ]; then
