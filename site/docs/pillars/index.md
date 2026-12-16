@@ -9,9 +9,12 @@ as such.
    Mar 2020, 2023 banking. Case studies from the data.
 3. [The real economy vs. the fiat economy](real-vs-fiat.md) -- the scale
    argument: productive assets vs. derivatives, rehypothecation, and leverage.
-4. [Structural instability](structural-instability.md) -- why breaks recur;
+4. [Two currencies, one ticker](two-currencies.md) -- the two-tier monetary
+   system: retail money vs. wholesale collateral, and why the Fed saves the
+   second first.
+5. [Structural instability](structural-instability.md) -- why breaks recur;
    the debt-growth imperative; historical precedent.
-5. [Confidence in fiat](confidence-in-fiat.md) -- velocity, gold/USD, reserve
+6. [Confidence in fiat](confidence-in-fiat.md) -- velocity, gold/USD, reserve
    shares, term premium.
 
 See the [index](../index.md) for the live Fiat Breakpoint Index score.
