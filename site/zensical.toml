@@ -20,6 +20,7 @@ nav = [
       "pillars/structural-instability.md",
       "pillars/confidence-in-fiat.md",
     ] },
+  { "Gold as a measure" = "gold-as-measure.md" },
   { "Translating central-bank speak" = "central-bank-speak.md" },
   { "Glossary" = "glossary.md" },
   { "Data" = [

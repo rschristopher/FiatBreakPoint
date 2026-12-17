@@ -1,0 +1,178 @@
+"""Gold-as-measure sample: prices denominated in ounces of gold.
+
+Builds site/docs/assets/data/gold_ruler.json and sample charts under
+output/ for the draft page site/docs/gold-as-measure.md.
+
+Method notes (deliberately conservative):
+
+- Gold: data/raw/gold_usd_oz.csv (WGC quarterly, $35 Bretton Woods
+  backfill to 1971). A 5-year trailing moving average is used for the
+  "smoothed" lens; spot is kept for the noisy lens.
+- Wages: FRED AHETPI (average hourly earnings, production and
+  nonsupervisory, real 1982-84$, 1964+) deflated into nominal via
+  CPIAUCSL. Annual = mean of 12 months x 2,080 hours. This is a mean
+  of hourly earnings, not a median household income; labeled as such.
+- Housing: FRED MSPUS, median sales price of homes sold, $ (US
+  Census / ACS, annual since 1971, interpolated to the quarterly
+  grid). An actual dollar price -- no index reconstruction needed.
+- Coffee: FRED CUUR0000SEFV (CPI for coffee, monthly, NSA, 1957+).
+  Treated as an index; the chart shows it relative to its own base.
+
+This file is exploratory ("samples first"). If the page graduates,
+the fetches move into pipeline/fred.py SERIES and the JSON moves
+into the regular sync.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+
+import pandas as pd
+import requests
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "site" / "docs" / "assets" / "data"
+
+FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+
+
+def fetch_fred(sid: str, cosd: str = "1960-01-01") -> pd.Series:
+    """Fetch a FRED series via fredgraph.csv, cache under data/raw/."""
+    path = RAW / f"{sid}.csv"
+    if not path.exists():
+        resp = requests.get(
+            FRED_CSV,
+            params={"id": sid, "cosd": cosd},
+            headers={"User-Agent": "FiatBreakPoint research pipeline"},
+            timeout=60,
+        )
+        resp.raise_for_status()
+        if not resp.text.startswith("observation_date"):
+            raise RuntimeError(f"Unexpected response for {sid}: {resp.text[:200]!r}")
+        path.write_text(resp.text)
+    df = pd.read_csv(path, parse_dates=["observation_date"])
+    return df.set_index("observation_date")[sid].astype(float).dropna()
+
+
+def load_cpi_long() -> pd.Series:
+    """CPI for all urban consumers, 1960+. The main CPIAUCSL.csv cache
+    starts 1990 (fred.py fetch window), so this sample keeps its own
+    longer copy."""
+    path = RAW / "CPIAUCSL_long.csv"
+    if not path.exists():
+        resp = requests.get(
+            FRED_CSV,
+            params={"id": "CPIAUCSL", "cosd": "1960-01-01"},
+            headers={"User-Agent": "FiatBreakPoint research pipeline"},
+            timeout=60,
+        )
+        resp.raise_for_status()
+        path.write_text(resp.text)
+    df = pd.read_csv(path, parse_dates=["observation_date"])
+    return df.set_index("observation_date")["CPIAUCSL"].astype(float).dropna()
+
+
+def load_gold() -> pd.Series:
+    g = pd.read_csv(RAW / "gold_usd_oz.csv", parse_dates=["date"]).set_index("date")["price"]
+    return g.resample("QE").last()
+
+
+def main() -> None:
+    gold_q = load_gold()
+    gold_ma5 = gold_q.rolling(20, center=True, min_periods=20).mean()
+
+    # --- wages: real avg hourly earnings, prod+mfg nonsupervisory ---
+    # AHETPI = 1982-84$; deflate by CPI to get real 2026$-equivalent
+    # purchasing power in constant 1982-84 dollars.
+    ahe_real = fetch_fred("AHETPI")
+    cpi = load_cpi_long()
+    ahe_nom = ahe_real * cpi / 100.0  # nominal $/hr, 1964+
+    wages_annual = ahe_nom.resample("YE").mean() * 2080
+
+    # --- housing: median sales price of homes sold, $ ---
+    msp = fetch_fred("MSPUS")
+    msp_q = msp.resample("QE").last()
+
+    # --- coffee: CPI coffee, all urban consumers (not seasonally adj.) ---
+    try:
+        coffee = fetch_fred("CUUR0000SEFV")
+    except Exception as exc:  # noqa: BLE001
+        print("coffee fetch failed:", exc)
+        coffee = None
+
+    # --- assemble a yearly frame from 1971 ---
+    idx = pd.date_range("1971-12-31", "2026-09-30", freq="QE")
+    df = pd.DataFrame(index=idx)
+    df["gold"] = gold_q.reindex(idx)
+    # gold 5Y trailing MA must be computed on the full history, then
+    # aligned -- resampling gold to the 1971+ grid first would starve
+    # the window.
+    df["gold_ma5_full"] = gold_q.rolling(20, min_periods=20).mean()
+    # trailing 5y MA (20 quarters) -- no centering, so the latest
+    # quarter is final and never revises.
+    df["gold_ma5"] = df["gold_ma5_full"].reindex(idx)
+    # annual wage held flat across the year (value from the calendar year)
+    yr = idx.year
+    wage_by_year = (wages_annual.groupby(wages_annual.index.year).mean())
+    df["wage"] = wage_by_year.reindex(yr).to_numpy()
+    # MSPUS quarters are dated first-of-month; align onto the QE grid
+    # with forward fill (last known quarter-end value carries).
+    df["home_usd"] = msp_q.reindex(idx.union(msp_q.index)).ffill().reindex(idx)
+    if coffee is not None:
+        # coffee CPI is monthly (first-of-month dates); align onto the
+        # QE grid with forward fill.
+        df["coffee_cpi"] = coffee.reindex(idx.union(coffee.index)).ffill().reindex(idx)
+        # relative coffee cost, rebased to the 1971 annual mean = 1
+        base71 = coffee[coffee.index.year == 1971].mean()
+        df["coffee_rel"] = (df["coffee_cpi"] / base71)  # relative cost, dimensionless
+
+    df = df.dropna(subset=["gold", "gold_ma5", "home_usd", "wage"])
+
+    # --- ounces per unit ---
+    # Housing uses MSPUS (actual median sales price, dollars), so no
+    # index reconstruction is needed.
+    df["home_oz"] = df["home_usd"] / df["gold_ma5"]
+    df["home_oz_spot"] = df["home_usd"] / df["gold"]
+    df["wage_oz"] = df["wage"] / df["gold_ma5"]
+    df["wage_oz_spot"] = df["wage"] / df["gold"]
+
+    # --- yearly snapshot table for the page ---
+    rows = []
+    for y in [1971, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025]:
+        sub = df[df.index.year == y]
+        if sub.empty:
+            continue
+        r = sub.iloc[-1]
+        rows.append({
+            "year": y,
+            "gold_ma5": round(r["gold_ma5"], 2),
+            "home_usd": int(r["home_usd"]),
+            "home_oz": round(r["home_oz"], 0),
+            "wage_oz": round(r["wage_oz"], 0),
+        })
+
+    # --- chart series (yearly points) ---
+    yearly = df[df.index.year >= 1971].groupby(df.index.year).last()
+    chart = {
+        "years": [int(y) for y in yearly.index],
+        "gold_spot": [round(v, 2) for v in yearly["gold"]],
+        "gold_ma5": [round(v, 2) for v in yearly["gold_ma5"]],
+        "home_usd": [int(v) for v in yearly["home_usd"]],
+        "home_oz": [round(v, 0) for v in yearly["home_oz"]],
+        "home_oz_spot": [round(v, 0) for v in yearly["home_oz_spot"]],
+        "wage_usd": [round(v, 0) for v in yearly["wage"]],
+        "wage_oz": [round(v, 1) for v in yearly["wage_oz"]],
+        "wage_oz_spot": [round(v, 1) for v in yearly["wage_oz_spot"]],
+    }
+    if coffee is not None:
+        chart["coffee_rel"] = [round(v, 3) for v in yearly["coffee_rel"]]
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "gold_ruler.json").write_text(json.dumps({"table": rows, "chart": chart}, indent=1))
+    print("wrote", OUT / "gold_ruler.json")
+    print(pd.DataFrame(rows).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
