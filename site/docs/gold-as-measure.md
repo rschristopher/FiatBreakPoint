@@ -22,13 +22,13 @@ there, and it shapes everything below.
 ## The chart
 
 <div style="max-width:760px;position:relative;height:480px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=5e2a1c"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=d41f9a"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../assets/fb-gold-ruler.mjs?v=5e2a1c"></script>
+<script type="module" src="../assets/fb-gold-ruler.mjs?v=d41f9a"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -51,11 +51,15 @@ there, and it shapes everything below.
 }
 </style>
 
-*Median home price and annual earnings, priced in ounces of gold. Toggle
-the gold lens between the 5-year moving average and spot; toggle log
-scale to see the 2010s structure. The dashed gold line (right axis) is
-the denominator itself. Data: Census `MSPUS`, BLS `AHETPI` x 2,080
-hours, WGC gold, 5-year trailing MA. Annual points, 1971-2026.*
+*Every series on this page is priced in ounces of gold. Toggle the
+measure (median home, annual earnings, coffee), the gold lens (5-year
+moving average or spot), and the axis scale. The dashed gold line
+(hidden right axis) is the denominator itself. Coffee is the CPI coffee
+component scaled to a dollar cup price anchored at $0.25 in 1971, then
+converted to gold like everything else -- shown per 1,000 cups because
+a single cup is a fraction of an ounce squared away. Data: Census
+`MSPUS`, BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC gold.
+Annual points, 1971-2026.*
 
 ## Housing: a sine wave, not a flat line
 
@@ -119,28 +123,25 @@ of a median home. In 2025 it buys half. The improvement is real but it
 came entirely through the asset channel -- the part of the economy
 that prints the money.
 
-## Coffee: what the ruler does not move
+## Coffee: the consumable that keeps its price
 
-CPI coffee, rebased to 1971 = 1:
+A cup of coffee anchored at $0.25 in 1971 (the CPI coffee component
+measures the dollar path since), priced in the same gold ounces:
 
-| Year | Coffee (relative) |
-|------|------------------:|
-| 1975 | 1.43 |
-| 1980 | 2.20 |
-| 1990 | 3.44 |
-| 2000 | 4.33 |
-| 2010 | 5.78 |
-| 2020 | 7.60 |
-| 2025 | 9.89 |
+| Year | Cup price | 1,000 cups in gold oz |
+|------|----------:|----------------------:|
+| 1975 | $0.36 | 3.5 |
+| 1990 | $0.86 | 2.2 |
+| 2000 | $1.08 | 3.5 |
+| 2010 | $1.44 | 1.6 |
+| 2025 | $2.47 | 1.1 |
 
-Coffee has risen roughly tenfold in dollars since 1971 -- almost all
-of it currency debasement. But this is the CPI measure, denominated in
-the shrinking ruler. The honest gold-denominated coffee number requires
-a gold price for every month; on the 5-year MA it tells the same story
-with a different slope. The point of showing it here is the contrast:
-consumables drift up steadily, wages and assets swing violently, and
-the difference between the two drifts is where the Cantillon effect
-lives.
+In dollars a cup costs about ten times what it cost in 1971. In gold
+ounces per thousand cups, it costs *less than a third* of what it did.
+The dollar price rose; the gold price rose more. That is the cleanest
+statement of the page's claim on the consumable side: goods keep their
+real price, the ruler shrinks, and anyone quoting only the dollar
+number is quoting the ruler.
 
 ## What this measure is and is not
 

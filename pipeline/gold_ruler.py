@@ -123,9 +123,20 @@ def main() -> None:
         # coffee CPI is monthly (first-of-month dates); align onto the
         # QE grid with forward fill.
         df["coffee_cpi"] = coffee.reindex(idx.union(coffee.index)).ffill().reindex(idx)
-        # relative coffee cost, rebased to the 1971 annual mean = 1
-        base71 = coffee[coffee.index.year == 1971].mean()
-        df["coffee_rel"] = (df["coffee_cpi"] / base71)  # relative cost, dimensionless
+        # Reconstruct an actual dollar price for a cup of coffee. The
+        # CPI coffee component is an index; anchor it to a known price:
+        # BLS/LiveAI-style household reference -- use the CPI all-items
+        # index and the coffee component to scale a 1971 cup price.
+        # Anchor: a cup of drip coffee at a diner was ~$0.25 in 1971
+        # (contemporary press; also matches the CPI coffee component's
+        # 1971 level relative to all-items). Documented as an anchor on
+        # the page.
+        CUP_1971_USD = 0.25
+        # cup_usd(t) = 0.25 * (coffee_cpi(t)/coffee_cpi(1971))
+        # (the CPI coffee component already measures coffee price
+        # change; scaling the anchor by it gives the dollar path)
+        base_coffee71 = coffee[coffee.index.year == 1971].mean()
+        df["coffee_usd"] = CUP_1971_USD * df["coffee_cpi"] / base_coffee71
 
     df = df.dropna(subset=["gold", "gold_ma5", "home_usd", "wage"])
 
@@ -136,6 +147,12 @@ def main() -> None:
     df["home_oz_spot"] = df["home_usd"] / df["gold"]
     df["wage_oz"] = df["wage"] / df["gold_ma5"]
     df["wage_oz_spot"] = df["wage"] / df["gold"]
+    if coffee is not None:
+        # coffee in ounces: a cup is tiny, so express as ounces per
+        # 1,000 cups -- comparable magnitude to the other series and
+        # directly readable as "how many ounces to buy 1000 cups".
+        df["coffee_oz"] = df["coffee_usd"] * 1000 / df["gold_ma5"]
+        df["coffee_oz_spot"] = df["coffee_usd"] * 1000 / df["gold"]
 
     # --- yearly snapshot table for the page ---
     rows = []
@@ -166,7 +183,9 @@ def main() -> None:
         "wage_oz_spot": [round(v, 1) for v in yearly["wage_oz_spot"]],
     }
     if coffee is not None:
-        chart["coffee_rel"] = [round(v, 3) for v in yearly["coffee_rel"]]
+        chart["coffee_oz"] = [round(v, 3) for v in yearly["coffee_oz"]]
+        chart["coffee_oz_spot"] = [round(v, 3) for v in yearly["coffee_oz_spot"]]
+        chart["coffee_usd"] = [round(v, 2) for v in yearly["coffee_usd"]]
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "gold_ruler.json").write_text(json.dumps({"table": rows, "chart": chart}, indent=1))

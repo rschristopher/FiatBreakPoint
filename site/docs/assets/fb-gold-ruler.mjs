@@ -1,13 +1,13 @@
 /* Gold-as-measure interactive chart.
  *
- * Reads assets/data/gold_ruler.json. Three metrics, two lenses:
+ * Reads assets/data/gold_ruler.json. Every series is denominated in
+ * ounces of gold -- the whole point of the page. One toggle switches
+ * the denominator between the 5-year trailing moving average and spot.
  *
- *   metric:  Median home (MSPUS) / Annual earnings (AHE x 2080) / Coffee (CPI)
- *   lens:    5Y trailing MA gold  |  spot gold
+ *   Median home    MSPUS dollars / gold        -> oz
+ *   Annual earnings AHE x 2080 dollars / gold  -> oz
+ *   Coffee         CPI-coffee-anchored cup $ x 1000 / gold -> oz per 1000 cups
  *
- * Home and wages are priced in ounces of gold under the chosen lens.
- * Coffee is CPI-relative (1971 = 1); the gold panel is not drawn for
- * coffee because a CPI basket has no single dollar price to convert.
  * Log scale on by default: the 1980-2000 gold bear market spans a
  * factor of four on every series and a linear axis flattens the
  * 2010s structure.
@@ -34,26 +34,25 @@
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
 
-  // metric -> { labelMA, labelSpot, maSeries, spotSeries, unit }
+  // metric -> series keys and presentation
   const METRICS = {
     home: {
-      label: "Median home",
-      ma: { label: "Median home in 5Y-MA gold oz", data: c.home_oz },
-      spot: { label: "Median home in spot gold oz", data: c.home_oz_spot },
-      unit: "oz of gold",
+      ma: { label: "Median home", data: c.home_oz },
+      spot: { label: "Median home", data: c.home_oz_spot },
+      color: "#1f77b4",
+      yTitle: "Ounces of gold per median home",
     },
     wage: {
-      label: "Annual earnings",
-      ma: { label: "Annual earnings in 5Y-MA gold oz", data: c.wage_oz },
-      spot: { label: "Annual earnings in spot gold oz", data: c.wage_oz_spot },
-      unit: "oz of gold",
+      ma: { label: "Annual earnings", data: c.wage_oz },
+      spot: { label: "Annual earnings", data: c.wage_oz_spot },
+      color: "#d62728",
+      yTitle: "Ounces of gold per year of earnings",
     },
     coffee: {
-      label: "Coffee (CPI, 1971 = 1)",
-      ma: null,
-      spot: null,
-      unit: "x 1971 CPI",
-      data: c.coffee_rel,
+      ma: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz },
+      spot: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz_spot },
+      color: "#2ca02c",
+      yTitle: "Ounces of gold per 1,000 cups",
     },
   };
 
@@ -67,7 +66,7 @@
       labels: years,
       datasets: [
         {
-          label: "Median home in 5Y-MA gold oz",
+          label: "Median home",
           data: c.home_oz,
           borderColor: "#1f77b4",
           backgroundColor: "#1f77b4",
@@ -107,16 +106,13 @@
         tooltip: {
           callbacks: {
             label(item) {
-              const m = METRICS[metric];
               const v = item.parsed.y;
               if (v == null) return null;
               if (item.dataset.yAxisID === "yGold") {
                 return ` Gold: $${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}/oz`;
               }
-              if (metric === "coffee") {
-                return ` ${m.label}: ${v.toFixed(2)}x`;
-              }
-              return ` ${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })} oz of gold`;
+              const digits = metric === "coffee" ? 2 : 0;
+              return ` ${Number(v).toLocaleString(undefined, { maximumFractionDigits: digits })} oz of gold`;
             },
           },
         },
@@ -128,11 +124,11 @@
         },
         y: {
           type: "logarithmic",
-          title: { display: true, text: "Ounces of gold", color: tickColor },
+          title: { display: true, text: "Ounces of gold per median home", color: tickColor },
           ticks: {
             color: tickColor,
             callback: (v) => {
-              const allowed = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+              const allowed = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
               return allowed.includes(v) ? String(v) : "";
             },
           },
@@ -153,30 +149,19 @@
     const ds0 = chart.data.datasets[0];
     const dsGold = chart.data.datasets[1];
 
-    if (metric === "coffee") {
-      ds0.label = m.label;
-      ds0.data = m.data;
-      ds0.borderColor = "#2ca02c";
-      ds0.backgroundColor = "#2ca02c";
-      chart.options.scales.y.title.text = "x 1971 CPI";
-      chart.options.scales.y.type = "linear";
-      chart.options.scales.y.ticks.callback = (v) => `${v}x`;
-      chart.options.scales.y.min = 0;
-    } else {
-      const sel = m[lens];
-      ds0.label = sel.label;
-      ds0.data = sel.data;
-      ds0.borderColor = metric === "home" ? "#1f77b4" : "#d62728";
-      ds0.backgroundColor = ds0.borderColor;
-      chart.options.scales.y.title.text = "Ounces of gold";
-      chart.options.scales.y.type = logScale ? "logarithmic" : "linear";
-      chart.options.scales.y.min = logScale ? undefined : 0;
-      chart.options.scales.y.ticks.callback = (v) => {
-        if (!logScale) return String(v);
-        const allowed = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
-        return allowed.includes(v) ? String(v) : "";
-      };
-    }
+    ds0.label = `${m.ma.label} in ${lens === "ma" ? "5Y-MA" : "spot"} gold`;
+    ds0.data = m[lens].data;
+    ds0.borderColor = m.color;
+    ds0.backgroundColor = m.color;
+
+    chart.options.scales.y.title.text = m.yTitle;
+    chart.options.scales.y.type = logScale ? "logarithmic" : "linear";
+    chart.options.scales.y.min = logScale ? undefined : 0;
+    chart.options.scales.y.ticks.callback = (v) => {
+      if (!logScale) return String(v);
+      const allowed = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
+      return allowed.includes(v) ? String(v) : "";
+    };
 
     // gold reference line follows the lens
     dsGold.data = lens === "spot" ? c.gold_spot : c.gold_ma5;
@@ -191,8 +176,7 @@
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = text;
-    b.className =
-      "fb-gr-btn" + (isActive ? " fb-gr-btn-active" : "");
+    b.className = "fb-gr-btn" + (isActive ? " fb-gr-btn-active" : "");
     b.dataset.group = group;
     b.dataset.value = value;
     b.addEventListener("click", () => {
@@ -223,7 +207,7 @@
         values: [
           ["home", "Median home"],
           ["wage", "Annual earnings"],
-          ["coffee", "Coffee (CPI)"],
+          ["coffee", "Coffee"],
         ],
       }, metric)
     );
@@ -253,12 +237,9 @@
       const v = b.dataset.value;
       const active =
         (g === "metric" && v === metric) ||
-        (g === "lens" && v === lens && metric !== "coffee") ||
-        (g === "scale" && v === (logScale ? "log" : "lin") && metric !== "coffee");
+        (g === "lens" && v === lens) ||
+        (g === "scale" && v === (logScale ? "log" : "lin"));
       b.classList.toggle("fb-gr-btn-active", active);
-      // lens/scale controls do not apply to coffee
-      if (g !== "metric" && metric === "coffee") b.disabled = true;
-      else b.disabled = false;
     });
   }
 
