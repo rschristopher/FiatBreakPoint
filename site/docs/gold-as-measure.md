@@ -22,13 +22,13 @@ there, and it shapes everything below.
 ## The chart
 
 <div style="max-width:760px;position:relative;height:480px">
-<canvas id="fb-gold-ruler" data-json="assets/data/gold_ruler.json?v=5e2a1c"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=5e2a1c"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="assets/fb-gold-ruler.mjs?v=5e2a1c"></script>
+<script type="module" src="../assets/fb-gold-ruler.mjs?v=5e2a1c"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
