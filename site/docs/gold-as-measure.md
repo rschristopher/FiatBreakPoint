@@ -25,7 +25,7 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 (below) is drawn in full color; the others are dimmed.
 
 <div style="max-width:760px;position:relative;height:340px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=2e70c5"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=e91c73"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
@@ -76,8 +76,8 @@ gold ounces:
 
 | Year | Gold 10Y MA | Median home | Home in gold oz |
 |------|------------:|------------:|----------------:|
-| 1971 | $43 | $25,500 | 595 |
-| 1975 | $141 | $41,200 | 293 |
+| 1971 | $38 | $25,500 | 666 |
+| 1975 | $92 | $41,200 | 449 |
 | 1980 | $189 | $66,400 | 351 |
 | 1985 | $330 | $86,800 | 263 |
 | 1990 | $392 | $121,500 | 310 |
@@ -90,7 +90,7 @@ gold ounces:
 | 2025 | $1,856 | $412,300 | 222 |
 
 The measure is **not flat**. It swings between roughly 220 and 720
-ounces -- a factor of three. (The 1971 point, 595 oz, sits at the edge
+ounces -- a factor of three. (The 1971 point, 666 oz, sits at the edge
 of the Bretton-Woods era, when gold was fixed at $35 by law; the
 moving average carries that fixed price forward.) Two things are
 happening at once:
@@ -117,8 +117,8 @@ times 2,080 hours, nominal dollars) in the same gold ounces:
 
 | Year | Earnings ($/yr) | Earnings in gold oz |
 |------|----------------:|--------------------:|
-| 1971 | $7,543 | 176 |
-| 1975 | $9,856 | 70 |
+| 1971 | $7,543 | 197 |
+| 1975 | $9,856 | 108 |
 | 1980 | $14,239 | 75 |
 | 1985 | $18,167 | 55 |
 | 1990 | $21,211 | 54 |
@@ -130,8 +130,8 @@ times 2,080 hours, nominal dollars) in the same gold ounces:
 | 2020 | $51,343 | 37 |
 | 2025 | $65,184 | 35 |
 
-(The 1971 figure measures against the $35-43 peg; read it as an edge
-case, not a trend point.)
+(The 1971-1975 figures measure against the $35-43 peg and the years
+just after; read them as edge cases, not trend points.)
 
 Nominal paychecks rose nearly ninefold since 1971. Gold rose about
 fiftyfold. The result: a year's work peaked at 100 ounces of gold in
@@ -148,8 +148,8 @@ measures the dollar path since), priced in the same gold ounces:
 
 | Year | Cup price | Cup in gold oz |
 |------|----------:|---------------:|
-| 1971 | $0.25 | 0.0059 |
-| 1975 | $0.36 | 0.0025 |
+| 1971 | $0.25 | 0.0066 |
+| 1975 | $0.36 | 0.0039 |
 | 1980 | $0.55 | 0.0029 |
 | 1985 | $0.70 | 0.0021 |
 | 1990 | $0.86 | 0.0022 |

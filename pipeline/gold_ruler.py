@@ -113,13 +113,14 @@ def main() -> None:
     # aligned -- resampling gold to the 1971+ grid first would starve
     # the window.
     # trailing MAs (spot, 5Y/20q, 10Y/40q, 15Y/60q) -- no centering, so
-    # the latest quarter is final and never revises. In the
-    # Bretton-Woods era the price is fixed at $35 by law, so the moving
-    # averages carry that fixed price; fillna keeps the early years
-    # instead of dropping them.
+    # the latest quarter is final and never revises. Early years use a
+    # partial window (min_periods=1): averaging over however much
+    # history exists, never falling back to jagged spot. In the
+    # Bretton-Woods era the price is fixed at $35 by law, so the early
+    # averages sit near the peg.
     for w, name in [(1, "spot"), (20, "ma5"), (40, "ma10"), (60, "ma15")]:
-        col = gold_q.rolling(w, min_periods=w).mean() if w > 1 else gold_q
-        df[f"gold_{name}"] = col.reindex(idx).fillna(gold_q.reindex(idx))
+        col = gold_q if w == 1 else gold_q.rolling(w, min_periods=1).mean()
+        df[f"gold_{name}"] = col.reindex(idx)
     # annual wage held flat across the year (value from the calendar year)
     yr = idx.year
     wage_by_year = (wages_annual.groupby(wages_annual.index.year).mean())
