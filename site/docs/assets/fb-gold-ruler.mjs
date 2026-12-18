@@ -1,14 +1,13 @@
 /* Gold-as-measure interactive chart.
  *
- * Reads assets/data/gold_ruler.json. Every series is denominated in
- * ounces of gold -- the whole point of the page. The lens toggle
- * switches the denominator between the 5-year and 10-year trailing
- * moving averages of the gold price. Linear axis; the gold cycle is
- * part of the story, not noise to be log-compressed away.
+ * The page's claim is that the dollar is a shrinking ruler. This chart
+ * shows the ruler itself: the gold price that converts everything, as
+ * a line on a dollars-per-ounce axis. Toggle the lens between the
+ * 10-year and 5-year trailing moving average, or spot.
  *
- *   Median home    MSPUS dollars / gold         -> oz
- *   Annual earnings AHE x 2080 dollars / gold   -> oz
- *   Coffee         CPI-coffee-anchored cup $ x 1000 / gold -> oz per 1000 cups
+ * Below the ruler: a small readout converts each measure into "what
+ * the ruler says" -- median home, annual earnings, coffee -- so the
+ * ratio is visible without a second, confusing axis.
  *
  * Chart.js 4 is loaded by the page (cdn.jsdelivr.net/npm/chart.js@4).
  */
@@ -16,7 +15,8 @@
   const canvas = document.getElementById("fb-gold-ruler");
   if (!canvas || typeof Chart === "undefined") return;
   const controls = document.getElementById("fb-gold-controls");
-  if (!controls) return;
+  const readout = document.getElementById("fb-gold-readout");
+  if (!controls || !readout) return;
 
   const res = await fetch(canvas.dataset.json);
   const raw = await res.json();
@@ -32,30 +32,45 @@
   const gridColor = () => (isDark() ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)");
   const tickColor = () => (isDark() ? "#aaa" : "#333");
 
-  // metric -> series keys and presentation
-  const METRICS = {
+  // The ruler: gold price in $/oz for each lens.
+  const RULERS = {
+    ma10: { label: "Gold, 10-year moving average", data: c.gold_ma10 },
+    ma5: { label: "Gold, 5-year moving average", data: c.gold_ma5 },
+    spot: { label: "Gold, spot", data: c.gold_spot },
+  };
+
+  // Measure -> the ounce series (per lens) and how to phrase the readout.
+  const MEASURES = {
     home: {
-      ma5: { label: "Median home", data: c.home_oz },
-      ma10: { label: "Median home", data: c.home_oz10 },
-      color: "#1f77b4",
-      yTitle: "Ounces of gold per median home",
+      label: "Median home",
+      ma10: c.home_oz10,
+      ma5: c.home_oz,
+      spot: c.home_oz_spot,
+      phrase: (oz) => `${Math.round(oz).toLocaleString()} oz of gold`,
+      usdKey: "home_usd",
     },
     wage: {
-      ma5: { label: "Annual earnings", data: c.wage_oz },
-      ma10: { label: "Annual earnings", data: c.wage_oz10 },
-      color: "#d62728",
-      yTitle: "Ounces of gold per year of earnings",
+      label: "Annual earnings",
+      ma10: c.wage_oz10,
+      ma5: c.wage_oz,
+      spot: c.wage_oz_spot,
+      phrase: (oz) => `${Math.round(oz).toLocaleString()} oz of gold`,
+      usdKey: "wage_usd",
     },
     coffee: {
-      ma5: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz },
-      ma10: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz10 },
-      color: "#2ca02c",
-      yTitle: "Ounces of gold per 1,000 cups",
+      label: "Coffee (per 1,000 cups)",
+      ma10: c.coffee_oz10,
+      ma5: c.coffee_oz,
+      spot: c.coffee_oz_spot,
+      phrase: (oz) => `${oz.toFixed(2)} oz of gold`,
+      usdKey: null,
     },
   };
 
-  let metric = "home";
-  let lens = "ma10"; // "ma5" | "ma10"
+  let lens = "ma10";
+  let measure = "home";
+
+  const GOLD = "#b8860b";
 
   const chart = new Chart(canvas, {
     type: "line",
@@ -63,25 +78,14 @@
       labels: years,
       datasets: [
         {
-          label: "Median home",
-          data: c.home_oz10,
-          borderColor: "#1f77b4",
-          backgroundColor: "#1f77b4",
-          borderWidth: 2.5,
-          pointRadius: 0,
-          tension: 0.15,
-        },
-        {
-          label: "Gold 10Y MA ($/oz)",
+          label: "Gold, 10-year moving average",
           data: c.gold_ma10,
-          borderColor: "#b8860b",
-          backgroundColor: "#b8860b",
-          borderWidth: 1.5,
-          borderDash: [5, 4],
+          borderColor: GOLD,
+          backgroundColor: GOLD,
+          borderWidth: 3,
           pointRadius: 0,
           tension: 0.15,
-          yAxisID: "yGold",
-          hidden: true,
+          fill: false,
         },
       ],
     },
@@ -91,25 +95,13 @@
       animation: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: {
-          position: "bottom",
-          labels: {
-            color: tickColor,
-            usePointStyle: true,
-            boxWidth: 12,
-            boxHeight: 8,
-          },
-        },
+        legend: { display: false },
         tooltip: {
           callbacks: {
             label(item) {
               const v = item.parsed.y;
               if (v == null) return null;
-              if (item.dataset.yAxisID === "yGold") {
-                return ` Gold: $${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}/oz`;
-              }
-              const digits = metric === "coffee" ? 2 : 0;
-              return ` ${Number(v).toLocaleString(undefined, { maximumFractionDigits: digits })} oz of gold`;
+              return ` ${RULERS[lens].label}: $${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}/oz`;
             },
           },
         },
@@ -122,38 +114,31 @@
         y: {
           type: "linear",
           beginAtZero: true,
-          title: { display: true, text: "Ounces of gold per median home", color: tickColor },
-          ticks: { color: tickColor, maxTicksLimit: 8 },
+          title: { display: true, text: "Gold price ($ per ounce)", color: tickColor },
+          ticks: { color: tickColor, maxTicksLimit: 8, callback: (v) => `$${v}` },
           grid: { color: gridColor },
-        },
-        yGold: {
-          type: "linear",
-          display: false,
-          position: "right",
-          grid: { drawOnChartArea: false },
         },
       },
     },
   });
 
+  function updateReadout() {
+    const m = MEASURES[measure];
+    const ozSeries = m[lens];
+    const idx = years.length - 1;
+    const oz = ozSeries[idx];
+    let html = `<strong>${m.label}</strong> is worth <strong>${m.phrase(oz)}</strong> at the current ${RULERS[lens].label.toLowerCase()} ($${Math.round(RULERS[lens].data[idx]).toLocaleString()}/oz).`;
+    if (m.usdKey && c[m.usdKey]) {
+      html += ` That is $${Math.round(c[m.usdKey][idx]).toLocaleString()} in today's dollars.`;
+    }
+    readout.innerHTML = html;
+  }
+
   function refresh() {
-    const m = METRICS[metric];
-    const ds0 = chart.data.datasets[0];
-    const dsGold = chart.data.datasets[1];
-
-    ds0.label = `${m[lens].label} in ${lens === "ma10" ? "10Y" : "5Y"}-MA gold`;
-    ds0.data = m[lens].data;
-    ds0.borderColor = m.color;
-    ds0.backgroundColor = m.color;
-
-    chart.options.scales.y.title.text = m.yTitle;
-
-    // gold reference line follows the lens
-    dsGold.data = lens === "ma10" ? c.gold_ma10 : c.gold_ma5;
-    dsGold.label = lens === "ma10" ? "Gold 10Y MA ($/oz)" : "Gold 5Y MA ($/oz)";
-    dsGold.yAxisID = "yGold";
-
+    chart.data.datasets[0].data = RULERS[lens].data;
+    chart.data.datasets[0].label = RULERS[lens].label;
     chart.update();
+    updateReadout();
     updateButtons();
   }
 
@@ -165,8 +150,8 @@
     b.dataset.group = group;
     b.dataset.value = value;
     b.addEventListener("click", () => {
-      if (group === "metric") metric = value;
-      else if (group === "lens") lens = value;
+      if (group === "lens") lens = value;
+      else if (group === "measure") measure = value;
       refresh();
     });
     return b;
@@ -186,23 +171,24 @@
       return row;
     };
     controls.appendChild(
-      mk("metric", {
-        label: "Measure",
-        values: [
-          ["home", "Median home"],
-          ["wage", "Annual earnings"],
-          ["coffee", "Coffee"],
-        ],
-      }, metric)
-    );
-    controls.appendChild(
       mk("lens", {
         label: "Gold lens",
         values: [
           ["ma10", "10Y moving avg"],
           ["ma5", "5Y moving avg"],
+          ["spot", "Spot"],
         ],
       }, lens)
+    );
+    controls.appendChild(
+      mk("measure", {
+        label: "Readout",
+        values: [
+          ["home", "Median home"],
+          ["wage", "Annual earnings"],
+          ["coffee", "Coffee"],
+        ],
+      }, measure)
     );
   }
 
@@ -211,7 +197,7 @@
       const g = b.dataset.group;
       const v = b.dataset.value;
       const active =
-        (g === "metric" && v === metric) || (g === "lens" && v === lens);
+        (g === "lens" && v === lens) || (g === "measure" && v === measure);
       b.classList.toggle("fb-gr-btn-active", active);
     });
   }
@@ -222,7 +208,6 @@
     chart.options.scales.y.title.color = tickColor();
     chart.options.scales.x.grid.color = gridColor();
     chart.options.scales.y.grid.color = gridColor();
-    chart.options.plugins.legend.labels.color = tickColor();
     chart.update();
   }
 

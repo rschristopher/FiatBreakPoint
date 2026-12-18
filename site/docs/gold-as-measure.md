@@ -22,13 +22,14 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 ## The chart
 
 <div style="max-width:760px;position:relative;height:480px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=c92f4a"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=1a6d3f"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
+<div id="fb-gold-readout" class="fb-gold-readout"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../assets/fb-gold-ruler.mjs?v=c92f4a"></script>
+<script type="module" src="../assets/fb-gold-ruler.mjs?v=1a6d3f"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -49,19 +50,21 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 .fb-gold-controls .fb-gr-btn-active {
   background: #b8860b; border-color: #b8860b; color: #fff;
 }
+.fb-gold-readout {
+  max-width: 760px; margin: 0.2rem 0 1.4rem; font-size: 0.9rem;
+}
 </style>
 
-*Every series on this page is priced in ounces of gold. Toggle the
-measure (median home, annual earnings, coffee) and the gold lens
-(10-year or 5-year trailing moving average). The dashed gold line
-(hidden right axis) is the denominator itself. Coffee is the CPI coffee
-component scaled to a dollar cup price anchored at $0.25 in 1971, then
-converted to gold like everything else -- shown per 1,000 cups because
-a single cup is a fraction of an ounce squared away. Data: Census
-`MSPUS`, BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC gold.
-Annual points, 1970-2026. In the Bretton-Woods era gold was fixed at
-$35 by law, so the moving average carries that fixed price; the early
-years measure against a peg, not a market.*
+*The line is the ruler itself: the gold price that converts everything,
+in dollars per ounce. Toggle the lens (10-year moving average, 5-year,
+or spot) and the readout below converts each measure -- median home,
+annual earnings, coffee -- into ounces at that lens. Coffee is the CPI
+coffee component scaled to a dollar cup price anchored at $0.25 in
+1971, shown per 1,000 cups. Data: Census `MSPUS`, BLS `AHETPI` x 2,080
+hours, CPI `CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
+Bretton-Woods era gold was fixed at $35 by law, so the moving average
+carries that fixed price; the early years measure against a peg, not a
+market.*
 
 ## Housing: a sine wave, not a flat line
 
