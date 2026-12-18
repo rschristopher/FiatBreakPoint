@@ -21,21 +21,19 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 
 ## The chart
 
-<div id="fb-gold-controls" class="fb-gold-controls"></div>
-
-*The ruler* -- gold price in dollars per ounce, spot and trailing
-moving averages. Toggle any combination.
+*The ruler* -- gold price in dollars per ounce. The selected lens
+(below) is drawn in full color; the others are dimmed.
 
 <div style="max-width:760px;position:relative;height:340px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=f4a91d"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=2e70c5"></canvas>
 </div>
 
-*One measure at a time, two rulers, one starting point.* Both lines
-start at 100 on the left: the solid line is the USD price of the
-measure (left axis), the dashed line is the same thing priced in
-ounces of gold under the selected lens (right axis). Where they split
-is the debasement -- USD climbs while the gold-ounce line falls or
-cycles. Tooltips show the actual dollar and ounce values.
+<div id="fb-gold-controls" class="fb-gold-controls"></div>
+
+*The measure* -- one series at a time, two axes that both scale to the
+selection. Solid line: the USD price (left axis). Dashed line: the
+same thing priced in ounces of gold under the selected lens (right
+axis). Where the two diverge is the debasement.
 
 <div style="max-width:760px;position:relative;height:380px">
 <canvas id="fb-gold-measures"></canvas>
@@ -65,15 +63,16 @@ cycles. Tooltips show the actual dollar and ounce values.
 }
 </style>
 
-*Controls: "Measure" picks which series the bottom panel shows; "Priced
-in" picks the gold lens (spot, 5Y, 10Y, or 15Y moving average) the
-gold-ounce line uses; "Gold lines" toggles individual rulers on the top
-panel. Coffee is the CPI coffee component scaled to a dollar cup price
-anchored at $0.25 in 1971, shown per 1,000 cups. Data: Census `MSPUS`,
-BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC gold. Annual
-points, 1970-2026. In the Bretton-Woods era gold was fixed at $35 by
-law, so the moving averages carry that fixed price; the early years
-measure against a peg, not a market.*
+*The controls sit between the two charts because the selected lens
+effects both: it is the divisor for the gold-ounce line below and the
+line highlighted above. "Measure" picks the series; "Priced in" picks
+the gold lens (spot, 5Y, 10Y, or 15Y moving average). Coffee is the CPI
+coffee component scaled to a dollar cup price anchored at $0.25 in
+1971, shown per 1,000 cups. Data: Census `MSPUS`, BLS `AHETPI` x 2,080
+hours, CPI `CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
+Bretton-Woods era gold was fixed at $35 by law, so the moving averages
+carry that fixed price; the early years measure against a peg, not a
+market.*
 
 ## Housing: a sine wave, not a flat line
 
