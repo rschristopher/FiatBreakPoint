@@ -30,12 +30,7 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
-*The measure* -- one series at a time, two axes that both scale to the
-selection. Solid line: the USD price (left axis). Dashed line: the
-same thing priced in ounces of gold under the selected lens (right
-axis). Where the two diverge is the debasement.
-
-<div style="max-width:760px;position:relative;height:380px">
+<div style="max-width:760px;position:relative;height:420px">
 <canvas id="fb-gold-measures"></canvas>
 </div>
 
@@ -66,10 +61,10 @@ axis). Where the two diverge is the debasement.
 *The controls sit between the two charts because the selected lens
 effects both: it is the divisor for the gold-ounce line below and the
 line highlighted above. "Measure" picks the series; "Priced in" picks
-the gold lens (spot, 5Y, 10Y, or 15Y moving average). Coffee is the CPI
-coffee component scaled to a dollar cup price anchored at $0.25 in
-1971, shown per 1,000 cups. Data: Census `MSPUS`, BLS `AHETPI` x 2,080
-hours, CPI `CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
+the gold lens (spot, 5Y, 10Y, or 15Y moving average). Coffee is one
+cup: the CPI coffee component scaled to a dollar cup price anchored at
+$0.25 in 1971. Data: Census `MSPUS`, BLS `AHETPI` x 2,080 hours, CPI
+`CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
 Bretton-Woods era gold was fixed at $35 by law, so the moving averages
 carry that fixed price; the early years measure against a peg, not a
 market.*
@@ -151,25 +146,24 @@ erosion accelerated exactly when gold did -- 2015 onward.
 A cup of coffee anchored at $0.25 in 1971 (the CPI coffee component
 measures the dollar path since), priced in the same gold ounces:
 
-| Year | Cup price | 1,000 cups in gold oz |
-|------|----------:|----------------------:|
-| 1971 | $0.25 | 5.9 |
-| 1975 | $0.36 | 2.5 |
-| 1980 | $0.55 | 2.9 |
-| 1985 | $0.70 | 2.1 |
-| 1990 | $0.86 | 2.2 |
-| 2000 | $1.08 | 3.2 |
-| 2005 | $1.24 | 3.7 |
-| 2010 | $1.44 | 2.3 |
-| 2020 | $1.90 | 1.4 |
-| 2025 | $2.47 | 1.3 |
+| Year | Cup price | Cup in gold oz |
+|------|----------:|---------------:|
+| 1971 | $0.25 | 0.0059 |
+| 1975 | $0.36 | 0.0025 |
+| 1980 | $0.55 | 0.0029 |
+| 1985 | $0.70 | 0.0021 |
+| 1990 | $0.86 | 0.0022 |
+| 2000 | $1.08 | 0.0032 |
+| 2005 | $1.24 | 0.0037 |
+| 2010 | $1.44 | 0.0023 |
+| 2020 | $1.90 | 0.0014 |
+| 2025 | $2.47 | 0.0013 |
 
-In dollars a cup costs about ten times what it cost in 1971. In gold
-ounces per thousand cups it costs about *a fifth* of what it did. The
-dollar price rose; the gold price rose far more. That is the cleanest
-statement of the page's claim on the consumable side: goods keep their
-real price, the ruler shrinks, and anyone quoting only the dollar
-number is quoting the ruler.
+In dollars a cup costs about ten times what it cost in 1971. In gold it
+costs about *a fifth* of what it did. The dollar price rose; the gold
+price rose far more. That is the cleanest statement of the page's claim
+on the consumable side: goods keep their real price, the ruler shrinks,
+and anyone quoting only the dollar number is quoting the ruler.
 
 ## What this measure is and is not
 

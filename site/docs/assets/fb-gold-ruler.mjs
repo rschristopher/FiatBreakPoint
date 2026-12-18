@@ -65,11 +65,11 @@
       color: "#d62728",
     },
     coffee: {
-      label: "Coffee (per 1,000 cups)",
-      usd: c.coffee_usd.map((v) => v * 1000),
-      oz: (l) => c[`coffee_oz_${l}`],
-      fmtUsd: (v) => `$${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}`,
-      fmtOz: (v) => `${Number(v).toFixed(2)} oz`,
+      label: "Cup of coffee",
+      usd: c.coffee_usd,
+      oz: (l) => c[`coffee_oz_${l}`].map((v) => v / 1000),
+      fmtUsd: (v) => `$${Number(v).toFixed(2)}`,
+      fmtOz: (v) => `${(v * 1000).toFixed(3)} oz`,
       color: "#2ca02c",
     },
   };
@@ -123,8 +123,26 @@
     },
   });
 
+  // chart title reflects the current measure; the plugin reads the
+  // module-level `measure` variable at draw time
+  const titlePlugin = {
+    id: "measureTitle",
+    beforeDraw(chart) {
+      const { ctx, chartArea } = chart;
+      const m = MEASURES[measure];
+      ctx.save();
+      ctx.fillStyle = isDark() ? "#e8e8e8" : "#111";
+      ctx.font = "bold 14px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText(`${m.label}: dollars vs ounces of gold`, chartArea.left + (chartArea.right - chartArea.left) / 2, 4);
+      ctx.restore();
+    },
+  };
+
   const measChart = new Chart(canvasMeas, {
     type: "line",
+    plugins: [titlePlugin],
     data: {
       labels: years,
       datasets: [
@@ -176,6 +194,7 @@
           },
         },
       },
+      layout: { padding: { top: 26 } },
       scales: {
         x: {
           ticks: { maxTicksLimit: 10, autoSkip: true, color: tickColor },
@@ -185,8 +204,12 @@
           type: "linear",
           position: "left",
           beginAtZero: true,
-          title: { display: true, text: "USD price", color: tickColor },
-          ticks: { color: tickColor, maxTicksLimit: 7, callback: (v) => `$${v}` },
+          title: { display: true, text: "Dollars", color: tickColor },
+          ticks: {
+            color: tickColor,
+            maxTicksLimit: 7,
+            callback: (v) => (measure === "coffee" ? `$${Number(v).toFixed(2)}` : `$${v}`),
+          },
           grid: { color: gridColor },
         },
         yOz: {
@@ -196,7 +219,10 @@
           ticks: {
             color: tickColor,
             callback: (v) => {
-              const allowed = [0.1, 0.5, 1, 5, 10, 50, 100, 500, 1000, 5000];
+              const allowed =
+                measure === "coffee"
+                  ? [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01]
+                  : [1, 5, 10, 50, 100, 500, 1000];
               return allowed.includes(v) ? String(v) : "";
             },
           },
@@ -230,7 +256,7 @@
     const ozVals = m.oz(lens).filter((v) => v != null && v > 0);
     const lo = Math.min(...ozVals);
     const hi = Math.max(...ozVals);
-    measChart.options.scales.yOz.min = lo < 1 ? 0.1 : lo / 2;
+    measChart.options.scales.yOz.min = lo / 2;
     measChart.options.scales.yOz.max = hi * 2;
     measChart.update();
   }
@@ -269,7 +295,7 @@
     addRow(
       "Measure",
       "measure",
-      Object.entries(MEASURES).map(([k, m]) => [k, m.label.replace(" (per 1,000 cups)", "")]),
+      Object.entries(MEASURES).map(([k, m]) => [k, m.label]),
       (k) => measure === k,
       (k) => { measure = k; }
     );
