@@ -101,8 +101,11 @@ def main() -> None:
         print("coffee fetch failed:", exc)
         coffee = None
 
-    # --- assemble a yearly frame from 1971 ---
-    idx = pd.date_range("1971-12-31", "2026-09-30", freq="QE")
+    # --- assemble a yearly frame ---
+    # Grid starts 1963 (MSPUS begins) so the 10Y gold MA is warm by
+    # the mid-1970s; the Bretton-Woods-era gold backfill ($35) covers
+    # the early years. Wage series (AHETPI) begins 1964.
+    idx = pd.date_range("1963-12-31", "2026-09-30", freq="QE")
     df = pd.DataFrame(index=idx)
     df["gold"] = gold_q.reindex(idx)
     # gold 5Y trailing MA must be computed on the full history, then
@@ -111,9 +114,12 @@ def main() -> None:
     df["gold_ma5_full"] = gold_q.rolling(20, min_periods=20).mean()
     df["gold_ma10_full"] = gold_q.rolling(40, min_periods=40).mean()
     # trailing MAs (20 / 40 quarters) -- no centering, so the latest
-    # quarter is final and never revises.
-    df["gold_ma5"] = df["gold_ma5_full"].reindex(idx)
-    df["gold_ma10"] = df["gold_ma10_full"].reindex(idx)
+    # quarter is final and never revises. In the Bretton-Woods era the
+    # price is fixed at $35 by law, so the moving average is $35 too;
+    # min_periods=1 lets the early years carry the fixed price instead
+    # of dropping them.
+    df["gold_ma5"] = df["gold_ma5_full"].reindex(idx).fillna(gold_q.reindex(idx))
+    df["gold_ma10"] = df["gold_ma10_full"].reindex(idx).fillna(gold_q.reindex(idx))
     # annual wage held flat across the year (value from the calendar year)
     yr = idx.year
     wage_by_year = (wages_annual.groupby(wages_annual.index.year).mean())
@@ -175,7 +181,7 @@ def main() -> None:
         })
 
     # --- chart series (yearly points) ---
-    yearly = df[df.index.year >= 1971].groupby(df.index.year).last()
+    yearly = df.groupby(df.index.year).last()
     chart = {
         "years": [int(y) for y in yearly.index],
         "gold_spot": [round(v, 2) for v in yearly["gold"]],
