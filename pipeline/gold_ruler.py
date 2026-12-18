@@ -109,9 +109,11 @@ def main() -> None:
     # aligned -- resampling gold to the 1971+ grid first would starve
     # the window.
     df["gold_ma5_full"] = gold_q.rolling(20, min_periods=20).mean()
-    # trailing 5y MA (20 quarters) -- no centering, so the latest
+    df["gold_ma10_full"] = gold_q.rolling(40, min_periods=40).mean()
+    # trailing MAs (20 / 40 quarters) -- no centering, so the latest
     # quarter is final and never revises.
     df["gold_ma5"] = df["gold_ma5_full"].reindex(idx)
+    df["gold_ma10"] = df["gold_ma10_full"].reindex(idx)
     # annual wage held flat across the year (value from the calendar year)
     yr = idx.year
     wage_by_year = (wages_annual.groupby(wages_annual.index.year).mean())
@@ -138,20 +140,23 @@ def main() -> None:
         base_coffee71 = coffee[coffee.index.year == 1971].mean()
         df["coffee_usd"] = CUP_1971_USD * df["coffee_cpi"] / base_coffee71
 
-    df = df.dropna(subset=["gold", "gold_ma5", "home_usd", "wage"])
+    df = df.dropna(subset=["gold", "gold_ma5", "gold_ma10", "home_usd", "wage"])
 
     # --- ounces per unit ---
     # Housing uses MSPUS (actual median sales price, dollars), so no
     # index reconstruction is needed.
     df["home_oz"] = df["home_usd"] / df["gold_ma5"]
+    df["home_oz10"] = df["home_usd"] / df["gold_ma10"]
     df["home_oz_spot"] = df["home_usd"] / df["gold"]
     df["wage_oz"] = df["wage"] / df["gold_ma5"]
+    df["wage_oz10"] = df["wage"] / df["gold_ma10"]
     df["wage_oz_spot"] = df["wage"] / df["gold"]
     if coffee is not None:
         # coffee in ounces: a cup is tiny, so express as ounces per
         # 1,000 cups -- comparable magnitude to the other series and
         # directly readable as "how many ounces to buy 1000 cups".
         df["coffee_oz"] = df["coffee_usd"] * 1000 / df["gold_ma5"]
+        df["coffee_oz10"] = df["coffee_usd"] * 1000 / df["gold_ma10"]
         df["coffee_oz_spot"] = df["coffee_usd"] * 1000 / df["gold"]
 
     # --- yearly snapshot table for the page ---
@@ -175,15 +180,19 @@ def main() -> None:
         "years": [int(y) for y in yearly.index],
         "gold_spot": [round(v, 2) for v in yearly["gold"]],
         "gold_ma5": [round(v, 2) for v in yearly["gold_ma5"]],
+        "gold_ma10": [round(v, 2) for v in yearly["gold_ma10"]],
         "home_usd": [int(v) for v in yearly["home_usd"]],
         "home_oz": [round(v, 0) for v in yearly["home_oz"]],
+        "home_oz10": [round(v, 0) for v in yearly["home_oz10"]],
         "home_oz_spot": [round(v, 0) for v in yearly["home_oz_spot"]],
         "wage_usd": [round(v, 0) for v in yearly["wage"]],
         "wage_oz": [round(v, 1) for v in yearly["wage_oz"]],
+        "wage_oz10": [round(v, 1) for v in yearly["wage_oz10"]],
         "wage_oz_spot": [round(v, 1) for v in yearly["wage_oz_spot"]],
     }
     if coffee is not None:
         chart["coffee_oz"] = [round(v, 3) for v in yearly["coffee_oz"]]
+        chart["coffee_oz10"] = [round(v, 3) for v in yearly["coffee_oz10"]]
         chart["coffee_oz_spot"] = [round(v, 3) for v in yearly["coffee_oz_spot"]]
         chart["coffee_usd"] = [round(v, 2) for v in yearly["coffee_usd"]]
 

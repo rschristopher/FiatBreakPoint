@@ -1,16 +1,14 @@
 /* Gold-as-measure interactive chart.
  *
  * Reads assets/data/gold_ruler.json. Every series is denominated in
- * ounces of gold -- the whole point of the page. One toggle switches
- * the denominator between the 5-year trailing moving average and spot.
+ * ounces of gold -- the whole point of the page. The lens toggle
+ * switches the denominator between the 5-year and 10-year trailing
+ * moving averages of the gold price. Linear axis; the gold cycle is
+ * part of the story, not noise to be log-compressed away.
  *
- *   Median home    MSPUS dollars / gold        -> oz
- *   Annual earnings AHE x 2080 dollars / gold  -> oz
+ *   Median home    MSPUS dollars / gold         -> oz
+ *   Annual earnings AHE x 2080 dollars / gold   -> oz
  *   Coffee         CPI-coffee-anchored cup $ x 1000 / gold -> oz per 1000 cups
- *
- * Log scale on by default: the 1980-2000 gold bear market spans a
- * factor of four on every series and a linear axis flattens the
- * 2010s structure.
  *
  * Chart.js 4 is loaded by the page (cdn.jsdelivr.net/npm/chart.js@4).
  */
@@ -37,28 +35,27 @@
   // metric -> series keys and presentation
   const METRICS = {
     home: {
-      ma: { label: "Median home", data: c.home_oz },
-      spot: { label: "Median home", data: c.home_oz_spot },
+      ma5: { label: "Median home", data: c.home_oz },
+      ma10: { label: "Median home", data: c.home_oz10 },
       color: "#1f77b4",
       yTitle: "Ounces of gold per median home",
     },
     wage: {
-      ma: { label: "Annual earnings", data: c.wage_oz },
-      spot: { label: "Annual earnings", data: c.wage_oz_spot },
+      ma5: { label: "Annual earnings", data: c.wage_oz },
+      ma10: { label: "Annual earnings", data: c.wage_oz10 },
       color: "#d62728",
       yTitle: "Ounces of gold per year of earnings",
     },
     coffee: {
-      ma: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz },
-      spot: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz_spot },
+      ma5: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz },
+      ma10: { label: "Coffee (per 1,000 cups)", data: c.coffee_oz10 },
       color: "#2ca02c",
       yTitle: "Ounces of gold per 1,000 cups",
     },
   };
 
   let metric = "home";
-  let lens = "ma"; // "ma" | "spot"
-  let logScale = true;
+  let lens = "ma10"; // "ma5" | "ma10"
 
   const chart = new Chart(canvas, {
     type: "line",
@@ -67,7 +64,7 @@
       datasets: [
         {
           label: "Median home",
-          data: c.home_oz,
+          data: c.home_oz10,
           borderColor: "#1f77b4",
           backgroundColor: "#1f77b4",
           borderWidth: 2.5,
@@ -75,8 +72,8 @@
           tension: 0.15,
         },
         {
-          label: "Gold 5Y MA ($/oz)",
-          data: c.gold_ma5,
+          label: "Gold 10Y MA ($/oz)",
+          data: c.gold_ma10,
           borderColor: "#b8860b",
           backgroundColor: "#b8860b",
           borderWidth: 1.5,
@@ -123,19 +120,14 @@
           grid: { color: gridColor },
         },
         y: {
-          type: "logarithmic",
+          type: "linear",
+          beginAtZero: true,
           title: { display: true, text: "Ounces of gold per median home", color: tickColor },
-          ticks: {
-            color: tickColor,
-            callback: (v) => {
-              const allowed = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
-              return allowed.includes(v) ? String(v) : "";
-            },
-          },
+          ticks: { color: tickColor, maxTicksLimit: 8 },
           grid: { color: gridColor },
         },
         yGold: {
-          type: "logarithmic",
+          type: "linear",
           display: false,
           position: "right",
           grid: { drawOnChartArea: false },
@@ -149,23 +141,16 @@
     const ds0 = chart.data.datasets[0];
     const dsGold = chart.data.datasets[1];
 
-    ds0.label = `${m.ma.label} in ${lens === "ma" ? "5Y-MA" : "spot"} gold`;
+    ds0.label = `${m[lens].label} in ${lens === "ma10" ? "10Y" : "5Y"}-MA gold`;
     ds0.data = m[lens].data;
     ds0.borderColor = m.color;
     ds0.backgroundColor = m.color;
 
     chart.options.scales.y.title.text = m.yTitle;
-    chart.options.scales.y.type = logScale ? "logarithmic" : "linear";
-    chart.options.scales.y.min = logScale ? undefined : 0;
-    chart.options.scales.y.ticks.callback = (v) => {
-      if (!logScale) return String(v);
-      const allowed = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000];
-      return allowed.includes(v) ? String(v) : "";
-    };
 
     // gold reference line follows the lens
-    dsGold.data = lens === "spot" ? c.gold_spot : c.gold_ma5;
-    dsGold.label = lens === "spot" ? "Gold spot ($/oz)" : "Gold 5Y MA ($/oz)";
+    dsGold.data = lens === "ma10" ? c.gold_ma10 : c.gold_ma5;
+    dsGold.label = lens === "ma10" ? "Gold 10Y MA ($/oz)" : "Gold 5Y MA ($/oz)";
     dsGold.yAxisID = "yGold";
 
     chart.update();
@@ -182,7 +167,6 @@
     b.addEventListener("click", () => {
       if (group === "metric") metric = value;
       else if (group === "lens") lens = value;
-      else if (group === "scale") logScale = value === "log";
       refresh();
     });
     return b;
@@ -215,19 +199,10 @@
       mk("lens", {
         label: "Gold lens",
         values: [
-          ["ma", "5Y moving avg"],
-          ["spot", "Spot"],
+          ["ma10", "10Y moving avg"],
+          ["ma5", "5Y moving avg"],
         ],
       }, lens)
-    );
-    controls.appendChild(
-      mk("scale", {
-        label: "Scale",
-        values: [
-          ["log", "Log"],
-          ["lin", "Linear"],
-        ],
-      }, logScale ? "log" : "lin")
     );
   }
 
@@ -236,9 +211,7 @@
       const g = b.dataset.group;
       const v = b.dataset.value;
       const active =
-        (g === "metric" && v === metric) ||
-        (g === "lens" && v === lens) ||
-        (g === "scale" && v === (logScale ? "log" : "lin"));
+        (g === "metric" && v === metric) || (g === "lens" && v === lens);
       b.classList.toggle("fb-gr-btn-active", active);
     });
   }

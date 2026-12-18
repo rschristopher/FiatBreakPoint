@@ -14,21 +14,21 @@ prices across decades you need a ruler that does not stretch -- which
 is the argument for measuring things in ounces of gold.
 
 Gold has one problem: it is also volatile. The measure below uses a
-**five-year trailing moving average** of the gold price to strip out
-short-term spikes. That smoothing is real but limited. It cannot
-remove gold's own long cycles -- the 1980-2000 bear market is still
-there, and it shapes everything below.
+**ten-year trailing moving average** of the gold price to strip out
+short- and medium-term swings. A five-year average is offered as a
+comparison. Neither smoothing can remove gold's own long cycles -- the
+1980-2000 bear market is still there, and it shapes everything below.
 
 ## The chart
 
 <div style="max-width:760px;position:relative;height:480px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=d41f9a"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=8c3b7e"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../assets/fb-gold-ruler.mjs?v=d41f9a"></script>
+<script type="module" src="../assets/fb-gold-ruler.mjs?v=8c3b7e"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -52,46 +52,45 @@ there, and it shapes everything below.
 </style>
 
 *Every series on this page is priced in ounces of gold. Toggle the
-measure (median home, annual earnings, coffee), the gold lens (5-year
-moving average or spot), and the axis scale. The dashed gold line
+measure (median home, annual earnings, coffee) and the gold lens
+(10-year or 5-year trailing moving average). The dashed gold line
 (hidden right axis) is the denominator itself. Coffee is the CPI coffee
 component scaled to a dollar cup price anchored at $0.25 in 1971, then
 converted to gold like everything else -- shown per 1,000 cups because
 a single cup is a fraction of an ounce squared away. Data: Census
 `MSPUS`, BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC gold.
-Annual points, 1971-2026.*
+Annual points, 1979-2026 (the 10-year average needs a decade of warm-up).*
 
 ## Housing: a sine wave, not a flat line
 
-The median U.S. home price (Census, `MSPUS`) measured in 5-year-MA
+The median U.S. home price (Census, `MSPUS`) measured in 10-year-MA
 gold ounces:
 
-| Year | Gold 5Y MA | Median home | Home in gold oz |
-|------|-----------:|------------:|----------------:|
-| 1975 | $103 | $41,200 | 401 |
-| 1980 | $275 | $66,400 | 241 |
-| 1985 | $385 | $86,800 | 226 |
-| 1990 | $399 | $121,500 | 305 |
-| 2000 | $310 | $172,900 | 559 |
-| 2005 | $363 | $243,600 | 670 |
-| 2010 | $893 | $224,300 | 251 |
-| 2015 | $1,390 | $302,500 | 218 |
-| 2020 | $1,400 | $338,600 | 242 |
-| 2025 | $2,313 | $412,300 | 178 |
+| Year | Gold 10Y MA | Median home | Home in gold oz |
+|------|------------:|------------:|----------------:|
+| 1985 | $330 | $86,800 | 263 |
+| 1990 | $392 | $121,500 | 310 |
+| 1995 | $382 | $138,000 | 362 |
+| 2000 | $337 | $172,900 | 513 |
+| 2005 | $337 | $243,600 | 724 |
+| 2010 | $628 | $224,300 | 357 |
+| 2015 | $1,142 | $302,500 | 265 |
+| 2020 | $1,395 | $338,600 | 243 |
+| 2025 | $1,856 | $412,300 | 222 |
 
-The measure is **not flat**. It swings between roughly 170 and 670
-ounces -- a factor of four. Two things are happening at once:
+The measure is **not flat**. It swings between roughly 220 and 720
+ounces -- a factor of three. Two things are happening at once:
 
 1. **Gold's own cycle.** The 20-year gold bear market (1980-2000) makes
    everything look expensive in gold. The post-2000 gold bull market
-   makes everything look cheap. The 5-year MA reduces the noise but
+   makes everything look cheap. A 10-year MA reduces the swings but
    cannot remove a 20-year trend.
 
 2. **Which tier absorbs the credit.** Housing is bought with 30-year
    mortgages -- Tier 2 paper. When credit expands into housing, home
    prices outrun gold. When credit is capped (rates, lending
    standards) and gold rises on monetary fear, the ratio compresses.
-   The 2000 peak (~670 oz) and the 2025 trough (~178 oz) bracket the
+   The 2005 peak (~720 oz) and the 2025 trough (~220 oz) bracket the
    credit cycle.
 
 A house is still a house. What moves is the ratio between the house
@@ -104,21 +103,20 @@ times 2,080 hours) in the same gold ounces:
 
 | Year | Earnings in gold oz |
 |------|--------------------:|
-| 1975 | 52 |
-| 1980 | 43 |
-| 1985 | 51 |
-| 1990 | 70 |
-| 2000 | 162 |
-| 2005 | 180 |
-| 2010 | 97 |
-| 2015 | 75 |
+| 1985 | 59 |
+| 1990 | 71 |
+| 1995 | 97 |
+| 2000 | 149 |
+| 2005 | 195 |
+| 2010 | 138 |
+| 2015 | 91 |
 | 2020 | 95 |
-| 2025 | 91 |
+| 2025 | 113 |
 
 This trace also swings -- it rides gold's cycle too. But compare the
-two: wages peaked at 180 oz in 2005 and have not come close since,
-while housing peaked near 670. **Labor captures a smaller and smaller
-share of the asset re-rating.** In 1975 a year's work bought a quarter
+two: wages peaked at 195 oz in 2005 and have not come close since,
+while housing peaked near 720. **Labor captures a smaller and smaller
+share of the asset re-rating.** In 1985 a year's work bought a third
 of a median home. In 2025 it buys half. The improvement is real but it
 came entirely through the asset channel -- the part of the economy
 that prints the money.
@@ -130,33 +128,35 @@ measures the dollar path since), priced in the same gold ounces:
 
 | Year | Cup price | 1,000 cups in gold oz |
 |------|----------:|----------------------:|
-| 1975 | $0.36 | 3.5 |
+| 1985 | $0.70 | 2.1 |
 | 1990 | $0.86 | 2.2 |
-| 2000 | $1.08 | 3.5 |
-| 2010 | $1.44 | 1.6 |
-| 2025 | $2.47 | 1.1 |
+| 2000 | $1.08 | 3.2 |
+| 2005 | $1.24 | 3.7 |
+| 2010 | $1.44 | 2.3 |
+| 2020 | $1.90 | 1.4 |
+| 2025 | $2.47 | 1.3 |
 
-In dollars a cup costs about ten times what it cost in 1971. In gold
-ounces per thousand cups, it costs *less than a third* of what it did.
-The dollar price rose; the gold price rose more. That is the cleanest
-statement of the page's claim on the consumable side: goods keep their
-real price, the ruler shrinks, and anyone quoting only the dollar
-number is quoting the ruler.
+In dollars a cup costs roughly four times what it cost in the mid-1980s.
+In gold ounces per thousand cups it costs about *half*. The dollar
+price rose; the gold price rose more. That is the cleanest statement of
+the page's claim on the consumable side: goods keep their real price,
+the ruler shrinks, and anyone quoting only the dollar number is quoting
+the ruler.
 
 ## What this measure is and is not
 
 - **It is not a valuation baseline.** Gold is not "stable." A flat
   line would require a basket of many goods, and even that drifts.
   Gold is a *reference* that cannot be printed, which is the point.
-- **The moving average is a filter, not a cure.** A 5-year MA removes
-  weekly spikes. It does not remove the 1980-2000 bear market, and any
-  chart built on it inherits that cycle.
+- **The moving average is a filter, not a cure.** A 10-year MA removes
+  weekly and cyclical spikes. It does not remove the 1980-2000 bear
+  market, and any chart built on it inherits that cycle.
 - **Every series here is real and re-computable.** Gold: World Gold
   Council via the project's `gold_usd_oz.csv`. Home price: Census via
   FRED `MSPUS`. Wages: BLS via FRED `AHETPI`, deflated with `CPIAUCSL`.
   Coffee: CPI component `CUUR0000SEFV`.
 
-The next step for this page is the interactive version: a toggle
-between spot and smoothed gold, with the four lines -- home, wages,
-coffee, and gold itself -- on one chart. Before that, the figures
-above are the argument.
+The chart above is the argument: one toggle for the measure, one for
+the lens, one axis, no log compression. What the 10-year lens shows is
+that smoothing changes the shape of the swings but not their existence
+-- the swings are the measurement.
