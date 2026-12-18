@@ -27,12 +27,15 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 moving averages. Toggle any combination.
 
 <div style="max-width:760px;position:relative;height:340px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=b31e8c"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=f4a91d"></canvas>
 </div>
 
-*The measures* -- median home, annual earnings, and coffee priced in
-ounces of gold under the selected lens. Log axis: the ratios span an
-order of magnitude.
+*One measure at a time, two rulers, one starting point.* Both lines
+start at 100 on the left: the solid line is the USD price of the
+measure (left axis), the dashed line is the same thing priced in
+ounces of gold under the selected lens (right axis). Where they split
+is the debasement -- USD climbs while the gold-ounce line falls or
+cycles. Tooltips show the actual dollar and ounce values.
 
 <div style="max-width:760px;position:relative;height:380px">
 <canvas id="fb-gold-measures"></canvas>
@@ -62,15 +65,15 @@ order of magnitude.
 }
 </style>
 
-*The two panels share one toggle: "Measures in" picks the gold lens
-(spot, 5Y, 10Y, or 15Y moving average) that the ounce series are
-divided by; the other rows show or hide individual lines. Coffee is the
-CPI coffee component scaled to a dollar cup price anchored at $0.25 in
-1971, shown per 1,000 cups. Data: Census `MSPUS`, BLS `AHETPI` x 2,080
-hours, CPI `CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
-Bretton-Woods era gold was fixed at $35 by law, so the moving averages
-carry that fixed price; the early years measure against a peg, not a
-market.*
+*Controls: "Measure" picks which series the bottom panel shows; "Priced
+in" picks the gold lens (spot, 5Y, 10Y, or 15Y moving average) the
+gold-ounce line uses; "Gold lines" toggles individual rulers on the top
+panel. Coffee is the CPI coffee component scaled to a dollar cup price
+anchored at $0.25 in 1971, shown per 1,000 cups. Data: Census `MSPUS`,
+BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC gold. Annual
+points, 1970-2026. In the Bretton-Woods era gold was fixed at $35 by
+law, so the moving averages carry that fixed price; the early years
+measure against a peg, not a market.*
 
 ## Housing: a sine wave, not a flat line
 

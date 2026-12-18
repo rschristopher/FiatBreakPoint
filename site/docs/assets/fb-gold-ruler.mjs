@@ -4,11 +4,13 @@
  *
  *   Top:    the ruler -- gold price in $/oz. Spot plus the 5Y, 10Y,
  *           and 15Y trailing moving averages. Toggle any combination.
- *   Bottom: the measures -- median home, annual earnings, coffee, each
- *           denominated in ounces of gold under the chosen lens.
- *
- * The bottom panel uses a log axis (the ounce ratios span an order of
- * magnitude); the top panel is linear dollars.
+ *   Bottom: ONE measure at a time, two axes, both starting at 100 on
+ *           the left (first plotted year):
+ *             - USD price (left axis, linear)
+ *             - the same thing priced in ounces of gold under the
+ *               selected lens (right axis, log)
+ *           USD climbs; gold-ounces falls or swings. The divergence
+ *           between the two lines is the debasement.
  *
  * Chart.js 4 is loaded by the page (cdn.jsdelivr.net/npm/chart.js@4).
  */
@@ -41,16 +43,51 @@
     ma15: { label: "15Y MA", color: "#7a590b", dashed: false },
   };
   let goldOn = { spot: true, ma5: true, ma10: true, ma15: true };
-
-  // measures in ounces, per lens
-  const MEASURES = {
-    home: { label: "Median home (oz)", data: (lens) => c[`home_oz_${lens}`], color: "#1f77b4" },
-    wage: { label: "Annual earnings (oz)", data: (lens) => c[`wage_oz_${lens}`], color: "#d62728" },
-    coffee: { label: "Coffee, per 1,000 cups (oz)", data: (lens) => c[`coffee_oz_${lens}`], color: "#2ca02c" },
-  };
-  let measOn = { home: true, wage: true, coffee: true };
-  // the lens the measure panel is divided by
   let lens = "ma10";
+
+  // measures: usd series + per-lens ounce series + scaling for the
+  // ounce axis (coffee is per 1,000 cups)
+  const MEASURES = {
+    home: {
+      label: "Median home",
+      usd: c.home_usd,
+      oz: (l) => c[`home_oz_${l}`],
+      scale: 1,
+      color: "#1f77b4",
+    },
+    wage: {
+      label: "Annual earnings",
+      usd: c.wage_usd,
+      oz: (l) => c[`wage_oz_${l}`],
+      scale: 1,
+      color: "#d62728",
+    },
+    coffee: {
+      label: "Coffee (per 1,000 cups)",
+      usd: c.coffee_usd.map((v) => v * 1000),
+      oz: (l) => c[`coffee_oz_${l}`],
+      scale: 1,
+      color: "#2ca02c",
+    },
+  };
+  let measure = "home";
+
+  // --- helpers: rebase a series to 100 at its first non-null point ---
+  function rebase(series) {
+    const first = series.find((v) => v != null && v > 0);
+    if (first == null) return series.map(() => null);
+    return series.map((v) => (v == null || v <= 0 ? null : (v / first) * 100));
+  }
+
+  // first year where BOTH the usd and the chosen oz series exist
+  function firstCommonIndex(m) {
+    for (let i = 0; i < years.length; i++) {
+      if (m.usd[i] != null && m.oz(lens)[i] != null && m.usd[i] > 0 && m.oz(lens)[i] > 0) {
+        return i;
+      }
+    }
+    return 0;
+  }
 
   const goldChart = new Chart(canvasGold, {
     type: "line",
@@ -105,16 +142,29 @@
     type: "line",
     data: {
       labels: years,
-      datasets: Object.entries(MEASURES).map(([key, m]) => ({
-        label: m.label,
-        data: m.data(lens),
-        borderColor: m.color,
-        backgroundColor: m.color,
-        borderWidth: key === "home" ? 2.5 : 2,
-        pointRadius: 0,
-        tension: 0.15,
-        hidden: !measOn[key],
-      })),
+      datasets: [
+        {
+          label: "USD price (indexed, start = 100)",
+          data: [],
+          borderColor: "#1f77b4",
+          backgroundColor: "#1f77b4",
+          borderWidth: 2.5,
+          pointRadius: 0,
+          tension: 0.15,
+          yAxisID: "yUsd",
+        },
+        {
+          label: "Priced in gold (indexed, start = 100)",
+          data: [],
+          borderColor: "#b8860b",
+          backgroundColor: "#b8860b",
+          borderWidth: 2.5,
+          borderDash: [6, 3],
+          pointRadius: 0,
+          tension: 0.15,
+          yAxisID: "yOz",
+        },
+      ],
     },
     options: {
       responsive: true,
@@ -122,14 +172,24 @@
       animation: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: { display: false },
+        legend: {
+          position: "bottom",
+          labels: { color: tickColor, usePointStyle: true, boxWidth: 12, boxHeight: 8 },
+        },
         tooltip: {
           callbacks: {
             label(item) {
-              const v = item.parsed.y;
+              const i = item.dataIndex;
+              const m = MEASURES[measure];
+              if (item.datasetIndex === 0) {
+                const v = m.usd[i];
+                if (v == null) return null;
+                return ` ${m.label}: $${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
+              }
+              const v = m.oz(lens)[i];
               if (v == null) return null;
-              const digits = item.datasetIndex === 2 ? 2 : 0;
-              return ` ${item.dataset.label}: ${Number(v).toLocaleString(undefined, { maximumFractionDigits: digits })} oz`;
+              const digits = measure === "coffee" ? 2 : 0;
+              return ` ${v.toLocaleString(undefined, { maximumFractionDigits: digits })} oz of gold`;
             },
           },
         },
@@ -139,35 +199,49 @@
           ticks: { maxTicksLimit: 10, autoSkip: true, color: tickColor },
           grid: { color: gridColor },
         },
-        y: {
+        yUsd: {
+          type: "linear",
+          position: "left",
+          title: { display: true, text: "USD price (indexed, start = 100)", color: tickColor },
+          ticks: { color: tickColor, maxTicksLimit: 7 },
+          grid: { color: gridColor },
+        },
+        yOz: {
           type: "logarithmic",
-          title: { display: true, text: "Ounces of gold (log scale)", color: tickColor },
+          position: "right",
+          title: { display: true, text: "Ounces of gold (indexed, start = 100)", color: tickColor },
           ticks: {
             color: tickColor,
             callback: (v) => {
-              const allowed = [0.1, 0.5, 1, 5, 10, 50, 100, 500, 1000];
+              const allowed = [10, 20, 50, 100, 200, 500, 1000, 2000];
               return allowed.includes(v) ? String(v) : "";
             },
           },
-          grid: { color: gridColor },
+          grid: { drawOnChartArea: false },
         },
       },
     },
   });
 
+  function refreshMeasurePanel() {
+    const m = MEASURES[measure];
+    const start = firstCommonIndex(m);
+    const usdIndexed = rebase(m.usd.slice(start));
+    const ozIndexed = rebase(m.oz(lens).slice(start));
+    measChart.data.labels = years.slice(start);
+    measChart.data.datasets[0].data = usdIndexed;
+    measChart.data.datasets[0].borderColor = m.color;
+    measChart.data.datasets[0].backgroundColor = m.color;
+    measChart.data.datasets[1].data = ozIndexed;
+    measChart.update();
+  }
+
   function refresh() {
-    // gold panel: visibility toggles
     Object.keys(LENSES).forEach((key, i) => {
       goldChart.setDatasetVisibility(i, goldOn[key]);
     });
     goldChart.update();
-
-    // measure panel: redivide by the selected lens
-    Object.entries(MEASURES).forEach(([key, m], i) => {
-      measChart.data.datasets[i].data = m.data(lens);
-      measChart.setDatasetVisibility(i, measOn[key]);
-    });
-    measChart.update();
+    refreshMeasurePanel();
     updateButtons();
   }
 
@@ -182,57 +256,37 @@
   }
 
   function buildControls() {
-    // gold lens row (applies to both panels)
-    const lensRow = document.createElement("div");
-    lensRow.className = "fb-gr-row";
-    const lensLab = document.createElement("span");
-    lensLab.className = "fb-gr-label";
-    lensLab.textContent = "Measures in";
-    lensRow.appendChild(lensLab);
-    Object.entries(LENSES).forEach(([key, l]) => {
-      lensRow.appendChild(
-        makeButton(l.label, () => { lens = key; refresh(); }, lens === key, "lens")
-      );
-    });
-    controls.appendChild(lensRow);
+    // store the display key on each button so updateButtons() never
+    // has to reverse-engineer it from the label
+    const mkBtn = (group, key, text, onClick, active) => {
+      const b = makeButton(text, onClick, active, group);
+      b.dataset.key = key;
+      return b;
+    };
+    const addRow = (labelText, group, entries, isActive, onClick) => {
+      const row = document.createElement("div");
+      row.className = "fb-gr-row";
+      const lab = document.createElement("span");
+      lab.className = "fb-gr-label";
+      lab.textContent = labelText;
+      row.appendChild(lab);
+      entries.forEach(([key, text]) => row.appendChild(mkBtn(group, key, text, () => { onClick(key); refresh(); }, isActive(key))));
+      controls.appendChild(row);
+    };
 
-    // gold visibility row
-    const goldRow = document.createElement("div");
-    goldRow.className = "fb-gr-row";
-    const goldLab = document.createElement("span");
-    goldLab.className = "fb-gr-label";
-    goldLab.textContent = "Gold lines";
-    goldRow.appendChild(goldLab);
-    Object.entries(LENSES).forEach(([key, l]) => {
-      goldRow.appendChild(
-        makeButton(l.label, () => { goldOn[key] = !goldOn[key]; refresh(); }, goldOn[key], `gold-${key}`)
-      );
-    });
-    controls.appendChild(goldRow);
-
-    // measure visibility row
-    const measRow = document.createElement("div");
-    measRow.className = "fb-gr-row";
-    const measLab = document.createElement("span");
-    measLab.className = "fb-gr-label";
-    measLab.textContent = "Measures";
-    measRow.appendChild(measLab);
-    Object.entries(MEASURES).forEach(([key, m]) => {
-      measRow.appendChild(
-        makeButton(m.label.replace(" (oz)", ""), () => { measOn[key] = !measOn[key]; refresh(); }, measOn[key], `meas-${key}`)
-      );
-    });
-    controls.appendChild(measRow);
+    addRow("Measure", "measure", Object.entries(MEASURES).map(([k, m]) => [k, m.label.replace(" (per 1,000 cups)", "")]), (k) => measure === k, (k) => { measure = k; });
+    addRow("Priced in", "lens", Object.entries(LENSES).map(([k, l]) => [k, l.label]), (k) => lens === k, (k) => { lens = k; });
+    addRow("Gold lines", "gold", Object.entries(LENSES).map(([k, l]) => [k, l.label]), (k) => goldOn[k], (k) => { goldOn[k] = !goldOn[k]; });
   }
 
   function updateButtons() {
     controls.querySelectorAll(".fb-gr-btn").forEach((b) => {
       const g = b.dataset.group || "";
-      let active;
-      if (g === "lens") active = b.textContent.trim() === LENSES[lens].label;
-      else if (g.startsWith("gold-")) active = goldOn[g.slice(5)];
-      else if (g.startsWith("meas-")) active = measOn[g.slice(5)];
-      else active = false;
+      const key = b.dataset.key;
+      let active = false;
+      if (g === "measure") active = key === measure;
+      else if (g === "lens") active = key === lens;
+      else if (g === "gold") active = goldOn[key];
       b.classList.toggle("fb-gr-btn-active", active);
     });
   }
@@ -241,15 +295,20 @@
     for (const ch of [goldChart, measChart]) {
       ch.options.scales.x.ticks.color = tickColor();
       ch.options.scales.y.ticks.color = tickColor();
-      ch.options.scales.y.title.color = tickColor();
       ch.options.scales.x.grid.color = gridColor();
-      ch.options.scales.y.grid.color = gridColor();
       ch.update();
     }
+    measChart.options.scales.yUsd.title.color = tickColor();
+    measChart.options.scales.yUsd.ticks.color = tickColor();
+    measChart.options.scales.yUsd.grid.color = gridColor();
+    measChart.options.scales.yOz.title.color = tickColor();
+    measChart.options.scales.yOz.ticks.color = tickColor();
+    measChart.options.plugins.legend.labels.color = tickColor();
+    measChart.update();
   }
 
   buildControls();
-  updateButtons();
+  refresh();
 
   new MutationObserver(applyChrome).observe(document.body, {
     attributes: true,
