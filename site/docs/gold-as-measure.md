@@ -22,14 +22,14 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 ## The chart
 
 <div style="max-width:760px;position:relative;height:480px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=1a6d3f"></canvas>
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=77e2b4"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 <div id="fb-gold-readout" class="fb-gold-readout"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../assets/fb-gold-ruler.mjs?v=1a6d3f"></script>
+<script type="module" src="../assets/fb-gold-ruler.mjs?v=77e2b4"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -107,33 +107,36 @@ happening at once:
 A house is still a house. What moves is the ratio between the house
 and the money -- and that ratio is the measurement.
 
-## Wages: the one-way slide
+## Wages: the long slide against the ruler
 
 Annual earnings (average hourly earnings, production and nonsupervisory,
-times 2,080 hours) in the same gold ounces:
+times 2,080 hours, nominal dollars) in the same gold ounces:
 
-| Year | Earnings in gold oz |
-|------|--------------------:|
-| 1971 | 71 |
-| 1975 | 38 |
-| 1980 | 62 |
-| 1985 | 59 |
-| 1990 | 71 |
-| 1995 | 97 |
-| 2000 | 149 |
-| 2005 | 194 |
-| 2010 | 138 |
-| 2015 | 91 |
-| 2020 | 95 |
-| 2025 | 113 |
+| Year | Earnings ($/yr) | Earnings in gold oz |
+|------|----------------:|--------------------:|
+| 1971 | $7,543 | 176 |
+| 1975 | $9,856 | 70 |
+| 1980 | $14,239 | 75 |
+| 1985 | $18,167 | 55 |
+| 1990 | $21,211 | 54 |
+| 1995 | $24,227 | 64 |
+| 2000 | $29,137 | 87 |
+| 2005 | $33,519 | 100 |
+| 2010 | $39,627 | 63 |
+| 2015 | $43,734 | 38 |
+| 2020 | $51,343 | 37 |
+| 2025 | $65,184 | 35 |
 
-This trace also swings -- it rides gold's cycle too. But compare the
-two: wages peaked at 194 oz in 2005 and have not come close since,
-while housing peaked near 720. **Labor captures a smaller and smaller
-share of the asset re-rating.** In 1971 a year's work bought an eighth
-of a median home. In 2025 it buys half. The improvement is real but it
-came entirely through the asset channel -- the part of the economy
-that prints the money.
+(The 1971 figure measures against the $35-43 peg; read it as an edge
+case, not a trend point.)
+
+Nominal paychecks rose nearly ninefold since 1971. Gold rose about
+fiftyfold. The result: a year's work peaked at 100 ounces of gold in
+2005 and is worth **35 ounces** today -- two thirds of its peak value
+in unprintable money. The share of a median home a year's wages could
+buy: about a quarter in the mid-1970s, about a sixth today. Labor's
+claim on the asset economy has been eroding for fifty years, and the
+erosion accelerated exactly when gold did -- 2015 onward.
 
 ## Coffee: the consumable that keeps its price
 
@@ -170,8 +173,9 @@ number is quoting the ruler.
   market, and any chart built on it inherits that cycle.
 - **Every series here is real and re-computable.** Gold: World Gold
   Council via the project's `gold_usd_oz.csv`. Home price: Census via
-  FRED `MSPUS`. Wages: BLS via FRED `AHETPI`, deflated with `CPIAUCSL`.
-  Coffee: CPI component `CUUR0000SEFV`.
+  FRED `MSPUS`. Wages: BLS via FRED `AHETPI` (nominal dollars; the
+  gold denominator is the deflator). Coffee: CPI component
+  `CUUR0000SEFV`.
 
 The chart above is the argument: one toggle for the measure, one for
 the lens, one axis, no log compression. What the 10-year lens shows is

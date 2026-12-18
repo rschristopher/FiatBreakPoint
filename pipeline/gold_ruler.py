@@ -9,9 +9,10 @@ Method notes (deliberately conservative):
   backfill to 1971). A 5-year trailing moving average is used for the
   "smoothed" lens; spot is kept for the noisy lens.
 - Wages: FRED AHETPI (average hourly earnings, production and
-  nonsupervisory, real 1982-84$, 1964+) deflated into nominal via
-  CPIAUCSL. Annual = mean of 12 months x 2,080 hours. This is a mean
-  of hourly earnings, not a median household income; labeled as such.
+  nonsupervisory, 1964+, nominal current dollars -- values match BLS
+  published history). Annual = mean of 12 months x 2,080 hours. This
+  is a mean of hourly earnings, not a median household income;
+  labeled as such.
 - Housing: FRED MSPUS, median sales price of homes sold, $ (US
   Census / ACS, annual since 1971, interpolated to the quarterly
   grid). An actual dollar price -- no index reconstruction needed.
@@ -82,13 +83,13 @@ def main() -> None:
     gold_q = load_gold()
     gold_ma5 = gold_q.rolling(20, center=True, min_periods=20).mean()
 
-    # --- wages: real avg hourly earnings, prod+mfg nonsupervisory ---
-    # AHETPI = 1982-84$; deflate by CPI to get real 2026$-equivalent
-    # purchasing power in constant 1982-84 dollars.
-    ahe_real = fetch_fred("AHETPI")
-    cpi = load_cpi_long()
-    ahe_nom = ahe_real * cpi / 100.0  # nominal $/hr, 1964+
-    wages_annual = ahe_nom.resample("YE").mean() * 2080
+    # --- wages: average hourly earnings, prod+nonsupervisory ---
+    # AHETPI values match BLS nominal history ($2.50 in 1964, $16.08 in
+    # 2005, $32.86 in late 2026), so they are treated as nominal
+    # current dollars. No CPI adjustment here; the gold denominator
+    # does the deflation.
+    ahe = fetch_fred("AHETPI")
+    wages_annual = ahe.resample("YE").mean() * 2080
 
     # --- housing: median sales price of homes sold, $ ---
     msp = fetch_fred("MSPUS")
