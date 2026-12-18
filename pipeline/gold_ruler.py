@@ -112,15 +112,14 @@ def main() -> None:
     # gold 5Y trailing MA must be computed on the full history, then
     # aligned -- resampling gold to the 1971+ grid first would starve
     # the window.
-    df["gold_ma5_full"] = gold_q.rolling(20, min_periods=20).mean()
-    df["gold_ma10_full"] = gold_q.rolling(40, min_periods=40).mean()
-    # trailing MAs (20 / 40 quarters) -- no centering, so the latest
-    # quarter is final and never revises. In the Bretton-Woods era the
-    # price is fixed at $35 by law, so the moving average is $35 too;
-    # min_periods=1 lets the early years carry the fixed price instead
-    # of dropping them.
-    df["gold_ma5"] = df["gold_ma5_full"].reindex(idx).fillna(gold_q.reindex(idx))
-    df["gold_ma10"] = df["gold_ma10_full"].reindex(idx).fillna(gold_q.reindex(idx))
+    # trailing MAs (spot, 5Y/20q, 10Y/40q, 15Y/60q) -- no centering, so
+    # the latest quarter is final and never revises. In the
+    # Bretton-Woods era the price is fixed at $35 by law, so the moving
+    # averages carry that fixed price; fillna keeps the early years
+    # instead of dropping them.
+    for w, name in [(1, "spot"), (20, "ma5"), (40, "ma10"), (60, "ma15")]:
+        col = gold_q.rolling(w, min_periods=w).mean() if w > 1 else gold_q
+        df[f"gold_{name}"] = col.reindex(idx).fillna(gold_q.reindex(idx))
     # annual wage held flat across the year (value from the calendar year)
     yr = idx.year
     wage_by_year = (wages_annual.groupby(wages_annual.index.year).mean())
@@ -147,24 +146,20 @@ def main() -> None:
         base_coffee71 = coffee[coffee.index.year == 1971].mean()
         df["coffee_usd"] = CUP_1971_USD * df["coffee_cpi"] / base_coffee71
 
-    df = df.dropna(subset=["gold", "gold_ma5", "gold_ma10", "home_usd", "wage"])
+    df = df.dropna(subset=["gold_spot", "gold_ma5", "gold_ma10", "gold_ma15", "home_usd", "wage"])
 
     # --- ounces per unit ---
     # Housing uses MSPUS (actual median sales price, dollars), so no
     # index reconstruction is needed.
-    df["home_oz"] = df["home_usd"] / df["gold_ma5"]
-    df["home_oz10"] = df["home_usd"] / df["gold_ma10"]
-    df["home_oz_spot"] = df["home_usd"] / df["gold"]
-    df["wage_oz"] = df["wage"] / df["gold_ma5"]
-    df["wage_oz10"] = df["wage"] / df["gold_ma10"]
-    df["wage_oz_spot"] = df["wage"] / df["gold"]
-    if coffee is not None:
-        # coffee in ounces: a cup is tiny, so express as ounces per
-        # 1,000 cups -- comparable magnitude to the other series and
-        # directly readable as "how many ounces to buy 1000 cups".
-        df["coffee_oz"] = df["coffee_usd"] * 1000 / df["gold_ma5"]
-        df["coffee_oz10"] = df["coffee_usd"] * 1000 / df["gold_ma10"]
-        df["coffee_oz_spot"] = df["coffee_usd"] * 1000 / df["gold"]
+    for lens in ["spot", "ma5", "ma10", "ma15"]:
+        g = df[f"gold_{lens}"]
+        df[f"home_oz_{lens}"] = df["home_usd"] / g
+        df[f"wage_oz_{lens}"] = df["wage"] / g
+        if coffee is not None:
+            # coffee in ounces: a cup is tiny, so express as ounces per
+            # 1,000 cups -- comparable magnitude to the other series and
+            # directly readable as "how many ounces to buy 1000 cups".
+            df[f"coffee_oz_{lens}"] = df["coffee_usd"] * 1000 / g
 
     # --- yearly snapshot table for the page ---
     rows = []
@@ -177,31 +172,25 @@ def main() -> None:
             "year": y,
             "gold_ma5": round(r["gold_ma5"], 2),
             "home_usd": int(r["home_usd"]),
-            "home_oz": round(r["home_oz"], 0),
-            "wage_oz": round(r["wage_oz"], 0),
+            "home_oz": round(r["home_oz_ma5"], 0),
+            "wage_oz": round(r["wage_oz_ma5"], 0),
         })
 
     # --- chart series (yearly points) ---
     yearly = df.groupby(df.index.year).last()
     chart = {
         "years": [int(y) for y in yearly.index],
-        "gold_spot": [round(v, 2) for v in yearly["gold"]],
-        "gold_ma5": [round(v, 2) for v in yearly["gold_ma5"]],
-        "gold_ma10": [round(v, 2) for v in yearly["gold_ma10"]],
         "home_usd": [int(v) for v in yearly["home_usd"]],
-        "home_oz": [round(v, 0) for v in yearly["home_oz"]],
-        "home_oz10": [round(v, 0) for v in yearly["home_oz10"]],
-        "home_oz_spot": [round(v, 0) for v in yearly["home_oz_spot"]],
         "wage_usd": [round(v, 0) for v in yearly["wage"]],
-        "wage_oz": [round(v, 1) for v in yearly["wage_oz"]],
-        "wage_oz10": [round(v, 1) for v in yearly["wage_oz10"]],
-        "wage_oz_spot": [round(v, 1) for v in yearly["wage_oz_spot"]],
     }
     if coffee is not None:
-        chart["coffee_oz"] = [round(v, 3) for v in yearly["coffee_oz"]]
-        chart["coffee_oz10"] = [round(v, 3) for v in yearly["coffee_oz10"]]
-        chart["coffee_oz_spot"] = [round(v, 3) for v in yearly["coffee_oz_spot"]]
         chart["coffee_usd"] = [round(v, 2) for v in yearly["coffee_usd"]]
+    for lens in ["spot", "ma5", "ma10", "ma15"]:
+        chart[f"gold_{lens}"] = [round(v, 2) for v in yearly[f"gold_{lens}"]]
+        chart[f"home_oz_{lens}"] = [round(v, 0) for v in yearly[f"home_oz_{lens}"]]
+        chart[f"wage_oz_{lens}"] = [round(v, 1) for v in yearly[f"wage_oz_{lens}"]]
+        if coffee is not None:
+            chart[f"coffee_oz_{lens}"] = [round(v, 3) for v in yearly[f"coffee_oz_{lens}"]]
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "gold_ruler.json").write_text(json.dumps({"table": rows, "chart": chart}, indent=1))

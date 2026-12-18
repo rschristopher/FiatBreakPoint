@@ -21,12 +21,22 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 
 ## The chart
 
-<div style="max-width:760px;position:relative;height:480px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=77e2b4"></canvas>
+<div id="fb-gold-controls" class="fb-gold-controls"></div>
+
+*The ruler* -- gold price in dollars per ounce, spot and trailing
+moving averages. Toggle any combination.
+
+<div style="max-width:760px;position:relative;height:340px">
+<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=b31e8c"></canvas>
 </div>
 
-<div id="fb-gold-controls" class="fb-gold-controls"></div>
-<div id="fb-gold-readout" class="fb-gold-readout"></div>
+*The measures* -- median home, annual earnings, and coffee priced in
+ounces of gold under the selected lens. Log axis: the ratios span an
+order of magnitude.
+
+<div style="max-width:760px;position:relative;height:380px">
+<canvas id="fb-gold-measures"></canvas>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script type="module" src="../assets/fb-gold-ruler.mjs?v=77e2b4"></script>
@@ -50,20 +60,16 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 .fb-gold-controls .fb-gr-btn-active {
   background: #b8860b; border-color: #b8860b; color: #fff;
 }
-.fb-gold-readout {
-  max-width: 760px; margin: 0.2rem 0 1.4rem; font-size: 0.9rem;
-}
 </style>
 
-*The line is the ruler itself: the gold price that converts everything,
-in dollars per ounce. Toggle the lens (10-year moving average, 5-year,
-or spot) and the readout below converts each measure -- median home,
-annual earnings, coffee -- into ounces at that lens. Coffee is the CPI
-coffee component scaled to a dollar cup price anchored at $0.25 in
+*The two panels share one toggle: "Measures in" picks the gold lens
+(spot, 5Y, 10Y, or 15Y moving average) that the ounce series are
+divided by; the other rows show or hide individual lines. Coffee is the
+CPI coffee component scaled to a dollar cup price anchored at $0.25 in
 1971, shown per 1,000 cups. Data: Census `MSPUS`, BLS `AHETPI` x 2,080
 hours, CPI `CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
-Bretton-Woods era gold was fixed at $35 by law, so the moving average
-carries that fixed price; the early years measure against a peg, not a
+Bretton-Woods era gold was fixed at $35 by law, so the moving averages
+carry that fixed price; the early years measure against a peg, not a
 market.*
 
 ## Housing: a sine wave, not a flat line
