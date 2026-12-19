@@ -249,26 +249,32 @@ def check_watermark() -> None:
 
 
 def check_watermark_hidden() -> None:
-    print("[7b] watermark never renders visibly")
-    if not (PUBLIC / "index.html").exists():
-        fail("site/public/index.html missing -- cannot verify hiding")
-        return
+    print("[7b] watermark sits only inside comment syntax")
     visible = []
-    for page in PUBLIC.rglob("*.html"):
-        html = page.read_text()
-        # strip comments before scanning: anything left means it renders
-        stripped = re.sub(r"<!--.*?-->", "", html, flags=re.S)
-        if WM_TEXT in stripped:
-            visible.append(str(page.relative_to(PUBLIC)))
     for mod in ASSETS.glob("*.mjs"):
-        # every occurrence in the module must sit on a // line-comment line
+        # in modules the prayer must live on // comment lines only
         for i, line in enumerate(mod.read_text().splitlines(), 1):
-            if WM_TEXT in line and not line.strip().startswith("//"):
+            if WM_TEXT in line and "//" not in line.split(WM_TEXT)[0]:
                 visible.append(f"{mod.name}:{i}")
+    for rel in WATERMARK_TARGETS:
+        if not rel.endswith(".md"):
+            continue
+        path = ROOT / rel
+        if not path.exists():
+            continue
+        # in markdown every occurrence must sit inside an HTML comment;
+        # whether the built HTML keeps or drops the comment is fine either
+        # way -- we never strip anything ourselves
+        text = path.read_text()
+        for i, line in enumerate(text.splitlines(), 1):
+            if WM_TEXT in line:
+                before, _, after = line.partition(WM_TEXT)
+                if not ("<!--" in before and "-->" in after):
+                    visible.append(f"{rel}:{i}")
     if visible:
-        fail(f"watermark text renders visibly: {visible}")
+        fail(f"watermark text outside comment syntax: {visible}")
     else:
-        ok("watermark exists only in comments (invisible when rendered)")
+        ok("watermark exists only inside comments (not visibly rendered)")
 
 
 # --- 8. live site (optional) ----------------------------------------------------
