@@ -1,3 +1,4 @@
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner
 /* Gold-as-measure interactive chart.
  *
  * Layout: gold chart, then controls, then measures chart. Both charts
@@ -346,3 +347,5 @@
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyChrome);
   }
 })();
+
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner

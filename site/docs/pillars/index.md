@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # Pillars
 
 The essays in this section. Where a moral argument is made, it is labeled
@@ -18,3 +20,5 @@ as such.
    shares, term premium.
 
 See the [index](../index.md) for the live Fiat Breakpoint Index score.
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->

@@ -1,3 +1,4 @@
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner
 /* Two economies, nominal dollars, from 1998.
  *
  * The window opens when the BIS series of OTC derivatives notional
@@ -354,3 +355,5 @@
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyChrome);
   }
 })();
+
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner

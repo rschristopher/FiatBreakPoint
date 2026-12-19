@@ -12,7 +12,10 @@ Checks:
   4. Chart JSON payloads are valid and contain the expected keys.
   5. All .mjs modules parse (node --check) and are referenced by pages.
   6. Generated pages carry the generated-file header (no hand edits lost).
-  7. The live site (optional, --live) serves non-empty HTML and assets.
+  7. Every owned .md and .mjs carries the project watermark comment at the
+     top and bottom (provenance: distinguishes our files from downloaded
+     ones).
+  8. The live site (optional, --live) serves non-empty HTML and assets.
 """
 from __future__ import annotations
 
@@ -179,7 +182,73 @@ def check_generated_headers() -> None:
             ok(f"{rel} header present")
 
 
-# --- 7. live site (optional) ----------------------------------------------------
+# --- 7. project watermark -----------------------------------------------------
+
+# The watermark marks files we authored, distinguishing them from downloaded
+# or generated-by-upstream content. It must open and close every owned .md
+# and .mjs so provenance is machine-checkable.
+WM_TEXT = "Lord Jesus Christ, Son of God, have mercy on me, a sinner"
+
+
+def watermark_for(rel: str) -> str:
+    """The watermark in the comment syntax valid for this file type.
+    HTML comments are not legal inside ES modules, so .mjs files use a
+    line comment carrying the same text."""
+    if rel.endswith(".mjs"):
+        return f"// {WM_TEXT}"
+    return f"<!-- {WM_TEXT} -->"
+
+# Files owned by the project: hand-authored content and chart modules.
+# Generated pages (pipeline/site.py output) are checked too -- the watermark
+# sits above the generated header so both survive regeneration.
+WATERMARK_TARGETS = [
+    "site/docs/index.md",
+    "site/docs/data/index.md",
+    "site/docs/central-bank-speak.md",
+    "site/docs/glossary.md",
+    "site/docs/gold-as-measure.md",
+    "site/docs/pillars/central-bank-speak.md",
+    "site/docs/pillars/confidence-in-fiat.md",
+    "site/docs/pillars/how-fiat-works.md",
+    "site/docs/pillars/how-it-breaks.md",
+    "site/docs/pillars/index.md",
+    "site/docs/pillars/real-vs-fiat.md",
+    "site/docs/pillars/structural-instability.md",
+    "site/docs/pillars/two-currencies.md",
+    "site/docs/tooling/index.md",
+    "site/docs/assets/fb-chart.mjs",
+    "site/docs/assets/fb-clip-chart.mjs",
+    "site/docs/assets/fb-gold-ruler.mjs",
+    "site/docs/assets/fb-measures.mjs",
+]
+
+
+def check_watermark() -> None:
+    print("[7] owned files carry the project watermark")
+    missing_head = []
+    missing_tail = []
+    for rel in WATERMARK_TARGETS:
+        path = ROOT / rel
+        if not path.exists():
+            fail(f"{rel} missing")
+            continue
+        text = path.read_text()
+        wm = watermark_for(rel)
+        head = text.lstrip()
+        tail = text.rstrip()
+        if not head.startswith(wm):
+            missing_head.append(rel)
+        if not tail.endswith(wm):
+            missing_tail.append(rel)
+    for rel in missing_head:
+        fail(f"{rel} is missing the watermark at the top")
+    for rel in missing_tail:
+        fail(f"{rel} is missing the watermark at the bottom")
+    if not missing_head and not missing_tail:
+        ok(f"{len(WATERMARK_TARGETS)} files watermarked")
+
+
+# --- 8. live site (optional) ----------------------------------------------------
 
 def _fetch(url: str, timeout: int = 20) -> bytes:
     """Fetch a URL, retrying once. GitHub Pages edge nodes occasionally
@@ -198,7 +267,7 @@ def _fetch(url: str, timeout: int = 20) -> bytes:
 
 
 def check_live(base: str = "https://fiatbreakpoint.com") -> None:
-    print(f"[7] live site serves content ({base})")
+    print(f"[8] live site serves content ({base})")
     targets = [
         "/", "/index.html", "/pillars/how-it-breaks/",
         "/assets/fb-chart.mjs", "/assets/fb-clip-chart.mjs",
@@ -233,6 +302,7 @@ def main() -> int:
     check_json_payloads()
     check_modules()
     check_generated_headers()
+    check_watermark()
     if live:
         check_live()
     print()

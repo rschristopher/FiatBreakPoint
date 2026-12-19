@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # Glossary
 
 Plain-language definitions of the terms used across this site, from
@@ -208,3 +210,5 @@ The conditions under which the Fed has historically been forced to
 intervene: a single measure in trigger territory. The site measures
 conditions; it does not forecast dates or actions -- a thermometer does
 not predict fever.
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->

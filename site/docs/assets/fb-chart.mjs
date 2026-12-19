@@ -1,3 +1,4 @@
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner
 /* Fiat Breakpoint main chart — Chart.js, client-side.
  * Reads assets/data/chart_data.json (weekly composite + event markers).
  *
@@ -186,3 +187,5 @@
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   }
 })();
+
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner

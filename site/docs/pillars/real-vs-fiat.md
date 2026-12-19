@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # The real economy vs. the fiat economy
 
 Two economies share one flag. One produces things. The other produces
@@ -186,3 +188,5 @@ All figures re-computable from public data:
   between prints.
 
 *No forecasts. No remedies. No ideology. The numbers are the argument.*
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->

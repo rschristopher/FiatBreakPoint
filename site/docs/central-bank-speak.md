@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # Translating central-bank speak
 
 Central banks and the markets that serve them describe money, bailouts,
@@ -165,3 +167,5 @@ direction does the money move, and who holds the currency afterward?*
 When you hear a term from section 3, ask: *which losses were moved, and
 onto which balance sheets?* The answers are usually in the data within
 weeks. The vocabulary is designed so that nobody has to ask.
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->

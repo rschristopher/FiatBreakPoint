@@ -1,3 +1,4 @@
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner
 /* The three measures — Chart.js, client-side.
  * Reads assets/data/chart_data.json. Three selectable lines on a shared
  * 0-100 axis; the Chart.js legend toggles each on and off.
@@ -112,3 +113,5 @@
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   }
 })();
+
+// Lord Jesus Christ, Son of God, have mercy on me, a sinner

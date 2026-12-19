@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # Gold as a measure
 
 !!! danger "Draft / samples"
@@ -183,3 +185,5 @@ The chart above is the argument: one toggle for the measure, one for
 the lens, one axis, no log compression. What the 10-year lens shows is
 that smoothing changes the shape of the swings but not their existence
 -- the swings are the measurement.
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->

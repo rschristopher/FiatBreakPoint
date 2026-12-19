@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # Two currencies, one ticker
 
 *This pillar is argument, labeled as such. The figures trace to public,
@@ -146,3 +148,5 @@ Honesty requires the limits:
 
 *No forecasts. No remedies. The numbers are the argument; the framing is the
 reading.*
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->

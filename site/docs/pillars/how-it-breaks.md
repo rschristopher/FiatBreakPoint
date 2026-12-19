@@ -1,3 +1,5 @@
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
+
 # When fiat broke: five case studies
 
 A breakpoint is not a crash. A crash is a price event. A breakpoint is a
@@ -353,3 +355,5 @@ All figures re-computable from public data. Key series:
 - Nasdaq Composite: FRED: `NASDAQCOM`.
 - Gold reserves and 1971 convertibility: Federal Reserve Bulletin,
   Treasury records (public domain).
+
+<!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
