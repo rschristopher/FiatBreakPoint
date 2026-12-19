@@ -248,6 +248,29 @@ def check_watermark() -> None:
         ok(f"{len(WATERMARK_TARGETS)} files watermarked")
 
 
+def check_watermark_hidden() -> None:
+    print("[7b] watermark never renders visibly")
+    if not (PUBLIC / "index.html").exists():
+        fail("site/public/index.html missing -- cannot verify hiding")
+        return
+    visible = []
+    for page in PUBLIC.rglob("*.html"):
+        html = page.read_text()
+        # strip comments before scanning: anything left means it renders
+        stripped = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        if WM_TEXT in stripped:
+            visible.append(str(page.relative_to(PUBLIC)))
+    for mod in ASSETS.glob("*.mjs"):
+        # every occurrence in the module must sit on a // line-comment line
+        for i, line in enumerate(mod.read_text().splitlines(), 1):
+            if WM_TEXT in line and not line.strip().startswith("//"):
+                visible.append(f"{mod.name}:{i}")
+    if visible:
+        fail(f"watermark text renders visibly: {visible}")
+    else:
+        ok("watermark exists only in comments (invisible when rendered)")
+
+
 # --- 8. live site (optional) ----------------------------------------------------
 
 def _fetch(url: str, timeout: int = 20) -> bytes:
@@ -303,6 +326,7 @@ def main() -> int:
     check_modules()
     check_generated_headers()
     check_watermark()
+    check_watermark_hidden()
     if live:
         check_live()
     print()
