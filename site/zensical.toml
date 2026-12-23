@@ -13,6 +13,7 @@ nav = [
   { "About" = "index.md" },
   { "Fiat Economy" = [
       "pillars/index.md",
+      "pillars/debt-becomes-money.md",
       "pillars/how-it-breaks.md",
     ] },
   { "Real Economy" = "gold-as-measure.md" },

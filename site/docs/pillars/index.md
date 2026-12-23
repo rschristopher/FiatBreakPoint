@@ -13,6 +13,9 @@ it is labeled as such.
 
 ## The fiat economy
 
+- [Debt becomes money](debt-becomes-money.md) -- the mechanism: banks create
+  money by lending, the Fed creates reserves against debt, and the money
+  supply grows only when the debt it is made against grows.
 - [When fiat breaks](how-it-breaks.md) -- the episodes: 1971, 2000, 2008,
   Sept 2019 repo, Mar 2020, 2023 banking. Case studies from the data.
 

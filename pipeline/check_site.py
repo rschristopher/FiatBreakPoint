@@ -208,6 +208,7 @@ WATERMARK_TARGETS = [
     "site/docs/central-bank-speak.md",
     "site/docs/glossary.md",
     "site/docs/gold-as-measure.md",
+    "site/docs/pillars/debt-becomes-money.md",
     "site/docs/pillars/how-it-breaks.md",
     "site/docs/pillars/index.md",
     "site/docs/tooling/index.md",
