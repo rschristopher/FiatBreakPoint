@@ -1,6 +1,6 @@
 """Fiat Breakpoint Index — scoring for the three measures.
 
-Design principles (see docs/plan.md and docs/data_cadence.md):
+Design principles (see thoughts/data-cadence.md):
 
 - Thresholds are calibrated from historical breakpoint episodes
   (2007-08 GFC, Sept 2019 repo crisis, Mar 2020, Mar 2023 SVB), NOT arbitrary cuts.
@@ -294,7 +294,7 @@ def measure1_banking(as_of: pd.Timestamp | None = None) -> dict:
 # cannot capture that -- it dilutes a 95 into a 42. The noisy-OR answers
 # "is ANY measure in trigger territory?" instead of "what's the average?"
 #
-# Weights calibrated on four episodes (see docs/plan.md backtest table):
+# Weights calibrated on four episodes (see the breakpoint-episode calibration in thoughts/references.md):
 #   repo 0.9  -- plumbing lock almost always forces action (2008, 2019)
 #   banking 0.7 -- bank stress usually forces action (2008, 2023)
 #   employment 0.6 -- employment collapse often forces action (2008, 2020)

@@ -1,7 +1,7 @@
 """Data audit: coverage, gaps, and sanity checks over data/raw/.
 
 Writes data/processed/data_audit.csv and prints a report. Designed to be run
-by anyone (including critics) to verify claims in docs/data_audit.md.
+by anyone (including critics) to verify claims in thoughts/data-audit.md.
 
 Checks performed per series:
 - row count, date range

@@ -2,7 +2,7 @@
 
 Tracking the structural limits of the fiat monetary system.
 
-**[Read the project plan →](docs/plan.md)** · **[Live site →](https://fiatbreakpoint.com/)**
+**[Live site →](https://fiatbreakpoint.com/)**
 
 The core idea: a **Fiat Breakpoint Index** — three stack-ranked measures from
 public data showing the conditions under which the Fed will be *forced* to
@@ -24,6 +24,8 @@ and the terminal failures each one narrowly averted.
 - `pipeline/` — data pulls (FRED, FDIC, BIS), scoring, site generation
 - `data/` — raw and processed inputs
 - `site/` — Zensical static site (content in `site/docs/`, build in `site/public/`)
-- `docs/` — project plan, data audit, cadence, stack decision, operations
+- `thoughts/` — working notes: site goal discipline, data audit, cadence, operations, references ledger
+
+The site goal lives in `AGENTS.md`.
 
 Weekly refresh: `make` (full sync) or `make weekly` (sync + publish).

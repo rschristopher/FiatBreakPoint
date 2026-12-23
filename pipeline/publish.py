@@ -1,6 +1,6 @@
 """Weekly publish job (Monday).
 
-Deterministic steps (docs/operations.md):
+Deterministic steps (thoughts/operations.md):
 1. Read the Monday row (or most recent business day row) from scores_history.csv
 2. Compare against output/latest.json
 3. If composite band or top_measure changed (or first run), write conditions note

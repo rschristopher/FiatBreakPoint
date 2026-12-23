@@ -3,7 +3,7 @@
     fred.py (fetch raw) -> history.py (scores) -> chart.py (signature chart)
 
 Exit codes: 0 success, 1 fetch failure on any series, 2 scoring/chart failure.
-Designed to run unattended via cron (see docs/operations.md).
+Designed to run unattended via cron (see thoughts/operations.md).
 
 Idempotent: re-running with unchanged raw data produces identical outputs
 (except chart PNG bytes/timestamps; scores CSV is byte-stable given same inputs).

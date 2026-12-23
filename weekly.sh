@@ -10,7 +10,7 @@
 # first would stamp the page with the previous run's date.
 #
 # Intended to be run manually each week, or later wired to cron/scheduler
-# (see docs/operations.md). No cron is installed by this script.
+# (see thoughts/operations.md). No cron is installed by this script.
 #
 # Usage:
 #   ./weekly.sh            # full run, publish if changed
