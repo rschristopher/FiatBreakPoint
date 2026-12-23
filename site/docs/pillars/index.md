@@ -1,23 +1,26 @@
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
 
-# Pillars
+# The Two-Tier Economy
 
-The essays in this section. Where a moral argument is made, it is labeled
-as such.
+The economy is two-tiered. One tier produces; the other claims. These pages
+go deep on what that means, with public data. Where a moral argument is made,
+it is labeled as such.
 
-1. [How fiat works](how-fiat-works.md) -- the machinery: money creation, the
-   Fed's balance sheet, the Cantillon effect, rate-setting.
-2. [How it breaks](how-it-breaks.md) -- the episodes: 2008, Sept 2019 repo,
-   Mar 2020, 2023 banking. Case studies from the data.
-3. [The real economy vs. the fiat economy](real-vs-fiat.md) -- the scale
-   argument: productive assets vs. derivatives, rehypothecation, and leverage.
-4. [Two currencies, one ticker](two-currencies.md) -- the two-tier monetary
-   system: retail money vs. wholesale collateral, and why the Fed saves the
-   second first.
-5. [Structural instability](structural-instability.md) -- why breaks recur;
-   the debt-growth imperative; historical precedent.
-6. [Confidence in fiat](confidence-in-fiat.md) -- velocity, gold/USD, reserve
-   shares, term premium.
+## The real economy
+
+- [Gold as a measure](../gold-as-measure.md) -- the dollar as a shrinking
+  yardstick, and how the real economy functioned without a fiat tier.
+
+## The fiat economy
+
+- [When fiat breaks](how-it-breaks.md) -- the episodes: 1971, 2000, 2008,
+  Sept 2019 repo, Mar 2020, 2023 banking. Case studies from the data.
+
+## The two-tier economy
+
+- [The two-tier economy](../index.md) -- the tier structure and the
+  scale argument, taught on the home page: what produces vs. what claims,
+  retail money vs. collateral, and why the Fed saves the second first.
 
 See the [index](../index.md) for the live Fiat Breakpoint Index score.
 

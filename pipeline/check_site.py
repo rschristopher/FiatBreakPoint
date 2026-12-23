@@ -16,6 +16,7 @@ Checks:
      top and bottom (provenance: distinguishes our files from downloaded
      ones).
   8. The live site (optional, --live) serves non-empty HTML and assets.
+  9. No banned euphemism vocabulary on any page (see context-poison.md).
 """
 from __future__ import annotations
 
@@ -207,14 +208,8 @@ WATERMARK_TARGETS = [
     "site/docs/central-bank-speak.md",
     "site/docs/glossary.md",
     "site/docs/gold-as-measure.md",
-    "site/docs/pillars/central-bank-speak.md",
-    "site/docs/pillars/confidence-in-fiat.md",
-    "site/docs/pillars/how-fiat-works.md",
     "site/docs/pillars/how-it-breaks.md",
     "site/docs/pillars/index.md",
-    "site/docs/pillars/real-vs-fiat.md",
-    "site/docs/pillars/structural-instability.md",
-    "site/docs/pillars/two-currencies.md",
     "site/docs/tooling/index.md",
     "site/docs/assets/fb-chart.mjs",
     "site/docs/assets/fb-clip-chart.mjs",
@@ -277,6 +272,60 @@ def check_watermark_hidden() -> None:
         ok("watermark exists only inside comments (not visibly rendered)")
 
 
+# --- 9. banned vocabulary -------------------------------------------------------
+
+# Euphemism is the standing hazard (thoughts/context-poison.md). These phrases
+# let the arrangement off the hook; a page containing one is not ready.
+# Case-insensitive. An explicit allowlist exists for terms that are standard
+# finance vocabulary in a specific context -- each entry must say why.
+BANNED_PHRASES = [
+    "paper economy",
+    "paper claims",
+    "wealth creation",
+    "value creation",
+    "market dislocation",
+    "funding stress",
+    "savings held in assets",
+    "policy arrangement",
+    "institutional choice",
+    "paper loss",
+    "paper market",
+    "toxic paper",
+    "paper wealth",
+    "tier 2 paper",
+]
+
+# (phrase, file, reason) triples that are allowed despite matching a banned
+# phrase. Each entry must say why the term is legitimate in that context.
+BANNED_ALLOWLIST: list[tuple[str, str, str]] = []
+
+
+def check_banned_vocabulary() -> None:
+    print("[9] no banned euphemism vocabulary")
+    hits: list[str] = []
+    for path in sorted(DOCS.rglob("*.md")):
+        rel = path.relative_to(ROOT).as_posix()
+        text = path.read_text()
+        low = text.lower()
+        for phrase in BANNED_PHRASES:
+            start = 0
+            while True:
+                i = low.find(phrase, start)
+                if i == -1:
+                    break
+                line_no = text.count("\n", 0, i) + 1
+                allowed = any(
+                    p == phrase and f == rel for p, f, _ in BANNED_ALLOWLIST
+                )
+                if not allowed:
+                    hits.append(f"{rel}:{line_no}: {phrase!r}")
+                start = i + len(phrase)
+    if hits:
+        fail(f"banned vocabulary found:\n    " + "\n    ".join(hits))
+    else:
+        ok(f"{len(BANNED_PHRASES)} banned phrases checked across all pages")
+
+
 # --- 8. live site (optional) ----------------------------------------------------
 
 def _fetch(url: str, timeout: int = 20) -> bytes:
@@ -333,6 +382,7 @@ def main() -> int:
     check_generated_headers()
     check_watermark()
     check_watermark_hidden()
+    check_banned_vocabulary()
     if live:
         check_live()
     print()

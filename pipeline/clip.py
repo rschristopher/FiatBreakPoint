@@ -1,8 +1,7 @@
 """Two-economies chart data, nominal dollars.
 
-Builds site/docs/assets/data/clip_series.json for the home-page chart and
-the real-vs-fiat pillar. The chart itself is drawn by
-site/docs/assets/fb-clip-chart.mjs.
+Builds site/docs/assets/data/clip_series.json for the home-page chart.
+The chart itself is drawn by site/docs/assets/fb-clip-chart.mjs.
 
 The chart draws from 1998, the first BIS print. Nominal $tn:
 

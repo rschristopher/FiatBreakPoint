@@ -151,7 +151,7 @@ even when their market value has collapsed -- which is why SVB's real
 hole was invisible until it was sold. The banking measure sums both.
 
 **AOCI / unrealized losses**
-Accumulated other comprehensive income: paper gains and losses on AFS
+Accumulated other comprehensive income: gains and losses on AFS
 securities flowing through bank equity. "Unrealized" only until someone
 has to sell. The 2022 system peak was **-16.2% of equity**.
 

@@ -10,24 +10,19 @@ site_author = "R. St. Christopher"
 site_url = "https://fiatbreakpoint.com/"
 
 nav = [
-  { "Fiat Breakpoint" = "index.md" },
-  { "Pillars" = [
+  { "About" = "index.md" },
+  { "Fiat Economy" = [
       "pillars/index.md",
-      "pillars/how-fiat-works.md",
       "pillars/how-it-breaks.md",
-      "pillars/real-vs-fiat.md",
-      "pillars/two-currencies.md",
-      "pillars/structural-instability.md",
-      "pillars/confidence-in-fiat.md",
     ] },
-  { "Gold as a measure" = "gold-as-measure.md" },
-  { "Translating central-bank speak" = "central-bank-speak.md" },
-  { "Glossary" = "glossary.md" },
-  { "Data" = [
+  { "Real Economy" = "gold-as-measure.md" },
+  { "References" = [
+      "glossary.md",
       "data/index.md",
       "data/methodology.md",
+      "central-bank-speak.md",
+      "tooling/index.md",
     ] },
-  { "Tooling" = "tooling/index.md" },
 ]
 
 [project.theme]

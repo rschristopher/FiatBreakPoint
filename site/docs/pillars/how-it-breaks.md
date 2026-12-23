@@ -1,6 +1,6 @@
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
 
-# When fiat broke: five case studies
+# When Fiat Breaks
 
 A breakpoint is not a crash. A crash is a price event. A breakpoint is a
 **regime event**: the moment the fiat system's operating rules change in
@@ -67,7 +67,7 @@ production that cannot be redeemed for metal.
 
 **What broke:** the tech equity bubble. The Nasdaq Composite fell **78%**
 from its March 2000 peak (5,049) to its October 2002 trough (1,114).
-Paper wealth -- the most liquid, most-marked layer of the claim
+Fiat wealth -- the most liquid, most-marked layer of the claim
 structure -- evaporated.
 
 **The data:**
@@ -85,18 +85,18 @@ structure -- evaporated.
   inflated -- **housing**. Household 1-4 family residential mortgage debt
   went from **$4.5tn (2000)** to **$10.6tn (2008)** (Fed Z.1). The
   Case-Shiller national index rose **81% (2000-2006)**.
-- When housing broke in 2006-07, the paper loss was larger than the
+- When housing broke in 2006-07, the loss was larger than the
   entire dot-com bust: US household equity wealth fell **$6.9tn
   (Q2 2007 -> Q1 2009)** on top of the housing decline.
 
 **Why recovery was impossible:** the Fed's response to the dot-com bust
-was not to let the paper loss clear. It was to **replace the paper loss
-with a new paper loss** -- housing. The claim structure was not repaired;
+was not to let the loss clear. It was to **replace the loss
+with a new loss** -- housing. The claim structure was not repaired;
 it was rolled onto a larger collateral base. This is the pattern: each
 breakpoint is absorbed by expanding the claims, not by writing them down.
 
 **The new normal:** asset-price inflation as policy. The Fed had learned
-that when one paper market breaks, it can be restarted by inflating
+that when one market breaks, it can be restarted by inflating
 another. The lesson was never unlearned -- 2008, 2020, and every
 intervention since follows the same script.
 
@@ -114,7 +114,7 @@ subprime).
 
 - US household equity wealth (corporate equities and mutual fund shares,
   market value): **$14.1tn (Q2 2007) -> $7.2tn (Q1 2009)** -- a **$6.9tn**
-  paper loss in seven quarters (Fed Z.1).
+  loss in seven quarters (Fed Z.1).
 - Lehman Brothers: **$639bn assets**, leveraged ~30:1. Its failure froze
   the repo market -- the plumbing that funds the fiat economy overnight.
 - The Fed's balance sheet: **$0.9tn (Sep 2008) -> $2.4tn (Dec 2010)** --
@@ -129,8 +129,8 @@ subprime).
 **Why recovery was impossible:** the Fed's response was not to let the
 leverage chain clear. It was to **become the buyer of last resort** for
 the collateral at the center of the chain. Once the central bank owns
-the toxic paper, the moral hazard is permanent: every participant now
-knows that losses will be socialized. The next crisis will be larger
+the impaired collateral, the moral hazard is permanent: every participant
+now knows that losses will be socialized. The next crisis will be larger
 because the last one was absorbed, not resolved.
 
 **The new normal:** the central bank as permanent buyer of last resort.
@@ -203,7 +203,7 @@ constraint.
 **The new normal:** sovereign debt is risk-free because the central bank
 is the buyer of last resort. This is not a temporary arrangement. It is
 the structural fact of the post-2020 fiat system. The question is no longer
-"will the Fed intervene?" but "how much paper can the claim structure
+"will the Fed intervene?" but "how much can the claim structure
 absorb before the currency itself breaks?"
 
 ## The pattern
@@ -237,7 +237,7 @@ the next one. Zero-percent rates and small balance sheets were spent in
 2008 and 2020. What remains of the toolbox shrinks with each use, because
 each use is itself another layer of claims stacked on the real economy.
 
-The mathematical endpoint is visible in the [two-economies chart](../index.md#the-fiat-economy):
+The mathematical endpoint is visible in the [two-economies chart](../index.md#the-two-tier-economy):
 OTC derivatives notional, about **$952tn** of face value, stands on
 **$33tn** of annual output. The rehypothecation chains -- the same
 collateral pledged multiple times, the same risk sold multiple times --

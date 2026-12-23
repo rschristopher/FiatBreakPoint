@@ -49,11 +49,9 @@ def _clip_caption() -> str:
     """Homepage blurb for the two-economies chart. Numbers come from the JSON
     clip.py just wrote, so a weekly publish cannot drift from the picture."""
     path = DATA_JSON / "clip_series.json"
-    link = "[Full article: the real economy vs. the fiat economy](pillars/real-vs-fiat.md)."
     fallback = (
         "*Nominal dollars, from 1998. Bottom band: one year of US output. "
-        "Stacked on it, fiat-economy OTC derivatives notional by BIS risk category. "
-        f"{link}*"
+        "Stacked on it, fiat-economy OTC derivatives notional by BIS risk category.*"
     )
     if not path.exists():
         return fallback
@@ -80,39 +78,10 @@ def _clip_caption() -> str:
         "The parts are face value and sum to the total. "
         f"Latest print: output **${gdp:.0f}tn** a year; interest rate **${ir:.0f}tn**, "
         f"foreign exchange **${fx:.0f}tn**, and **${rest:.0f}tn** of equity-linked, "
-        f"credit, commodity, and other contracts. "
-        f"{link}*"
+        f"credit, commodity, and other contracts.*"
     )
 
 
-
-    path = DATA_JSON / "clip_series.json"
-    fallback = (
-        "*Loans and bonds, and betting contracts, each set against one year "
-        "of making things.*"
-    )
-    if not path.exists():
-        return fallback
-    clip = json.loads(path.read_text())
-
-    def rows(key: str) -> list[tuple[str, float]]:
-        out = []
-        for i, dt in enumerate(clip["dates"]):
-            g = clip["gdp_tn"][i]
-            v = clip[key][i]
-            if g and v:
-                out.append((dt, v / g))
-        return out
-
-    def nearest(series: list[tuple[str, float]], iso: str) -> tuple[str, float]:
-        target = pd.Timestamp(iso)
-        return min(series, key=lambda row: abs(pd.Timestamp(row[0]) - target))
-
-    debt = rows("credit_tn")
-    notion = rows("bis_notional_tn")
-    equity = rows("equity_mkt_tn")
-    if not debt or not notion:
-        return fallback
 def main() -> None:
     hist = pd.read_csv(ROOT / "data" / "processed" / "scores_history.csv", parse_dates=["as_of"])
     fdic = pd.read_csv(ROOT / "data" / "processed" / "fdic_aoci_quarterly.csv")
@@ -210,19 +179,42 @@ crises -- September 2019 repo, March 2023 SVB. Bands:
     - **Thresholds are calibrated, not proven.** Anchored on four historical
       episodes. The model can be -- and may yet be -- wrong.
 
-## The Fiat Economy
+## The Two-Tier Economy
 
-The three measures watch the places where claims break. They matter because
-there are two economies. One is the **real economy**: goods and services
--- people working, paying their bills, making things. The other is the
-**fiat economy**: financialization, rehypothecation chains, derivatives,
-claims on claims -- now orders of magnitude larger than the real economy it
-rests on. Every business, every house, every cup of coffee: each one wrapped
-in layers of claims that cannot all be honored at once, because the same
-collateral backs each of them again. The measures watch the three places
-where the fiat economy's claims meet reality and force the Fed's hand: the
-funding market that keeps the claims liquid, the banks holding the
-collateral, and the employment that pays for it all.
+The three measures watch the places where the fiat economy's claims meet
+reality and force the Fed's hand: the funding market that keeps the claims
+liquid, the banks holding the collateral, and the employment that pays for it
+all. They matter because the economy is two-tiered. One tier produces; the
+other claims.
+
+The **real economy** produces: people working, paying their bills, making
+things. Its money is retail currency -- a checking balance and a stack of
+bills, used to buy groceries and pay rent. The **fiat economy** claims: a
+primary dealer, a hedge fund, a sovereign wealth fund, a global bank. Its
+"money" is U.S. Treasuries and the repo capacity to turn them into cash in
+seconds. These are not the same money, they are not created the same way,
+and they do not fail the same way.
+
+**Money is real; debt is not.** Money is the real thing -- the output, the
+goods, the labor. Debt is an obligation to do something real later. So debt
+cannot be money: an obligation is not the real thing it obligates you to.
+When the fiat economy says "money," it means claims -- fiat claims -- and
+this site says so every time. A wage paid in fiat is not paid in money; it
+is paid in obligation to do more work.
+
+| | The real economy (produces) | The fiat economy (claims) |
+|---|---|---|
+| **Medium** | Checking deposits (M2), cash | Treasuries, agency MBS, repo credit |
+| **Created by** | Labor, goods, consumer loans | Leverage, rehypothecation, dealer balance sheets |
+| **Function** | Medium of exchange | Collateral that backs margin and wholesale funding |
+| **Scale** | ~$23.5 trillion (M2) | ~$950 trillion (OTC derivatives notional, BIS) |
+| **Fails by** | Slow erosion via consumer prices | Overnight evaporation in a liquidity lockup |
+
+The two numbers in the last row are the whole argument. M2 -- the money the
+public is told to watch -- is about $23.5 trillion. The OTC derivatives the
+fiat economy runs on are about $950 trillion of notional. The fiat tier is
+roughly forty times the size of the money supply, and when it strains, it is
+the fiat tier that gets saved.
 
 <div style="max-width:720px;position:relative;height:400px">
 <canvas id="fb-clip-chart" data-json="assets/data/clip_series.json{v_clip_data}"></canvas>
@@ -230,6 +222,19 @@ collateral, and the employment that pays for it all.
 <script type="module" src="assets/fb-clip-chart.mjs{v_fb_clip}"></script>
 
 {clip_caption}
+
+### Why the Fed cannot let the fiat tier fail
+
+The public is taught that the Fed exists to keep prices stable -- to hold the
+value of the wage earner's dollar. That is half the mandate, and the half
+that gets sacrificed is the half the public watches. The other half --
+keeping the collateral tier liquid and paying -- is the half the Fed actually
+defends.
+
+When the two come into conflict, the collateral tier wins. 2008, September
+2019, March 2020: the fiat economy was made whole each time, and the cost
+landed each time as a smaller wage earner's dollar. The plot of dirt below
+shows how that choice reaches the grocery store.
 
 No one inside the fiat economy can make it make sense. Its insiders know
 the arithmetic: layers of debt schemes, each one larger than the last, each
@@ -241,7 +246,15 @@ buying government bonds for the next regime. They are buying gold -- a net
 largest official buying since the 1960s. They know what's coming.
 
 This site does not take sides on the reset. It measures the conditions under
-which it becomes unavoidable.
+which it becomes unavoidable. The two-tier framing is argument built on the
+data, and it is labeled as such: the measures track forced-intervention
+conditions; the framing explains why the intervention takes the form it does.
+
+*Sources: M2 money stock, FRED `M2SL`, latest $23.5tn (Oct 2026); OTC
+derivatives notional, BIS `WS_OTC_DERIV2`, net-net basis, $952tn (2026-S1).
+Notional is the face value of payment streams, not cash that would change
+hands -- it measures the size of the claim structure, not the size of a
+hole.*
 
 ## Case Study: A Plot of Dirt
 
@@ -260,7 +273,7 @@ the deposits in the bank's vault, and the collateral backing the loan all
 operated in the same closed loop. One parcel of dirt supported one claim.
 Nothing else referenced it.
 
-### Today: two economies, two monies
+### Today: two economies, two kinds of claim
 
 That same twenty acres has not gained a single square foot of soil. Yet the
 dollar that prices it has lost over 99 percent of its value: gold was $35 an
@@ -277,11 +290,11 @@ That gap exists because the economy split into two monetary tiers after
 August 1971:
 
 - **Tier 1 -- the real economy (cash).** Wage earners, farmers, and small
-  businesses earn and spend retail dollars: checking balances and paper
+  businesses earn and spend retail dollars: checking balances and cash
   bills. They earn it through labor and spend it on physical goods.
 - **Tier 2 -- the fiat economy (collateral).** Banks, primary dealers, and
   funds do not use checking accounts as money; to them, cash is an uninsured
-  liability. Their money is pristine collateral and the credit capacity
+  liability. Their "money" is pristine collateral and the credit capacity
   manufactured against it.
 
 Here is how Tier 2 turns a half-million-dollar parcel of dirt into a half-
@@ -327,11 +340,11 @@ bidding against wage earners for finite goods.
 The twenty acres gained no soil. The coffee harvest gained no beans. Yet the
 quarter cup of coffee from 1971 now costs six and a half to ten dollars.
 
-This is the mechanics of a fiat unwind. The paper claims are never allowed to
-fail; instead, their losses are absorbed by the currency itself. Every rescue
-preserves the insider's collateral stack at the direct expense of the wage
-earner's purchasing power -- repricing the dirt, and the coffee, upward
-forever.
+This is the mechanics of a fiat unwind. The fiat claims are never allowed to
+fail; instead, their losses are absorbed by the currency itself. Every
+intervention preserves the insider's collateral stack at the direct expense of
+the wage earner's purchasing power -- repricing the dirt, and the coffee,
+upward forever.
 """.rstrip() + f"\n\n{WATERMARK}\n"
     (DOCS / "index.md").write_text(index_md)
 

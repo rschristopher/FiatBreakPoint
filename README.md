@@ -11,7 +11,7 @@ intervene. Sober, defensible, no ideology, no remedies. Just the measurement.
 1. **Banking Sector Insolvency** — the CRE debt maturity wall, unrealized
    balance-sheet losses, and regional bank stress.
 2. **Interbank Repo Market Lockup** — the overnight funding squeeze that
-   freezes the machinery funding the paper economy.
+   freezes the machinery funding the fiat economy.
 3. **Employment Trap Door** — the Sahm Rule trigger and the non-linear
    unemployment spike.
 

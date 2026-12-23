@@ -103,7 +103,7 @@ happening at once:
    cannot remove a 20-year trend.
 
 2. **Which tier absorbs the credit.** Housing is bought with 30-year
-   mortgages -- Tier 2 paper. When credit expands into housing, home
+   mortgages -- fiat claims. When credit expands into housing, home
    prices outrun gold. When credit is capped (rates, lending
    standards) and gold rises on monetary fear, the ratio compresses.
    The 2005 peak (~720 oz) and the 2025 trough (~220 oz) bracket the
