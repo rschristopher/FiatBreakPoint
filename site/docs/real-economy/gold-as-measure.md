@@ -28,7 +28,7 @@ everything below.
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../../assets/fb-gold-ruler.mjs?v=73e15d"></script>
+<script type="module" src="../../assets/fb-gold-ruler.mjs?v=cf7c94"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -51,10 +51,15 @@ everything below.
 }
 </style>
 
-*Every chart on this page draws all four gold lenses at once. "Priced
-in" picks which one is highlighted; the other three stay visible but
-dimmed, so the choice is visible rather than assumed. The default is
-the ten-year moving average. Coffee is one cup: the CPI coffee
+*Each measure chart carries two lines: its price in dollars on the left
+axis, and the same thing in ounces of gold on the right. Both axes are
+linear and start at zero, so the two can be compared by eye -- a log
+axis on one and a linear axis on the other would manufacture the very
+contrast the page is about. Each measure chart also draws all four gold
+lenses at once; "Priced in" picks which one is highlighted and the
+other three stay visible but dimmed, so the choice is visible rather
+than assumed. The default is the ten-year moving average. Coffee is one
+cup: the CPI coffee
 component scaled to a dollar cup price anchored at $0.25 in 1971. Data:
 Census `MSPUS`, BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC
 gold. Annual points, 1970-2026. In the Bretton-Woods era gold was fixed
