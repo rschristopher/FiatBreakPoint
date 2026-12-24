@@ -9,11 +9,12 @@ dollars is measured against a ruler that changes length. To compare
 prices across decades you need a ruler that does not stretch -- which
 is the argument for measuring things in ounces of gold.
 
-Gold has one problem: it is also volatile. The measure below uses a
+Gold has one problem: it is also volatile. The charts below use a
 **ten-year trailing moving average** of the gold price to strip out
-short- and medium-term swings. A five-year average is offered as a
-comparison. Neither smoothing can remove gold's own long cycles -- the
-1980-2000 bear market is still there, and it shapes everything below.
+short- and medium-term swings, and draw the other lenses alongside it so
+the choice of ruler is visible. No smoothing can remove gold's own long
+cycles -- the 1980-2000 bear market is still there, and it shapes
+everything below.
 
 ## The Chart
 
@@ -26,12 +27,8 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
-<div style="max-width:760px;position:relative;height:420px">
-<canvas id="fb-gold-measures"></canvas>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../../assets/fb-gold-ruler.mjs?v=77e2b4"></script>
+<script type="module" src="../../assets/fb-gold-ruler.mjs?v=73e15d"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -54,36 +51,21 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 }
 </style>
 
-*The controls sit between the two charts because the selected lens
-effects both: it is the divisor for the gold-ounce line below and the
-line highlighted above. "Measure" picks the series; "Priced in" picks
-the gold lens (spot, 5Y, 10Y, or 15Y moving average). Coffee is one
-cup: the CPI coffee component scaled to a dollar cup price anchored at
-$0.25 in 1971. Data: Census `MSPUS`, BLS `AHETPI` x 2,080 hours, CPI
-`CUUR0000SEFV`, WGC gold. Annual points, 1970-2026. In the
-Bretton-Woods era gold was fixed at $35 by law, so the moving averages
-carry that fixed price; the early years measure against a peg, not a
-market.*
+*Every chart on this page draws all four gold lenses at once. "Priced
+in" picks which one is highlighted; the other three stay visible but
+dimmed, so the choice is visible rather than assumed. The default is
+the ten-year moving average. Coffee is one cup: the CPI coffee
+component scaled to a dollar cup price anchored at $0.25 in 1971. Data:
+Census `MSPUS`, BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC
+gold. Annual points, 1970-2026. In the Bretton-Woods era gold was fixed
+at $35 by law, so the moving averages carry that fixed price; the early
+years measure against a peg, not a market.*
 
 ## Housing in Gold
 
-The median U.S. home price (Census, `MSPUS`) measured in 10-year-MA
-gold ounces:
-
-| Year | Gold 10Y MA | Median home | Home in gold oz |
-|------|------------:|------------:|----------------:|
-| 1971 | $38 | $25,500 | 666 |
-| 1975 | $92 | $41,200 | 449 |
-| 1980 | $189 | $66,400 | 351 |
-| 1985 | $330 | $86,800 | 263 |
-| 1990 | $392 | $121,500 | 310 |
-| 1995 | $382 | $138,000 | 362 |
-| 2000 | $337 | $172,900 | 513 |
-| 2005 | $337 | $243,600 | 724 |
-| 2010 | $628 | $224,300 | 357 |
-| 2015 | $1,142 | $302,500 | 265 |
-| 2020 | $1,395 | $338,600 | 243 |
-| 2025 | $1,856 | $412,300 | 222 |
+<div style="max-width:760px;position:relative;height:340px">
+<canvas id="fb-gold-home"></canvas>
+</div>
 
 The measure is **not flat**. It swings between roughly 220 and 720
 ounces -- a factor of three. (The 1971 point, 666 oz, sits at the edge
@@ -108,23 +90,9 @@ and the money -- and that ratio is the measurement.
 
 ## Wages in Gold
 
-Annual earnings (average hourly earnings, production and nonsupervisory,
-times 2,080 hours, nominal dollars) in the same gold ounces:
-
-| Year | Earnings ($/yr) | Earnings in gold oz |
-|------|----------------:|--------------------:|
-| 1971 | $7,543 | 197 |
-| 1975 | $9,856 | 108 |
-| 1980 | $14,239 | 75 |
-| 1985 | $18,167 | 55 |
-| 1990 | $21,211 | 54 |
-| 1995 | $24,227 | 64 |
-| 2000 | $29,137 | 87 |
-| 2005 | $33,519 | 100 |
-| 2010 | $39,627 | 63 |
-| 2015 | $43,734 | 38 |
-| 2020 | $51,343 | 37 |
-| 2025 | $65,184 | 35 |
+<div style="max-width:760px;position:relative;height:340px">
+<canvas id="fb-gold-wage"></canvas>
+</div>
 
 (The 1971-1975 figures measure against the $35-43 peg and the years
 just after; read them as edge cases, not trend points.)
@@ -142,18 +110,9 @@ buy: about a quarter in the mid-1970s, about a sixth today.
 A cup of coffee anchored at $0.25 in 1971 (the CPI coffee component
 measures the dollar path since), priced in the same gold ounces:
 
-| Year | Cup price | Cup in gold oz |
-|------|----------:|---------------:|
-| 1971 | $0.25 | 0.0066 |
-| 1975 | $0.36 | 0.0039 |
-| 1980 | $0.55 | 0.0029 |
-| 1985 | $0.70 | 0.0021 |
-| 1990 | $0.86 | 0.0022 |
-| 2000 | $1.08 | 0.0032 |
-| 2005 | $1.24 | 0.0037 |
-| 2010 | $1.44 | 0.0023 |
-| 2020 | $1.90 | 0.0014 |
-| 2025 | $2.47 | 0.0013 |
+<div style="max-width:760px;position:relative;height:340px">
+<canvas id="fb-gold-coffee"></canvas>
+</div>
 
 In dollars a cup costs about ten times what it cost in 1971. In gold it
 costs about a fifth of what it did. The dollar price rose; the dollar
@@ -174,11 +133,9 @@ moving things -- the cup and the ruler -- into one number.
   gold denominator is the deflator). Coffee: CPI component
   `CUUR0000SEFV`.
 
-The chart is the argument: one toggle for the measure, one for the
-lens. The dollar series runs on a linear axis; the gold-ounce series
-runs on a log axis, because a cup and a house span orders of
-magnitude. What the 10-year lens shows is that smoothing changes the
-shape of the swings but not their existence -- the swings are the
-measurement.
+What the 10-year lens shows is that smoothing changes the shape of the
+swings but not their existence -- the swings are the measurement. The
+other lenses sit on the same axis, dimmed, so the reader can see how
+much of the answer depends on which ruler was picked.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
