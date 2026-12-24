@@ -9,8 +9,8 @@ dollars is measured against a ruler that changes length. To compare
 prices across decades you need a ruler that does not stretch -- which
 is the argument for measuring things in ounces of gold.
 
-Gold has one problem: it is also volatile. The charts below use a
-**ten-year trailing moving average** of the gold price to strip out
+Gold has one problem: it is also volatile. The charts below lead with a
+**five-year trailing moving average** of the gold price to strip out
 short- and medium-term swings, and draw the other lenses alongside it so
 the choice of ruler is visible. No smoothing can remove gold's own long
 cycles -- the 1980-2000 bear market is still there, and it shapes
@@ -28,7 +28,7 @@ everything below.
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../../assets/fb-gold-ruler.mjs?v=cf7c94"></script>
+<script type="module" src="../../assets/fb-gold-ruler.mjs?v=432efe"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -58,7 +58,7 @@ axis on one and a linear axis on the other would manufacture the very
 contrast the page is about. Each measure chart also draws all four gold
 lenses at once; "Priced in" picks which one is highlighted and the
 other three stay visible but dimmed, so the choice is visible rather
-than assumed. The default is the ten-year moving average. Coffee is one
+than assumed. The default is the five-year moving average. Coffee is one
 cup: the CPI coffee
 component scaled to a dollar cup price anchored at $0.25 in 1971. Data:
 Census `MSPUS`, BLS `AHETPI` x 2,080 hours, CPI `CUUR0000SEFV`, WGC

@@ -17,7 +17,7 @@
  *
  * On every chart the selected lens is drawn in full color and thick;
  * the other three stay visible but dimmed. The dollar line is not a
- * lens and is always drawn in full color. Default lens: 10Y MA.
+ * lens and is always drawn in full color. Default lens: 5Y MA.
  *
  * Chart.js 4 is loaded by the page (cdn.jsdelivr.net/npm/chart.js@4).
  */
@@ -51,7 +51,7 @@
     ma15: { label: "15Y MA", color: "#7a590b", dashed: false },
   };
   const LENS_KEYS = Object.keys(LENSES);
-  let lens = "ma10";
+  let lens = "ma5";
 
   // the three measures: dollars, plus per-lens ounces. coffee_oz is
   // stored in milli-ounces; home and wage are already ounces.
