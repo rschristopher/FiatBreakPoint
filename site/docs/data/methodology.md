@@ -45,5 +45,8 @@ from source. See the data audit and operations docs in the repository.
 
 ## What This Measures
 
-Not a forecast. Not a prediction of specific Fed actions or dates. A
-measurement of conditions -- like a thermometer does not predict fever.
+The index measures the conditions under which the Federal Reserve has been
+forced to intervene: a flooding repo market, a banking sector with unrealized
+losses against equity, an employment trap door. Like a thermometer, it reports
+the state of the system now, and the score rises and falls with the conditions
+it reads.

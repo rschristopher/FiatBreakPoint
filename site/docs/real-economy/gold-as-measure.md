@@ -167,12 +167,12 @@ moving things -- the cup and the ruler -- into one number.
 
 ## What Gold Measures
 
-- **It is not a valuation baseline.** Gold is not "stable." A flat
-  line would require a basket of many goods, and even that drifts.
-  Gold is a *reference* that cannot be printed, which is the point.
-- **The moving average is a filter, not a cure.** A 10-year MA removes
-  weekly and cyclical spikes. It does not remove the 1980-2000 bear
-  market, and any chart built on it inherits that cycle.
+- **Gold is a reference that cannot be printed.** Its supply is set by
+  mining, so the ratio between a real good and gold moves only when one
+  of the two moves. That is what makes it usable as a ruler.
+- **Gold carries its own cycle.** The 10-year moving average removes
+  weekly and cyclical spikes, and the chart inherits whatever the
+  underlying gold trend was doing. Read the swings against that.
 - **Every series here is real and re-computable.** Gold: World Gold
   Council via the project's `gold_usd_oz.csv`. Home price: Census via
   FRED `MSPUS`. Wages: BLS via FRED `AHETPI` (nominal dollars; the
