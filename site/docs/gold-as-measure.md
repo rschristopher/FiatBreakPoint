@@ -101,17 +101,17 @@ happening at once:
    makes everything look cheap. A 10-year MA reduces the swings but
    cannot remove a 20-year trend.
 
-2. **Which tier absorbs the credit.** Housing is bought with 30-year
-   mortgages -- fiat claims. When credit expands into housing, home
-   prices outrun gold. When credit is capped (rates, lending
-   standards) and gold rises on monetary fear, the ratio compresses.
-   The 2005 peak (~720 oz) and the 2025 trough (~220 oz) bracket the
-   credit cycle.
+2. **Credit moves the dollar price of the house.** A house is bought
+   with a mortgage -- a claim on future income, denominated in dollars.
+   When credit expands, home prices outrun gold and the ratio climbs.
+   When gold rises against the dollar, the ratio compresses. The 2005
+   peak (~720 oz) and the 2025 trough (~220 oz) mark the ends of that
+   swing.
 
 A house is still a house. What moves is the ratio between the house
 and the money -- and that ratio is the measurement.
 
-## Wages: the long slide against the ruler
+## Wages: what a year's work buys
 
 Annual earnings (average hourly earnings, production and nonsupervisory,
 times 2,080 hours, nominal dollars) in the same gold ounces:
@@ -134,15 +134,15 @@ times 2,080 hours, nominal dollars) in the same gold ounces:
 (The 1971-1975 figures measure against the $35-43 peg and the years
 just after; read them as edge cases, not trend points.)
 
-Nominal paychecks rose nearly ninefold since 1971. Gold rose about
-fiftyfold. The result: a year's work peaked at 100 ounces of gold in
-2005 and is worth **35 ounces** today -- about a third of its peak
-value in unprintable money. The share of a median home a year's wages could
-buy: about a quarter in the mid-1970s, about a sixth today. Labor's
-claim on the asset economy has been eroding for fifty years, and the
-erosion accelerated exactly when gold did -- 2015 onward.
+Nominal paychecks rose nearly ninefold since 1971. The 10-year gold
+average rose about forty-eightfold. A year's work bought **197 ounces**
+of gold in 1971 and **35 ounces** today. The path was not one
+direction: earnings in gold bottomed at 54 ounces in 1990, recovered
+to 100 by 2005 while gold fell and credit expanded, then fell to 35 by
+2025 as gold rose. The share of a median home a year's wages could
+buy: about a quarter in the mid-1970s, about a sixth today.
 
-## Coffee: the consumable that keeps its price
+## Coffee: a cup, priced two ways
 
 A cup of coffee anchored at $0.25 in 1971 (the CPI coffee component
 measures the dollar path since), priced in the same gold ounces:
@@ -161,10 +161,9 @@ measures the dollar path since), priced in the same gold ounces:
 | 2025 | $2.47 | 0.0013 |
 
 In dollars a cup costs about ten times what it cost in 1971. In gold it
-costs about *a fifth* of what it did. The dollar price rose; the gold
-price rose far more. That is the cleanest statement of the page's claim
-on the consumable side: goods keep their real price, the ruler shrinks,
-and anyone quoting only the dollar number is quoting the ruler.
+costs about a fifth of what it did. The dollar price rose; the dollar
+fell against gold by far more. A price quoted in dollars mixes two
+moving things -- the cup and the ruler -- into one number.
 
 ## What this measure is and is not
 
@@ -180,9 +179,11 @@ and anyone quoting only the dollar number is quoting the ruler.
   gold denominator is the deflator). Coffee: CPI component
   `CUUR0000SEFV`.
 
-The chart above is the argument: one toggle for the measure, one for
-the lens, one axis, no log compression. What the 10-year lens shows is
-that smoothing changes the shape of the swings but not their existence
--- the swings are the measurement.
+The chart is the argument: one toggle for the measure, one for the
+lens. The dollar series runs on a linear axis; the gold-ounce series
+runs on a log axis, because a cup and a house span orders of
+magnitude. What the 10-year lens shows is that smoothing changes the
+shape of the swings but not their existence -- the swings are the
+measurement.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
