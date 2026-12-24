@@ -82,10 +82,30 @@ def _clip_caption() -> str:
     )
 
 
+def headline_from_history(hist) -> dict:
+    """The headline reading, taken from the newest row of the score history.
+
+    Deriving this from the same history the charts render from keeps the
+    headline date honest: it can never lag the data behind it. Previously
+    this was read from output/latest.json, which only `make weekly` refreshes,
+    so a plain `make` left the homepage showing a stale as_of.
+    """
+    row = hist.sort_values("as_of").iloc[-1]
+    return {
+        "as_of": str(pd.Timestamp(row["as_of"]).date()),
+        "composite": float(row["composite"]),
+        "band": str(row["band"]),
+        "top_measure": str(row["top_measure"]),
+        "v1_banking": float(row["v1_banking"]),
+        "v2_repo": float(row["v2_repo"]),
+        "v3_employment": float(row["v3_employment"]),
+    }
+
+
 def main() -> None:
     hist = pd.read_csv(ROOT / "data" / "processed" / "scores_history.csv", parse_dates=["as_of"])
     fdic = pd.read_csv(ROOT / "data" / "processed" / "fdic_aoci_quarterly.csv")
-    latest = json.loads((ROOT / "output" / "latest.json").read_text())
+    latest = headline_from_history(hist)
 
     CHARTS.mkdir(parents=True, exist_ok=True)
     DATA_JSON.mkdir(parents=True, exist_ok=True)

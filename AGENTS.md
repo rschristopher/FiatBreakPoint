@@ -18,6 +18,33 @@ The site teaches, with public data, three things:
 - What the measure means is taught in order, so the reader reaches the three
   truths above as conclusions they arrive at themselves.
 
+## Refreshing the data
+
+`make` (the default target) runs fetch → audit → scores → chart → site. It
+refreshes the score history and regenerates the site content.
+
+The homepage headline is derived from the newest row of
+`data/processed/scores_history.csv`, so `make` alone always leaves the
+headline date honest. `make weekly` additionally commits and pushes.
+
+There is no cron yet. `.github/workflows/` holds only deploy and check.
+
+**A refresh is only successful if the displayed date moved.** The underlying
+series publish on different clocks, so a run can legitimately find nothing
+new:
+
+| Cadence | Series |
+|---|---|
+| Daily | SOFR, IORB, RRPONTSYD, T10Y2Y, DGS10, VIXCLS |
+| Weekly | WALCL (Fed balance sheet), WRESBAL (reserves), ICSA (claims) |
+| Monthly | Sahm rule, unemployment, fed funds |
+| Quarterly | Delinquency, CRE concentration |
+
+The repo measure can therefore move daily; the banking measure is gated on
+quarterly data. Verify with `as_of` in `site/docs/assets/data/latest.json`
+and the date on the homepage — do not report a refresh as having updated
+the site when the date did not change.
+
 ## Voice
 
 Brutally honest, accurate, data-driven, well-reasoned. No euphemism: if a
