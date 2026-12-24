@@ -1,12 +1,11 @@
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
 
-# Gold as a measure
+# Gold as a Measure
 
-!!! danger "Draft / samples"
-    This page is a work in progress. The figures below are sample
-    computations from public data, not yet a settled pillar. Nothing
-    here should be read as investment advice -- gold is itself an
-    asset with its own 30-year bear market.
+!!! warning "Not investment advice"
+    Gold is itself an asset with its own 30-year bear market. This page
+    uses gold as a measure of the dollar's purchasing power; nothing
+    here should be read as investment advice.
 
 ## The question
 
@@ -137,8 +136,8 @@ just after; read them as edge cases, not trend points.)
 
 Nominal paychecks rose nearly ninefold since 1971. Gold rose about
 fiftyfold. The result: a year's work peaked at 100 ounces of gold in
-2005 and is worth **35 ounces** today -- two thirds of its peak value
-in unprintable money. The share of a median home a year's wages could
+2005 and is worth **35 ounces** today -- about a third of its peak
+value in unprintable money. The share of a median home a year's wages could
 buy: about a quarter in the mid-1970s, about a sixth today. Labor's
 claim on the asset economy has been eroding for fifty years, and the
 erosion accelerated exactly when gold did -- 2015 onward.
