@@ -24,9 +24,17 @@ START = pd.Timestamp("1991-01-01")
 
 
 def build_history() -> pd.DataFrame:
-    # daily grid over the union of available data
-    end = pd.Timestamp.today().normalize()
-    days = pd.bdate_range(START, end)
+    # daily grid over the union of available data, ending on the run date.
+    # bdate_range stops at the last weekday, so a weekend run would otherwise
+    # leave the newest row on Friday and the site would show a stale as_of.
+    # The reading is computed when we run, so the last row is dated when we
+    # ran even if no underlying series moved.
+    run_date = pd.Timestamp.today().normalize()
+    days = pd.bdate_range(START, run_date)
+    if days[-1] != run_date:
+        days = days.insert(len(days), run_date)
+    # compute_index(d) scores against data published on or before d, so a
+    # weekend run date carries the latest published readings forward.
 
     rows = []
     for i, d in enumerate(days):

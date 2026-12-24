@@ -27,6 +27,13 @@ The homepage headline is derived from the newest row of
 `data/processed/scores_history.csv`, so `make` alone always leaves the
 headline date honest. `make weekly` additionally commits and pushes.
 
+**`as_of` is the run date, not the date of the newest underlying data.**
+The reading is computed when the pipeline runs; the score carries the
+latest published figures forward, so a weekend or holiday run still
+reports that day. `history.py` appends the run date to the weekday grid
+when it is not a weekday, which is what makes this true on Saturday and
+Sunday.
+
 There is no cron yet. `.github/workflows/` holds only deploy and check.
 
 **A refresh is only successful if the displayed date moved.** The underlying
