@@ -43,7 +43,7 @@ All inputs are public FRED series, FDIC RIS call reports, and NY Fed data.
 Raw CSVs are committed with SHA256 manifests; every score is re-computable
 from source. See the data audit and operations docs in the repository.
 
-## What this is not
+## What This Measures
 
 Not a forecast. Not a prediction of specific Fed actions or dates. A
 measurement of conditions -- like a thermometer does not predict fever.

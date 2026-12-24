@@ -1,6 +1,6 @@
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
 
-# Translating central-bank speak
+# Translating Central Bank Speak
 
 Central banks and the markets that serve them describe money, bailouts,
 and transfers in a specialized vocabulary. Some of that vocabulary is
@@ -14,7 +14,7 @@ interpretive claims labeled as such. The point is not cynicism; it is
 that a public which cannot read the announcements cannot see the system
 crack or see losses being moved.
 
-## 1. Money creation and its aliases
+## Money Creation Aliases
 
 **"Quantitative easing" / "balance sheet expansion"**
 *Technical:* the central bank creates bank reserves to buy government
@@ -22,7 +22,7 @@ bonds and mortgage-backed securities from dealers.
 *What it obscures:* the purchases are payment creation. The reserves
 used to buy the bonds did not exist before the purchase; they are
 created in the act of buying. "Expansion" is a directional word for a
-quantity that only ever goes up -- see the [case studies](pillars/how-it-breaks.md):
+quantity that only ever goes up -- see the [case studies](fiat-economy/how-it-breaks.md):
 the Fed's balance sheet has never completed a round trip through a full
 business cycle.
 
@@ -30,7 +30,7 @@ business cycle.
 *Technical:* secured overnight lending against collateral, extended at
 scale or at below-market rates.
 *What it obscures:* who receives it. The September 2019 repo operations
-(see the [2019 case study](pillars/how-it-breaks.md#2019-the-repo-lockup)) went
+(see the [2019 case study](fiat-economy/how-it-breaks.md#2019-the-repo-lockup)) went
 to primary dealers -- the large banks that intermediate between the Fed
 and the rest of the market. "Liquidity" describes the form; it does not
 describe the direction of the flow.
@@ -55,7 +55,7 @@ then reached **9.0% year-over-year (June 2022)** -- the highest since
 a characterization with no stated exit condition is a hope, not a
 forecast.
 
-## 2. Inflation measurement and its adjustable parts
+## Inflation Measurement
 
 **"Core inflation" (excluding food and energy)**
 *Technical:* headline CPI minus the two most volatile components.
@@ -96,7 +96,7 @@ variables; it is not independently observed. Attributing GDP weakness to
 "falling velocity" inverts the arithmetic: it describes the residual as
 if it were a cause.
 
-## 3. Bailouts, collateral, and control
+## Bailouts and Collateral
 
 **"Systemic risk" / "market functioning"**
 *Technical:* the risk that the failure of one institution propagates
@@ -107,7 +107,7 @@ AIG, and the 2020 corporate-bond purchases were all justified by
 -- and in an interlocked claim structure it usually is. But "market
 functioning" never names *whose* positions were protected, and the
 cost of protection is always borne by the currency. The [2008 case
-study](pillars/how-it-breaks.md#2008-the-claim-structure-meets-reality) is the
+study](fiat-economy/how-it-breaks.md#2008-reality-arrives) is the
 worked example.
 
 **"Fungible book-entry entitlement" / "street name"**
@@ -143,7 +143,7 @@ spend limits are all "programmable" in the same technical sense. The
 branding emphasizes the first use case; the capability includes all of
 them.
 
-## The cheat sheet
+## The Cheat Sheet
 
 | What it sounds like | What it describes |
 |---|---|
@@ -154,7 +154,7 @@ them.
 | "The bank held up its books; depositors are fully protected" | The losses were moved -- to bondholders, to the insurer, or to the currency -- not removed |
 | "We are transitioning to tokenized settlement" | The rails are being rebuilt so that every transaction is visible and every restriction is enforceable |
 
-## How to use this page
+## How To Use This
 
 The translations above are not accusations against individuals. They
 are readings of institutional language against institutional outcomes --

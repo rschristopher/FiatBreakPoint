@@ -8,14 +8,14 @@ term does real work; this page exists so you can read everything else
 without a finance dictionary open. Terms are grouped by the part of the
 system they describe.
 
-## Money and its measure
+## Money and Measure
 
 **Fiat money**
 Money that is not redeemable for anything physical -- no gold, no
 commodity, no promise. Its value rests on the credibility of the issuing
 authority and the tax obligation denominated in it. The US dollar has
 been pure fiat since 1971, when the last convertibility link (to gold at
-$35/oz) was severed. See the [gold case study](pillars/how-it-breaks.md).
+$35/oz) was severed. See the [gold case study](fiat-economy/how-it-breaks.md).
 
 **Currency / M1**
 The money in circulation that you can spend directly: cash plus demand
@@ -25,7 +25,7 @@ deposits. M1 is the narrowest official count.
 M1 plus savings deposits, small time deposits, and money-market funds --
 the broader measure of how much money exists. M2 growth is the site's
 proxy for how much the payment base has expanded; see the
-[Plot of Dirt](pillars/how-it-breaks.md).
+[Plot of Dirt](fiat-economy/how-it-breaks.md).
 
 **Inflation / CPI**
 A rise in the prices of a fixed basket of goods and services, measured
@@ -39,7 +39,7 @@ How fast money changes hands -- nominal GDP divided by the money stock.
 It is a residual, not an observation: a number computed from the other
 two, not measured.
 
-## The claim structure
+## The Claim Structure
 
 **Claims**
 Financial obligations -- loans, bonds, deposits, derivatives. Every
@@ -71,9 +71,9 @@ The risk that one institution's failure propagates through the web of
 claims linking institutions. Legitimate when propagation is real --
 and in an interlocked claim structure it usually is. "Market functioning"
 as a justification never names whose positions were protected; see the
-[2008 case study](pillars/how-it-breaks.md).
+[2008 case study](fiat-economy/how-it-breaks.md).
 
-## Plumbing: the repo market and reserves
+## Plumbing: Repo and Reserves
 
 **Repo (repurchase agreement)**
 An overnight loan collateralized by securities: one party sells a bond
@@ -81,7 +81,7 @@ and agrees to buy it back tomorrow at a slightly higher price. Repo is
 how the shadow banking system funds itself day to day. When the repo
 market *locks* -- lenders demand far more compensation or stop lending
 entirely -- the claim structure loses its circulatory system. See the
-[2019 case study](pillars/how-it-breaks.md).
+[2019 case study](fiat-economy/how-it-breaks.md).
 
 **SOFR (Secured Overnight Financing Rate)**
 The benchmark interest rate for overnight repo lending, published daily
@@ -104,7 +104,7 @@ The list of assets the Fed holds, against the liabilities (reserves and
 currency) it created to buy them. "Expansion" means the asset side has
 grown; the growth is payment creation. The Fed's balance sheet has never
 completed a full round trip through a business cycle -- see the
-[case studies](pillars/how-it-breaks.md).
+[case studies](fiat-economy/how-it-breaks.md).
 
 **QE (quantitative easing)**
 The Fed creates reserves to buy government bonds and mortgage-backed
@@ -126,7 +126,7 @@ between the central bank and the rest of the market. Fed operations,
 including emergency ones, flow through them. "Liquidity provision"
 describes the form; it does not describe the direction of the flow.
 
-## Bank balance sheets
+## Bank Balance Sheets
 
 **CRE (commercial real estate)**
 Offices, apartments, retail, and industrial property as a class -- and,
@@ -172,7 +172,7 @@ quarterly reports (call reports) from every insured bank. The site's
 banking data comes from these public filings; system aggregates
 understate individual-bank stress. See the [banking data page](data/index.md).
 
-## Labor and the real economy
+## Labor and Economy
 
 **Sahm Rule**
 A recession trigger: when the three-month average unemployment rate
@@ -191,7 +191,7 @@ slow to arrive but slow to leave, and once the unemployment rate has
 risen, no rate cut brings it back down quickly. Employment is why the
 Fed acts late -- and why acting late is the crisis.
 
-## Scoring terms
+## Scoring Terms
 
 **Measure**
 One of the three 0-100 scores: repo/liquidity, banking/CRE, employment.

@@ -207,10 +207,11 @@ WATERMARK_TARGETS = [
     "site/docs/data/index.md",
     "site/docs/central-bank-speak.md",
     "site/docs/glossary.md",
-    "site/docs/gold-as-measure.md",
-    "site/docs/pillars/debt-becomes-money.md",
-    "site/docs/pillars/how-it-breaks.md",
-    "site/docs/pillars/index.md",
+    "site/docs/fiat-economy/debt-becomes-money.md",
+    "site/docs/fiat-economy/how-it-breaks.md",
+    "site/docs/fiat-economy/index.md",
+    "site/docs/real-economy/gold-as-measure.md",
+    "site/docs/real-economy/index.md",
     "site/docs/tooling/index.md",
     "site/docs/assets/fb-chart.mjs",
     "site/docs/assets/fb-clip-chart.mjs",
@@ -348,7 +349,7 @@ def _fetch(url: str, timeout: int = 20) -> bytes:
 def check_live(base: str = "https://fiatbreakpoint.com") -> None:
     print(f"[8] live site serves content ({base})")
     targets = [
-        "/", "/index.html", "/pillars/how-it-breaks/",
+        "/", "/index.html", "/fiat-economy/how-it-breaks/",
         "/assets/fb-chart.mjs", "/assets/fb-clip-chart.mjs",
         "/assets/data/chart_data.json", "/assets/data/clip_series.json",
     ]

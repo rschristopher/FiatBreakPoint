@@ -13,7 +13,7 @@ something real later. So debt cannot be money. What the fiat economy calls
 "money" is claims. This page shows how those claims are made, and why the
 money supply can only grow by growing the debt it is made against.
 
-## Banks create money by lending
+## Banks Create Money
 
 When a bank makes a loan, it does not hand over saving someone else set
 aside. It creates a new deposit -- new money -- by writing the loan into
@@ -34,7 +34,7 @@ when debt expands and contracts when debt is repaid. Money is created as
 debt. That is why an increase in the money supply is possible for one reason
 only: new debt.
 
-## The money supply tracks the debt stock
+## Money Tracks Debt
 
 If money is created as debt, the money supply should track the debt stock.
 It does:
@@ -52,7 +52,7 @@ The money did not appear from output, from saving, or from productivity. It
 appeared because debt appeared. Every expansion of the money supply is, on
 the other side of the ledger, an expansion of obligation.
 
-## The central bank's layer
+## The Central Bank Layer
 
 Commercial banks create deposit money against private debt. The Federal
 Reserve creates base money -- reserves -- against government debt. When the
@@ -76,7 +76,7 @@ reserves by buying debt. The money enters the system as a claim created
 against a claim. When the purchases stop and the balance sheet shrinks, as
 it is now, reserves are destroyed the same way they were created.
 
-## Where the new money enters
+## Where Money Enters
 
 The episodes are documented in [When Fiat Breaks](how-it-breaks.md): 2008,
 September 2019, March 2020, 2023. In each, the fix was the same -- create

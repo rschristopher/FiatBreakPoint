@@ -111,7 +111,7 @@ the fiat tier that gets saved.
 
 *Nominal trillions of dollars, from 1998, when the BIS series begins. Bottom band: one year of US output. Stacked on it, fiat-economy OTC derivatives notional by risk category. The parts are face value and sum to the total. Latest print: output **$33tn** a year; interest rate **$749tn**, foreign exchange **$171tn**, and **$31tn** of equity-linked, credit, commodity, and other contracts.*
 
-### Why the Fed cannot let the fiat tier fail
+### Why The Fed Must Intervene
 
 The public is taught that the Fed exists to keep prices stable -- to hold the
 value of the wage earner's dollar. That is half the mandate, and the half
@@ -144,9 +144,9 @@ Notional is the face value of payment streams, not cash that would change
 hands -- it measures the size of the claim structure, not the size of a
 hole.*
 
-## Case Study: A Plot of Dirt
+## Case Study: A Plot Of Dirt
 
-### 1971: one currency
+### 1971: One Currency
 
 In 1971, a farmer bought twenty acres of dirt for ten thousand dollars.
 Measured in the metal the dollar was still supposed to represent, that was
@@ -161,7 +161,7 @@ the deposits in the bank's vault, and the collateral backing the loan all
 operated in the same closed loop. One parcel of dirt supported one claim.
 Nothing else referenced it.
 
-### Today: two economies, two kinds of claim
+### Today: Two Kinds Of Claim
 
 That same twenty acres has not gained a single square foot of soil. Yet the
 dollar that prices it has lost over 99 percent of its value: gold was $35 an
@@ -207,7 +207,7 @@ dirt that grows crops. To Tier 2 insiders, that dirt is raw collateral --
 the foundation for six layers of overlapping promises, each pledged to a
 different counterparty who believes they hold first claim.
 
-### How the bill arrives
+### How The Bill Arrives
 
 Because every layer in Tier 2 is funded with short-term debt, the entire
 half-billion-dollar tower depends on one condition: nobody asks for

@@ -30,7 +30,7 @@ itself.**
 | 2019 | Overnight repo funding locked up | Bill purchases (QE by another name); QT abandoned | The Fed always backstops repo |
 | 2020 | Sovereign bond liquidity; the fiscal-monetary firewall | Unlimited QE; direct fiscal-monetary merger | Structural deficits; sticky inflation; fiscal dominance |
 
-## 1971: the dollar stops being money
+## 1971: The Dollar Unmoored
 
 **What broke:** the convertibility of the dollar to gold. On August 15,
 1971, the Nixon administration suspended the dollar's convertibility into
@@ -63,7 +63,7 @@ consequential.
 restored; it was abandoned. Every dollar since 1971 is a claim on
 production that cannot be redeemed for metal.
 
-## 2000: the dot-com collapse and the birth of the housing bubble
+## 2000: The Dot-Com Bust
 
 **What broke:** the tech equity bubble. The Nasdaq Composite fell **78%**
 from its March 2000 peak (5,049) to its October 2002 trough (1,114).
@@ -100,7 +100,7 @@ that when one market breaks, it can be restarted by inflating
 another. The lesson was never unlearned -- 2008, 2020, and every
 intervention since follows the same script.
 
-## 2008: the claim structure meets reality
+## 2008: Reality Arrives
 
 **What broke:** the leverage chain. Subprime mortgages were packaged into
 MBS, packaged into CDOs, hedged with CDS, financed in repo, guaranteed by
@@ -137,7 +137,7 @@ because the last one was absorbed, not resolved.
 QE was not a temporary program. It was the admission that the claim
 structure had grown beyond private absorption capacity.
 
-## 2019: the repo lockup
+## 2019: The Repo Lockup
 
 **What broke:** the overnight funding market. In September 2019, the repo
 market -- the circulatory system of the fiat economy -- **locked up**.
@@ -169,7 +169,7 @@ reserves" regime is not a technical choice; it is a surrender to the
 fact that the fiat economy's funding needs exceed the collateral the
 real economy can provide.
 
-## 2020: the sovereign debt pivot
+## 2020: The Debt Pivot
 
 **What broke:** the last pretense that government debt is subject to the
 same discipline as private debt. In March 2020, the Fed announced
@@ -206,7 +206,7 @@ the structural fact of the post-2020 fiat system. The question is no longer
 "will the Fed intervene?" but "how much can the claim structure
 absorb before the currency itself breaks?"
 
-## The pattern
+## The Pattern
 
 Five breakpoints, fifty years. Each one:
 
@@ -248,7 +248,7 @@ This is not a prediction. It is arithmetic. The question is not whether
 the next breakpoint comes -- it is whether the claim structure can absorb
 the next shock, or whether the currency itself becomes the collateral.
 
-## Terminal failure, narrowly averted
+## Terminal Failure Averted
 
 Every one of the five breaks ran a high risk of ending the system as a
 system -- not a recession, but hyperinflation or currency collapse for the
@@ -298,7 +298,7 @@ terminal loss into a known, bounded one: currency debasement. That is why
 the Fed prints. It is also why each averment leaves more claims stacked on
 a thinner real base.
 
-## Who is positioned for the next break
+## Positioned for the Next Break
 
 The claim structure is owned, not shared. US households hold roughly
 **$56tn** of financial assets (Fed Z.1) against **$186tn** of federal public

@@ -1,7 +1,7 @@
 """Gold-as-measure sample: prices denominated in ounces of gold.
 
 Builds site/docs/assets/data/gold_ruler.json and sample charts under
-output/ for the draft page site/docs/gold-as-measure.md.
+output/ for the draft page site/docs/real-economy/gold-as-measure.md.
 
 Method notes (deliberately conservative):
 

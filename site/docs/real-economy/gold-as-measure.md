@@ -7,7 +7,7 @@
     uses gold as a measure of the dollar's purchasing power; nothing
     here should be read as investment advice.
 
-## The question
+## The Question
 
 A dollar is a yardstick that keeps shrinking. Every price quoted in
 dollars is measured against a ruler that changes length. To compare
@@ -20,13 +20,13 @@ short- and medium-term swings. A five-year average is offered as a
 comparison. Neither smoothing can remove gold's own long cycles -- the
 1980-2000 bear market is still there, and it shapes everything below.
 
-## The chart
+## The Chart
 
 *The ruler* -- gold price in dollars per ounce. The selected lens
 (below) is drawn in full color; the others are dimmed.
 
 <div style="max-width:760px;position:relative;height:340px">
-<canvas id="fb-gold-ruler" data-json="../assets/data/gold_ruler.json?v=e91c73"></canvas>
+<canvas id="fb-gold-ruler" data-json="../../assets/data/gold_ruler.json?v=e91c73"></canvas>
 </div>
 
 <div id="fb-gold-controls" class="fb-gold-controls"></div>
@@ -36,7 +36,7 @@ comparison. Neither smoothing can remove gold's own long cycles -- the
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script type="module" src="../assets/fb-gold-ruler.mjs?v=77e2b4"></script>
+<script type="module" src="../../assets/fb-gold-ruler.mjs?v=77e2b4"></script>
 
 <style>
 .fb-gold-controls { max-width: 760px; margin: 0.8rem 0 1.4rem; }
@@ -70,7 +70,7 @@ Bretton-Woods era gold was fixed at $35 by law, so the moving averages
 carry that fixed price; the early years measure against a peg, not a
 market.*
 
-## Housing: a sine wave, not a flat line
+## Housing in Gold
 
 The median U.S. home price (Census, `MSPUS`) measured in 10-year-MA
 gold ounces:
@@ -111,7 +111,7 @@ happening at once:
 A house is still a house. What moves is the ratio between the house
 and the money -- and that ratio is the measurement.
 
-## Wages: what a year's work buys
+## Wages in Gold
 
 Annual earnings (average hourly earnings, production and nonsupervisory,
 times 2,080 hours, nominal dollars) in the same gold ounces:
@@ -142,7 +142,7 @@ to 100 by 2005 while gold fell and credit expanded, then fell to 35 by
 2025 as gold rose. The share of a median home a year's wages could
 buy: about a quarter in the mid-1970s, about a sixth today.
 
-## Coffee: a cup, priced two ways
+## Coffee in Gold
 
 A cup of coffee anchored at $0.25 in 1971 (the CPI coffee component
 measures the dollar path since), priced in the same gold ounces:
@@ -165,7 +165,7 @@ costs about a fifth of what it did. The dollar price rose; the dollar
 fell against gold by far more. A price quoted in dollars mixes two
 moving things -- the cup and the ruler -- into one number.
 
-## What this measure is and is not
+## What Gold Measures
 
 - **It is not a valuation baseline.** Gold is not "stable." A flat
   line would require a basket of many goods, and even that drifts.

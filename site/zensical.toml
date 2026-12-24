@@ -6,11 +6,14 @@ copyright = "Uncopyright &copy; 2026 ~ RS Christopher"
 nav = [
   { "About" = "index.md" },
   { "Fiat Economy" = [
-      "pillars/index.md",
-      "pillars/debt-becomes-money.md",
-      "pillars/how-it-breaks.md",
+      "fiat-economy/index.md",
+      "fiat-economy/debt-becomes-money.md",
+      "fiat-economy/how-it-breaks.md",
     ] },
-  { "Real Economy" = "gold-as-measure.md" },
+  { "Real Economy" = [
+      "real-economy/index.md",
+      "real-economy/gold-as-measure.md",
+    ] },
   { "References" = [
       "glossary.md",
       "data/index.md",
