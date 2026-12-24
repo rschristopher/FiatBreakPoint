@@ -19,7 +19,7 @@ set by mining, so a ratio between a real good and gold moves only when
 one of the two moves. A dollar price that climbs while the gold price of
 the same thing falls is measuring the dollar, not the thing.
 
-## The Ruler
+## Gold Standard
 
 *Gold price in dollars per ounce, 1970-2026. The selected lens is drawn
 in full color; the others are dimmed.*
@@ -60,7 +60,7 @@ linear and start at zero, so the two can be compared by eye -- a log
 axis on one and a linear axis on the other would manufacture the very
 contrast the page is about.*
 
-## Shelter
+## Housing Prices
 
 <div style="max-width:760px;position:relative;height:340px">
 <canvas id="fb-gold-home"></canvas>
@@ -78,7 +78,7 @@ ratio compresses. That is the whole mechanism, and it is why the gold
 line is a measure of the money rather than of the house. A house is
 still a house. What moves is the ratio between the house and the money.
 
-## A Year's Work
+## Wage Earnings
 
 <div style="max-width:760px;position:relative;height:340px">
 <canvas id="fb-gold-wage"></canvas>
@@ -94,7 +94,7 @@ labor sold for less than it did a generation ago even as the number on
 the check climbed. The share of a median home a year's wages could buy
 fell from about a quarter in the mid-1970s to about a sixth today.
 
-## A Cup of Coffee
+## Coffee Prices
 
 <div style="max-width:760px;position:relative;height:340px">
 <canvas id="fb-gold-coffee"></canvas>
