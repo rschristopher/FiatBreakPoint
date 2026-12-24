@@ -2,11 +2,6 @@
 
 # Gold as a Measure
 
-!!! warning "Not investment advice"
-    Gold is itself an asset with its own 30-year bear market. This page
-    uses gold as a measure of the dollar's purchasing power; nothing
-    here should be read as investment advice.
-
 ## The Question
 
 A dollar is a yardstick that keeps shrinking. Every price quoted in

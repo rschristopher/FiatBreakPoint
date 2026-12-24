@@ -56,6 +56,6 @@ divided by total equity.
 
 At the 2022Q4 peak (SVB episode), the system combined ratio was -16.2% while
 the worst single bank was thousands of percent negative -- system aggregates
-understate individual-bank stress. See the [limitations disclaimer](../index.md).
+understate individual-bank stress.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
