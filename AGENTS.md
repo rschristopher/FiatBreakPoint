@@ -28,6 +28,9 @@ Never invent jargon. Use existing, widely understood terms. Never create
 arbitrary terms carrying specific meaning drawn from the model's own
 context.
 
+No disclaimer or liability admonitions (e.g. "not investment advice").
+The site publishes what it has to say.
+
 ## Reply rules
 
 - Ask one question at a time. Seek alignment before acting: when a decision
