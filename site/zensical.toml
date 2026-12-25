@@ -20,7 +20,6 @@ nav = [
       "data/methodology.md",
       "central-bank-speak.md",
       "tooling/index.md",
-      "logo-options.md",
     ] },
 ]
 
@@ -32,6 +31,8 @@ site_url = "https://fiatbreakpoint.com/"
 
 [project.theme]
 variant = "modern"
+logo = "assets/logo.svg"
+favicon = "assets/logo.svg"
 language = "en"
 features = [
   "navigation.indexes",
