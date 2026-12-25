@@ -86,7 +86,8 @@ six.
   <div class="fb-logo-card">
     <h3>1. Grind and plunge</h3>
     <p>Two shallow dips early, one deep plunge mid-climb, then it
-    recovers and accelerates.</p>
+    recovers and accelerates. A dim fill sits under each side: green under
+    the climb, red under the fall.</p>
     <div class="fb-swatch fb-light">
       <img src="assets/logo-1.svg" width="96" height="96" alt="grind, deep mid plunge, then acceleration" />
       <span>light</span>
