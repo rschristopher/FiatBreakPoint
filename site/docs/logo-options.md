@@ -7,11 +7,11 @@ direction is settled.
 
 The mark: a noisy parabolic rise in dim green candles on a dark tile, split
 by a solid thin vertical rule at two thirds across, with a glowing point
-where the trend meets it. After the rule, dim red candles falling.
+where the trend meets it. After the rule, dim red candles falling. A dim
+fill sits under each side.
 
-The style is settled. What varies below is the **movement of the climb** --
-six different jagged patterns, four to six points each, all rising into the
-breakpoint on the same terms.
+What varies below is the **opacity of that fill** -- 10, 20, 30, 40, 50,
+and 60 percent. Everything else is identical.
 
 Shown on light and dark swatches, at 96px, and at 32px and 16px.
 
@@ -75,130 +75,118 @@ Shown on light and dark swatches, at 96px, and at 32px and 16px.
   }
 </style>
 
-## Six Movements
-
-## 1. One dip
-
-A single shallow pullback early, then a clean rise. The least noisy of the
-six.
+## Fill Opacity
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>1. Grind and plunge</h3>
-    <p>Two shallow dips early, one deep plunge mid-climb, then it
-    recovers and accelerates. A dim fill sits under each side: green under
-    the climb, red under the fall.</p>
+    <h3>10 percent</h3>
+    <p>The lightest fill. The candles carry the shape; the fill is a hint.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-1.svg" width="96" height="96" alt="grind, deep mid plunge, then acceleration" />
+      <img src="assets/logo-10.svg" width="96" height="96" alt="the mark with a 10 percent fill" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-1.svg" width="96" height="96" alt="grind, deep mid plunge, then acceleration" />
+      <img src="assets/logo-10.svg" width="96" height="96" alt="the mark with a 10 percent fill" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
-      <figure><img src="assets/logo-1.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
-      <figure><img src="assets/logo-1.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
+      <figure><img src="assets/logo-10.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
+      <figure><img src="assets/logo-10.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
     </div>
   </div>
 
   <div class="fb-logo-card">
-    <h3>2. Creep and blow-off</h3>
-    <p>Almost flat through the first half, two tiny dips, then a near
-    vertical finish.</p>
+    <h3>20 percent</h3>
+    <p>The fill reads as a region without competing with the candles.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-2.svg" width="96" height="96" alt="a flat creep then a vertical blow-off" />
+      <img src="assets/logo-20.svg" width="96" height="96" alt="the mark with a 20 percent fill" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-2.svg" width="96" height="96" alt="a flat creep then a vertical blow-off" />
+      <img src="assets/logo-20.svg" width="96" height="96" alt="the mark with a 20 percent fill" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
-      <figure><img src="assets/logo-2.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
-      <figure><img src="assets/logo-2.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
+      <figure><img src="assets/logo-20.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
+      <figure><img src="assets/logo-20.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
     </div>
   </div>
 
   <div class="fb-logo-card">
-    <h3>3. Uneven sawtooth</h3>
-    <p>Three dips of clearly different depth -- deep, shallow, deepest --
-    with the up-legs between them lengthening.</p>
+    <h3>30 percent</h3>
+    <p>The midpoint. The two regions are clearly coloured.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-3.svg" width="96" height="96" alt="three uneven dips with lengthening up-legs" />
+      <img src="assets/logo-30.svg" width="96" height="96" alt="the mark with a 30 percent fill" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-3.svg" width="96" height="96" alt="three uneven dips with lengthening up-legs" />
+      <img src="assets/logo-30.svg" width="96" height="96" alt="the mark with a 30 percent fill" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
-      <figure><img src="assets/logo-3.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
-      <figure><img src="assets/logo-3.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
+      <figure><img src="assets/logo-30.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
+      <figure><img src="assets/logo-30.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
     </div>
   </div>
 </div>
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>4. Round trip</h3>
-    <p>It sells off first, recovers past its starting high, then breaks.
-    The fall begins from a place the climb already visited.</p>
+    <h3>40 percent</h3>
+    <p>The fill starts to press on the candles.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-4.svg" width="96" height="96" alt="a sell-off, a recovery past the high, then the break" />
+      <img src="assets/logo-40.svg" width="96" height="96" alt="the mark with a 40 percent fill" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-4.svg" width="96" height="96" alt="a sell-off, a recovery past the high, then the break" />
+      <img src="assets/logo-40.svg" width="96" height="96" alt="the mark with a 40 percent fill" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
-      <figure><img src="assets/logo-4.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
-      <figure><img src="assets/logo-4.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
+      <figure><img src="assets/logo-40.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
+      <figure><img src="assets/logo-40.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
     </div>
   </div>
 
   <div class="fb-logo-card">
-    <h3>5. Staircase</h3>
-    <p>Sharp legs with flat shelves between them, jitter on the shelves.
-    Each leg lands higher than the last.</p>
+    <h3>50 percent</h3>
+    <p>Half strength. The regions dominate the tile.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-5.svg" width="96" height="96" alt="staircase legs with jittered shelves" />
+      <img src="assets/logo-50.svg" width="96" height="96" alt="the mark with a 50 percent fill" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-5.svg" width="96" height="96" alt="staircase legs with jittered shelves" />
+      <img src="assets/logo-50.svg" width="96" height="96" alt="the mark with a 50 percent fill" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
-      <figure><img src="assets/logo-5.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
-      <figure><img src="assets/logo-5.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
+      <figure><img src="assets/logo-50.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
+      <figure><img src="assets/logo-50.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
     </div>
   </div>
 
   <div class="fb-logo-card">
-    <h3>6. Chaotic</h3>
-    <p>Dips of two, three, then seven pixels. Uneven legs throughout. The
-    most irregular of the six.</p>
+    <h3>60 percent</h3>
+    <p>The heaviest fill on offer. The candles sit on top of a saturated
+    region.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-6.svg" width="96" height="96" alt="uneven dips and legs throughout" />
+      <img src="assets/logo-60.svg" width="96" height="96" alt="the mark with a 60 percent fill" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-6.svg" width="96" height="96" alt="uneven dips and legs throughout" />
+      <img src="assets/logo-60.svg" width="96" height="96" alt="the mark with a 60 percent fill" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
-      <figure><img src="assets/logo-6.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
-      <figure><img src="assets/logo-6.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
+      <figure><img src="assets/logo-60.svg" width="32" height="32" alt="" /><figcaption>32</figcaption></figure>
+      <figure><img src="assets/logo-60.svg" width="16" height="16" alt="" /><figcaption>16</figcaption></figure>
     </div>
   </div>
 </div>
 
 ## Notes
 
-Every variant shares the same tile, the same breakpoint rule at two thirds
-across, the same glowing point, and the same red fall. Only the climb
-differs.
+The fills sit behind the candles and the trend lines, so at every opacity
+the candles stay legible on top.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
