@@ -5,9 +5,13 @@
 Working page for choosing the site mark. Temporary — it comes out once a
 direction is settled.
 
-The mark is a price chart on a dark tile, split by a vertical line at two
-thirds across. Left of the line, a green trend climbing. Right of it, red,
-falling. The line is the breakpoint.
+A jagged price chart on a dark tile. Green and climbing to the left, red
+and falling to the right, split by a solid thin vertical rule at two
+thirds across. A glowing point marks where the trend meets that rule: the
+breakpoint.
+
+The climb rises 40 pixels across 56. The fall drops 42 across 24. Same
+distance, a third of the time.
 
 Shown on a light swatch and a dark swatch, at 96px, and at the sizes it
 will actually appear: 32px in the header and 16px in a browser tab.
@@ -72,32 +76,33 @@ will actually appear: 32px in the header and 16px in a browser tab.
   }
 </style>
 
-## The Breakpoint Line
+## The Breakpoint
 
-## 1. Lines Only
+## 1. Jagged Lines
 
-A green trend climbing to the line, a red trend falling after it. The
-breakpoint is the vertical rule between them.
+The trend zigzags up in green, the rule divides the square, and it falls in
+red. The glowing point sits where the two meet.
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>1. Lines only</h3>
-    <p>The cleanest reading. Two trend lines, one dividing rule.</p>
+    <h3>1. Jagged lines</h3>
+    <p>No candles. The zigzag carries the movement and the glowing point
+    names the breakpoint.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-g.svg" width="96" height="96" alt="green trend rising to a vertical line, red falling after it" />
+      <img src="assets/logo-j.svg" width="96" height="96" alt="jagged green trend rising to a vertical line, jagged red falling after it, with a glowing point" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-g.svg" width="96" height="96" alt="green trend rising to a vertical line, red falling after it" />
+      <img src="assets/logo-j.svg" width="96" height="96" alt="jagged green trend rising to a vertical line, jagged red falling after it, with a glowing point" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-g.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-j.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-g.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-j.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
@@ -105,23 +110,24 @@ breakpoint is the vertical rule between them.
 
   <div class="fb-logo-card">
     <h3>2. With candles</h3>
-    <p>Small candles mark each point on both trends, so the mark reads as
-    a price series rather than as two lines.</p>
+    <p>Accurate candles sit on the jagged line: mostly green climbing, a
+    few red where it dips, then mostly red falling with one tall candle as
+    the drop opens.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-h.svg" width="96" height="96" alt="candles along a green trend and a red trend, split by a vertical line" />
+      <img src="assets/logo-k.svg" width="96" height="96" alt="candles along a jagged green trend and a jagged red trend, split by a vertical line with a glowing point" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-h.svg" width="96" height="96" alt="candles along a green trend and a red trend, split by a vertical line" />
+      <img src="assets/logo-k.svg" width="96" height="96" alt="candles along a jagged green trend and a jagged red trend, split by a vertical line with a glowing point" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-h.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-k.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-h.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-k.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
@@ -129,24 +135,23 @@ breakpoint is the vertical rule between them.
 
   <div class="fb-logo-card">
     <h3>3. Dim candles</h3>
-    <p>The candles recede behind the trend lines on both sides -- dim green
-    before the breakpoint, dim red after it. The lines carry the eye and
-    the line divides them.</p>
+    <p>The same candles pulled back in dim green and dim red, so the bright
+    trend lines carry the eye and the candles sit behind them.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-i.svg" width="96" height="96" alt="dim candles behind a green trend and a red trend, split by a vertical line" />
+      <img src="assets/logo-l.svg" width="96" height="96" alt="dim candles behind a jagged green trend and a jagged red trend, split by a vertical line with a glowing point" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-i.svg" width="96" height="96" alt="dim candles behind a green trend and a red trend, split by a vertical line" />
+      <img src="assets/logo-l.svg" width="96" height="96" alt="dim candles behind a jagged green trend and a jagged red trend, split by a vertical line with a glowing point" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-i.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-l.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-i.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-l.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
@@ -184,8 +189,8 @@ The dark tile on its own, kept from the previous round.
 
 ## Notes
 
-The dividing rule sits at two thirds of the square, so the green run has
-more room than the fall. It is dashed rather than solid, which keeps it
-reading as a marker rather than as another data series.
+The dividing rule is solid and thin, at two thirds of the square, so the
+climb has more room than the fall. The glowing point sits on the rule where
+the trend reaches it.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
