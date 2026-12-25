@@ -152,10 +152,97 @@ Five green candles hold a level. The sixth is red and large: the break.
   </div>
 </div>
 
+## A Longer Run, A Violent Break, A Through Line
+
+More candles before the break, a wider gap into it, and a trend line that
+runs through the green run and stops at the break.
+
+<div class="fb-logo-grid">
+  <div class="fb-logo-card">
+    <h3>4. Run, line, and gap</h3>
+    <p>A dashed trend line climbs with the greens and ends where the red
+candle opens a gap below it. The empty space between the last green and
+the top of the red is the break.</p>
+    <div class="fb-swatch fb-light">
+      <img src="assets/logo-d.svg" width="96" height="96" alt="rising run, trend line, and a red candle gapping down" />
+      <span>light</span>
+    </div>
+    <div class="fb-swatch fb-dark">
+      <img src="assets/logo-d.svg" width="96" height="96" alt="rising run, trend line, and a red candle gapping down" />
+      <span>dark</span>
+    </div>
+    <div class="fb-sizes fb-light">
+      <figure>
+        <img src="assets/logo-d.svg" width="32" height="32" alt="" />
+        <figcaption>32</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/logo-d.svg" width="16" height="16" alt="" />
+        <figcaption>16</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+## App Icon Variants
+
+The same mark on a rounded tile, which is how it would appear as an app
+icon or a favicon with presence.
+
+<div class="fb-logo-grid">
+  <div class="fb-logo-card">
+    <h3>5. Dark tile</h3>
+    <p>Brighter green and red so both read against the dark tile.</p>
+    <div class="fb-swatch fb-light">
+      <img src="assets/logo-e.svg" width="96" height="96" alt="app icon on a dark tile" />
+      <span>on light</span>
+    </div>
+    <div class="fb-swatch fb-dark">
+      <img src="assets/logo-e.svg" width="96" height="96" alt="app icon on a dark tile" />
+      <span>on dark</span>
+    </div>
+    <div class="fb-sizes fb-light">
+      <figure>
+        <img src="assets/logo-e.svg" width="32" height="32" alt="" />
+        <figcaption>32</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/logo-e.svg" width="16" height="16" alt="" />
+        <figcaption>16</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="fb-logo-card">
+    <h3>6. Light tile</h3>
+    <p>The mark on white with a hairline border, so it holds its edge on a
+    white page.</p>
+    <div class="fb-swatch fb-light">
+      <img src="assets/logo-f.svg" width="96" height="96" alt="app icon on a light tile" />
+      <span>on light</span>
+    </div>
+    <div class="fb-swatch fb-dark">
+      <img src="assets/logo-f.svg" width="96" height="96" alt="app icon on a light tile" />
+      <span>on dark</span>
+    </div>
+    <div class="fb-sizes fb-light">
+      <figure>
+        <img src="assets/logo-f.svg" width="32" height="32" alt="" />
+        <figcaption>32</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/logo-f.svg" width="16" height="16" alt="" />
+        <figcaption>16</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
 ## Notes
 
 The candles are drawn with wicks and bodies, the way a chart draws them, so
-the mark reads as a price series rather than as bars. Transparent
-background throughout, so it sits on any surface.
+the mark reads as a price series rather than as bars. The first three and
+the fourth are transparent throughout and sit on any surface; the tile
+variants carry their own background.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
