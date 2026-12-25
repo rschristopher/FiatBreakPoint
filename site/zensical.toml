@@ -1,7 +1,6 @@
 [project]
 site_dir = "public"
 site_name = "Fiat Breakpoint"
-extra_css = ["stylesheets/extra.css"]
 copyright = "Uncopyright &copy; 2026 ~ RS Christopher"
 
 nav = [

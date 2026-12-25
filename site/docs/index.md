@@ -14,11 +14,66 @@
 Measured conditions under which the Federal Reserve has been forced to
 intervene. Not a forecast. A measurement.
 
+## Forced Interventions
+
+The Federal Reserve has been forced to intervene four times in thirty-five
+years, and every intervention traces back to one of three places: the
+overnight funding market that keeps the claim structure liquid, the bank
+balance sheets holding the collateral, or the employment that pays for it
+all. These three measures track those places. Each maps public data to a
+0-100 risk score. When any one of them enters trigger territory, the Fed has
+historically stepped in, because letting the claims clear has never been
+allowed.
+
+The current reading, as of 2026-12-24:
+
+| Measure | Score |
+|---|---|
+| Repo / liquidity lockup | 8.2 |
+| Banking / CRE wall | 20.9 |
+| Employment trap door | 3.5 |
+
+<div style="max-width:720px;position:relative;height:300px">
+<canvas id="fb-measures-chart" data-json="assets/data/chart_data.json?v=ca68891334"></canvas>
+</div>
+<script type="module" src="assets/fb-measures.mjs?v=5b7c396e97"></script>
+
+*The three measures over time, weekly. The composite above is not an average.
+A financial system is like a submarine hull: if one compartment floods --
+repo in 2019, banking in 2023 -- the whole vessel sinks, even if the other
+two are bone dry. So the composite is a noisy-OR trigger probability (repo
+0.9, banking 0.7, employment 0.6): it reads high when ANY measure is in
+trigger territory, because the Fed has been forced to act on single-measure
+crises -- September 2019 repo, March 2023 SVB. Bands:
+&lt;25 benign, 25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions.*
+
+??? warning "Limitations"
+
+    - **Repo history starts December 2002.** That is the first reserve-balance
+      print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
+      The September 2019 repo crisis is scored via a reserve-drain proxy.
+      Before December 2002 the repo line is omitted, not scored as zero.
+    - **Banking scores are conservative.** System aggregates from FDIC call
+      reports understate individual-bank stress; idiosyncratic failures can
+      precede system-level deterioration.
+    - **No CRE price data.** Office price indices and CMBS delinquency are
+      proprietary; we proxy with construction concentration and C&I
+      delinquency.
+    - **Employment data is real-time vintage.** The Sahm Rule is scored as
+      first published, not as revised.
+    - **2020 onset lagged.** The 16 March 2020 print read elevated, not
+      breakpoint. The measures caught up later. September 2019 is a
+      single-measure breakpoint, and the composite does catch it.
+    - **Thresholds are calibrated, not proven.** Anchored on four historical
+      episodes. The model can be -- and may yet be -- wrong.
+
 ## The Two-Tier Economy
 
-The measure above reads the places where the economy's claims meet reality
-and force the Fed's hand. It reads them because the economy is two-tiered:
-one tier produces, the other claims.
+The three measures watch the places where the fiat economy's claims meet
+reality and force the Fed's hand: the funding market that keeps the claims
+liquid, the banks holding the collateral, and the employment that pays for it
+all. They matter because the economy is two-tiered. One tier produces; the
+other claims.
 
 The **real economy** produces: people working, paying their bills, making
 things. Its money is retail currency -- a checking balance and a stack of
@@ -88,59 +143,6 @@ derivatives notional, BIS `WS_OTC_DERIV2`, net-net basis, $952tn (2026-S1).
 Notional is the face value of payment streams, not cash that would change
 hands -- it measures the size of the claim structure, not the size of a
 hole.*
-
-## Forced Interventions
-
-The Federal Reserve has been forced to intervene four times in thirty-five
-years, and every intervention traces back to one of three places: the
-overnight funding market that keeps the claim structure liquid, the bank
-balance sheets holding the collateral, or the employment that pays for it
-all. These three measures track those places. Each maps public data to a
-0-100 risk score. When any one of them enters trigger territory, the Fed has
-historically stepped in, because letting the claims clear has never been
-allowed.
-
-The current reading, as of 2026-12-24:
-
-| Measure | Score |
-|---|---|
-| Repo / liquidity lockup | 8.2 |
-| Banking / CRE wall | 20.9 |
-| Employment trap door | 3.5 |
-
-<div style="max-width:720px;position:relative;height:300px">
-<canvas id="fb-measures-chart" data-json="assets/data/chart_data.json?v=ca68891334"></canvas>
-</div>
-<script type="module" src="assets/fb-measures.mjs?v=5b7c396e97"></script>
-
-*The three measures over time, weekly. The composite above is not an average.
-A financial system is like a submarine hull: if one compartment floods --
-repo in 2019, banking in 2023 -- the whole vessel sinks, even if the other
-two are bone dry. So the composite is a noisy-OR trigger probability (repo
-0.9, banking 0.7, employment 0.6): it reads high when ANY measure is in
-trigger territory, because the Fed has been forced to act on single-measure
-crises -- September 2019 repo, March 2023 SVB. Bands:
-&lt;25 benign, 25-50 watch, 50-75 elevated, &gt;=75 breakpoint conditions.*
-
-??? warning "Limitations"
-
-    - **Repo history starts December 2002.** That is the first reserve-balance
-      print. SOFR begins April 2018; the SOFR-IORB spread begins July 2021.
-      The September 2019 repo crisis is scored via a reserve-drain proxy.
-      Before December 2002 the repo line is omitted, not scored as zero.
-    - **Banking scores are conservative.** System aggregates from FDIC call
-      reports understate individual-bank stress; idiosyncratic failures can
-      precede system-level deterioration.
-    - **No CRE price data.** Office price indices and CMBS delinquency are
-      proprietary; we proxy with construction concentration and C&I
-      delinquency.
-    - **Employment data is real-time vintage.** The Sahm Rule is scored as
-      first published, not as revised.
-    - **2020 onset lagged.** The 16 March 2020 print read elevated, not
-      breakpoint. The measures caught up later. September 2019 is a
-      single-measure breakpoint, and the composite does catch it.
-    - **Thresholds are calibrated, not proven.** Anchored on four historical
-      episodes. The model can be -- and may yet be -- wrong.
 
 ## Case Study: A Plot Of Dirt
 
