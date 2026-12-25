@@ -84,14 +84,15 @@ six.
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>1. One dip</h3>
-    <p>Shallow dip early, then the rise.</p>
+    <h3>1. Grind and plunge</h3>
+    <p>Two shallow dips early, one deep plunge mid-climb, then it
+    recovers and accelerates.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-1.svg" width="96" height="96" alt="one shallow dip then a rise into the breakpoint" />
+      <img src="assets/logo-1.svg" width="96" height="96" alt="grind, deep mid plunge, then acceleration" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-1.svg" width="96" height="96" alt="one shallow dip then a rise into the breakpoint" />
+      <img src="assets/logo-1.svg" width="96" height="96" alt="grind, deep mid plunge, then acceleration" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
@@ -101,15 +102,15 @@ six.
   </div>
 
   <div class="fb-logo-card">
-    <h3>2. Deep shakeout</h3>
-    <p>A five-pixel shakeout early, the largest single move in the climb,
-    then a steady rise.</p>
+    <h3>2. Creep and blow-off</h3>
+    <p>Almost flat through the first half, two tiny dips, then a near
+    vertical finish.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-2.svg" width="96" height="96" alt="a deep early shakeout then a steady rise" />
+      <img src="assets/logo-2.svg" width="96" height="96" alt="a flat creep then a vertical blow-off" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-2.svg" width="96" height="96" alt="a deep early shakeout then a steady rise" />
+      <img src="assets/logo-2.svg" width="96" height="96" alt="a flat creep then a vertical blow-off" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
@@ -119,15 +120,15 @@ six.
   </div>
 
   <div class="fb-logo-card">
-    <h3>3. Late dip</h3>
-    <p>The rise holds, then dips just before the breakpoint. The failure
-    arrives at the end.</p>
+    <h3>3. Uneven sawtooth</h3>
+    <p>Three dips of clearly different depth -- deep, shallow, deepest --
+    with the up-legs between them lengthening.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-3.svg" width="96" height="96" alt="a rise that dips just before the breakpoint" />
+      <img src="assets/logo-3.svg" width="96" height="96" alt="three uneven dips with lengthening up-legs" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-3.svg" width="96" height="96" alt="a rise that dips just before the breakpoint" />
+      <img src="assets/logo-3.svg" width="96" height="96" alt="three uneven dips with lengthening up-legs" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
@@ -139,15 +140,15 @@ six.
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>4. Two dips</h3>
-    <p>Two pullbacks of uneven depth, spaced unevenly. Noisy without
-    repeating.</p>
+    <h3>4. Round trip</h3>
+    <p>It sells off first, recovers past its starting high, then breaks.
+    The fall begins from a place the climb already visited.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-4.svg" width="96" height="96" alt="two uneven pullbacks during the rise" />
+      <img src="assets/logo-4.svg" width="96" height="96" alt="a sell-off, a recovery past the high, then the break" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-4.svg" width="96" height="96" alt="two uneven pullbacks during the rise" />
+      <img src="assets/logo-4.svg" width="96" height="96" alt="a sell-off, a recovery past the high, then the break" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
@@ -157,15 +158,15 @@ six.
   </div>
 
   <div class="fb-logo-card">
-    <h3>5. Flat then vertical</h3>
-    <p>Almost flat through the first half, then it goes vertical. The
-    acceleration is the story.</p>
+    <h3>5. Staircase</h3>
+    <p>Sharp legs with flat shelves between them, jitter on the shelves.
+    Each leg lands higher than the last.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-5.svg" width="96" height="96" alt="a flat run then a vertical rise into the breakpoint" />
+      <img src="assets/logo-5.svg" width="96" height="96" alt="staircase legs with jittered shelves" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-5.svg" width="96" height="96" alt="a flat run then a vertical rise into the breakpoint" />
+      <img src="assets/logo-5.svg" width="96" height="96" alt="staircase legs with jittered shelves" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
@@ -175,15 +176,15 @@ six.
   </div>
 
   <div class="fb-logo-card">
-    <h3>6. Noisy throughout</h3>
-    <p>Three small pullbacks spread across the climb, all shallow. The most
-    jagged of the six.</p>
+    <h3>6. Chaotic</h3>
+    <p>Dips of two, three, then seven pixels. Uneven legs throughout. The
+    most irregular of the six.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-6.svg" width="96" height="96" alt="three small pullbacks spread across the rise" />
+      <img src="assets/logo-6.svg" width="96" height="96" alt="uneven dips and legs throughout" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-6.svg" width="96" height="96" alt="three small pullbacks spread across the rise" />
+      <img src="assets/logo-6.svg" width="96" height="96" alt="uneven dips and legs throughout" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
