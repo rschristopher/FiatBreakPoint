@@ -10,8 +10,10 @@ and falling to the right, split by a solid thin vertical rule at two
 thirds across. A glowing point marks where the trend meets that rule: the
 breakpoint.
 
-The climb rises 40 pixels across 56. The fall drops 42 across 24. Same
-distance, a third of the time.
+The climb is parabolic: it starts shallow and each leg up is steeper than
+the last -- 4, 6, 8, 10, 12 pixels -- with small pullbacks along the way.
+The fall drops 42 pixels across 24. Same distance the climb covered, a
+third of the time.
 
 Shown on a light swatch and a dark swatch, at 96px, and at the sizes it
 will actually appear: 32px in the header and 16px in a browser tab.
