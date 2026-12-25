@@ -30,13 +30,16 @@ site_author = "R. St. Christopher"
 site_url = "https://fiatbreakpoint.com/"
 
 [project.theme]
-variant = "classic"
+variant = "modern"
 language = "en"
 features = [
   "navigation.indexes",
   "navigation.instant",
   "navigation.instant.prefetch",
   "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "header.autohide",
   "navigation.top",
   "navigation.tracking",
   "content.code.copy",
