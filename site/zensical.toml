@@ -4,7 +4,7 @@ site_name = "Fiat Breakpoint"
 copyright = "Uncopyright &copy; 2026 ~ RS Christopher"
 
 nav = [
-  { "About" = "index.md" },
+  { "Two-Tiered Economy" = "index.md" },
   { "Fiat Economy" = [
       "fiat-economy/index.md",
       "fiat-economy/debt-becomes-money.md",
