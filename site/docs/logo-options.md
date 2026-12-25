@@ -5,14 +5,12 @@
 Working page for choosing the site mark. Temporary — it comes out once a
 direction is settled.
 
-The mark is a candlestick chart: a run of green candles that holds, then a
-single red candle that breaks it. The color carries the meaning, so these
-are rendered as fixed-color SVG assets rather than line drawings that
-inherit the text color. Green stays green and red stays red in both light
-and dark mode.
+The mark is a price chart on a dark tile, split by a vertical line at two
+thirds across. Left of the line, a green trend climbing. Right of it, red,
+falling. The line is the breakpoint.
 
-Each is shown on a light swatch and a dark swatch, at 96px, and at the sizes
-it will actually appear: 32px in the header and 16px in a browser tab.
+Shown on a light swatch and a dark swatch, at 96px, and at the sizes it
+will actually appear: 32px in the header and 16px in a browser tab.
 
 <style>
   .fb-logo-grid {
@@ -57,7 +55,6 @@ it will actually appear: 32px in the header and 16px in a browser tab.
   }
   .fb-swatch img {
     flex: none;
-    image-rendering: auto;
   }
   .fb-sizes {
     display: flex;
@@ -75,163 +72,110 @@ it will actually appear: 32px in the header and 16px in a browser tab.
   }
 </style>
 
-## Green Run, Red Break
+## The Breakpoint Line
 
-Five green candles hold a level. The sixth is red and large: the break.
+## 1. Lines Only
+
+A green trend climbing to the line, a red trend falling after it. The
+breakpoint is the vertical rule between them.
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>1. Three up, one break</h3>
-    <p>The fewest candles that still read as a chart at 16px.</p>
+    <h3>1. Lines only</h3>
+    <p>The cleanest reading. Two trend lines, one dividing rule.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-a.svg" width="96" height="96" alt="three green candles then one red" />
+      <img src="assets/logo-g.svg" width="96" height="96" alt="green trend rising to a vertical line, red falling after it" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-a.svg" width="96" height="96" alt="three green candles then one red" />
+      <img src="assets/logo-g.svg" width="96" height="96" alt="green trend rising to a vertical line, red falling after it" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-a.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-g.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-a.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-g.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="fb-logo-card">
-    <h3>2. Level run, then collapse</h3>
-    <p>The green candles hold a flat level; the red one cuts through it.
-    The break is a fall, not just a red bar.</p>
+    <h3>2. With candles</h3>
+    <p>Small candles mark each point on both trends, so the mark reads as
+    a price series rather than as two lines.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-b.svg" width="96" height="96" alt="level green candles then a red collapse" />
+      <img src="assets/logo-h.svg" width="96" height="96" alt="candles along a green trend and a red trend, split by a vertical line" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-b.svg" width="96" height="96" alt="level green candles then a red collapse" />
+      <img src="assets/logo-h.svg" width="96" height="96" alt="candles along a green trend and a red trend, split by a vertical line" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-b.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-h.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-b.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-h.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="fb-logo-card">
-    <h3>3. Stacked run, one break</h3>
-    <p>A longer green run so the single red candle is outnumbered. The
-    break stands out because everything before it was calm.</p>
+    <h3>3. Dim candles</h3>
+    <p>The candles recede behind the trend lines on both sides -- dim green
+    before the breakpoint, dim red after it. The lines carry the eye and
+    the line divides them.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-c.svg" width="96" height="96" alt="a long green run then one red candle" />
+      <img src="assets/logo-i.svg" width="96" height="96" alt="dim candles behind a green trend and a red trend, split by a vertical line" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-c.svg" width="96" height="96" alt="a long green run then one red candle" />
+      <img src="assets/logo-i.svg" width="96" height="96" alt="dim candles behind a green trend and a red trend, split by a vertical line" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-c.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-i.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-c.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-i.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
   </div>
 </div>
 
-## A Longer Run, A Violent Break, A Through Line
+## The Selected Tile
 
-More candles before the break, a wider gap into it, and a trend line that
-runs through the green run and stops at the break.
+The dark tile on its own, kept from the previous round.
 
 <div class="fb-logo-grid">
   <div class="fb-logo-card">
-    <h3>4. Run, line, and gap</h3>
-    <p>A dashed trend line climbs with the greens and ends where the red
-candle opens a gap below it. The empty space between the last green and
-the top of the red is the break.</p>
+    <h3>4. Dark tile</h3>
+    <p>A green run and a red candle on a dark rounded tile.</p>
     <div class="fb-swatch fb-light">
-      <img src="assets/logo-d.svg" width="96" height="96" alt="rising run, trend line, and a red candle gapping down" />
+      <img src="assets/logo-dark-tile.svg" width="96" height="96" alt="the dark tile mark" />
       <span>light</span>
     </div>
     <div class="fb-swatch fb-dark">
-      <img src="assets/logo-d.svg" width="96" height="96" alt="rising run, trend line, and a red candle gapping down" />
+      <img src="assets/logo-dark-tile.svg" width="96" height="96" alt="the dark tile mark" />
       <span>dark</span>
     </div>
     <div class="fb-sizes fb-light">
       <figure>
-        <img src="assets/logo-d.svg" width="32" height="32" alt="" />
+        <img src="assets/logo-dark-tile.svg" width="32" height="32" alt="" />
         <figcaption>32</figcaption>
       </figure>
       <figure>
-        <img src="assets/logo-d.svg" width="16" height="16" alt="" />
-        <figcaption>16</figcaption>
-      </figure>
-    </div>
-  </div>
-</div>
-
-## App Icon Variants
-
-The same mark on a rounded tile, which is how it would appear as an app
-icon or a favicon with presence.
-
-<div class="fb-logo-grid">
-  <div class="fb-logo-card">
-    <h3>5. Dark tile</h3>
-    <p>Brighter green and red so both read against the dark tile.</p>
-    <div class="fb-swatch fb-light">
-      <img src="assets/logo-e.svg" width="96" height="96" alt="app icon on a dark tile" />
-      <span>on light</span>
-    </div>
-    <div class="fb-swatch fb-dark">
-      <img src="assets/logo-e.svg" width="96" height="96" alt="app icon on a dark tile" />
-      <span>on dark</span>
-    </div>
-    <div class="fb-sizes fb-light">
-      <figure>
-        <img src="assets/logo-e.svg" width="32" height="32" alt="" />
-        <figcaption>32</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/logo-e.svg" width="16" height="16" alt="" />
-        <figcaption>16</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="fb-logo-card">
-    <h3>6. Light tile</h3>
-    <p>The mark on white with a hairline border, so it holds its edge on a
-    white page.</p>
-    <div class="fb-swatch fb-light">
-      <img src="assets/logo-f.svg" width="96" height="96" alt="app icon on a light tile" />
-      <span>on light</span>
-    </div>
-    <div class="fb-swatch fb-dark">
-      <img src="assets/logo-f.svg" width="96" height="96" alt="app icon on a light tile" />
-      <span>on dark</span>
-    </div>
-    <div class="fb-sizes fb-light">
-      <figure>
-        <img src="assets/logo-f.svg" width="32" height="32" alt="" />
-        <figcaption>32</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/logo-f.svg" width="16" height="16" alt="" />
+        <img src="assets/logo-dark-tile.svg" width="16" height="16" alt="" />
         <figcaption>16</figcaption>
       </figure>
     </div>
@@ -240,9 +184,8 @@ icon or a favicon with presence.
 
 ## Notes
 
-The candles are drawn with wicks and bodies, the way a chart draws them, so
-the mark reads as a price series rather than as bars. The first three and
-the fourth are transparent throughout and sit on any surface; the tile
-variants carry their own background.
+The dividing rule sits at two thirds of the square, so the green run has
+more room than the fall. It is dashed rather than solid, which keeps it
+reading as a marker rather than as another data series.
 
 <!-- Lord Jesus Christ, Son of God, have mercy on me, a sinner -->
